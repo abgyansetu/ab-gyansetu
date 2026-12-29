@@ -373,9 +373,9 @@
     const st = document.createElement('style');
     st.id = 'nn-dual-view-css';
     st.textContent = `
-      #nnBody{position:relative;overflow:hidden}
-      #nnBody::after{content:"";position:absolute;inset:0;z-index:5;pointer-events:none;background-repeat:repeat;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='88' viewBox='0 0 200 88'%3E%3Cg transform='rotate(-16 100 44)'%3E%3Ccircle cx='34' cy='44' r='2.3' fill='%23b89b67' fill-opacity='0.34'/%3E%3Ctext x='43' y='48' font-family='Segoe UI,Arial,sans-serif' font-weight='800' font-size='13' letter-spacing='1.4' fill='%231e3a4c' fill-opacity='0.075'%3EAB GyanSetu%3C/text%3E%3C/g%3E%3C/svg%3E")}
-      @media print{#nnBody::after{display:none!important}}
+      #nnNoteSheet{position:relative!important;overflow:hidden!important}
+      .nn-wm-overlay{position:absolute!important;top:0;right:0;bottom:0;left:0;z-index:9!important;pointer-events:none!important;background-repeat:repeat!important;background-size:210px 92px!important;background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMTAiIGhlaWdodD0iOTIiIHZpZXdCb3g9IjAgMCAyMTAgOTIiPjxnIHRyYW5zZm9ybT0icm90YXRlKC0xNiAxMDUgNDYpIj48Y2lyY2xlIGN4PSIzNCIgY3k9IjQ2IiByPSIyLjYiIGZpbGw9IiNiODliNjciIGZpbGwtb3BhY2l0eT0iMC40OCIvPjx0ZXh0IHg9IjQ0IiB5PSI1MCIgZm9udC1mYW1pbHk9IlNlZ29lIFVJLCBBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC13ZWlnaHQ9IjgwMCIgZm9udC1zaXplPSIxMy41IiBsZXR0ZXItc3BhY2luZz0iMS40IiBmaWxsPSIjMWUzYTRjIiBmaWxsLW9wYWNpdHk9IjAuMTEiPkFCIEd5YW5TZXR1PC90ZXh0PjwvZz48L3N2Zz4=")!important}
+      @media print{.nn-wm-overlay{display:none!important}}
       #nnBody .nn-sec{background:#eef4f8;border-left:4px solid #1e3a4c;color:#1e3a4c;font-weight:800;font-size:15px;padding:8px 13px;border-radius:0 8px 8px 0;margin:18px 0 9px}
       #nnBody .nn-sub{font-weight:700;font-size:14px;color:#1e3a4c;margin:11px 0 4px}
       #nnBody .nn-table-wrap{overflow-x:auto;margin:9px 0 12px}
@@ -393,6 +393,13 @@
       #nnBody .nn-ans{margin-top:6px;padding:6px 10px;background:#faf7f0;border-left:3.5px solid #b89b67;font-size:13.5px;border-radius:4px;color:#1e293b}
     `;
     document.head.appendChild(st);
+    const sheet = document.getElementById('nnNoteSheet');
+    if (sheet && !sheet.querySelector('.nn-wm-overlay')) {
+      const ov = document.createElement('div');
+      ov.className = 'nn-wm-overlay';
+      ov.setAttribute('aria-hidden', 'true');
+      sheet.appendChild(ov);
+    }
   }
 
   function init() {
