@@ -1992,5 +1992,2049 @@ window.AB_LP_DATA = {
       "Why should wet food scraps never be mixed with dry plastic and paper?",
       "Why is reusing an old glass jar better than buying a new plastic bottle?"
     ]
-  }
+  },
+  "4|English|1": {
+  "periods": "6 Periods",
+  "concepts": [
+    "Theme & Reading Comprehension: Together We Can (Unit 1: My Land)",
+    "Vocabulary, Synonyms, Opposites & Usage (8+ target words)",
+    "Grammar Focus: Collective Nouns, Prepositions & Future ‘will’",
+    "Creative Writing, Speaking & Real-life Indian Context"
+  ],
+  "lo": [
+    "Reads and comprehends 'Together We Can' aloud with appropriate expression, rhythm, and fluency (C-1.1).",
+    "Applies target grammar (Collective Nouns, Prepositions & Future ‘will’) accurately in speaking, sorting activities, and notebook writing.",
+    "Answers multi-type competency questions (MCQs, SAQ, LAQ, HOTS) and composes guided creative responses."
+  ],
+  "ped": [
+    "Prior-knowledge activation through picture walk, bilingual Hindi bridge, and interactive oral questioning.",
+    "Inductive grammar discovery using the reusable 'Collective Nouns & Prepositions Sorting Board' and collaborative pair sorting.",
+    "Scaffolded writing practice (sentence frames, guided paragraph/dialogue) with peer review and rubric feedback."
+  ],
+  "intg": "Integrated with TWAU (community/nature/safety), Art (TLM craft & drawing), and Music/Sports where relevant.",
+  "ass": "Formative observation during sorting games, oral fluency checks, and written CBQ/SAQ/LAQ notebook check.",
+  "res": "NCERT Santoor Class 4 (Together We Can), Collective Nouns & Prepositions Sorting Board, Printable A4 Cut-Out Sheet, Live Classroom Tool.",
+  "skills": "Listening, Speaking, Reading, Guided Writing, Critical Thinking (HOTS), Collaboration.",
+  "ext": "Extended home connection connecting vocabulary, grammar, and Indian family/community examples.",
+  "tlm": {
+    "name": "Collective Nouns & Prepositions Sorting Board",
+    "cost": "₹0–₹15",
+    "time": "15 mins",
+    "materials": "1 cardboard base, 3 colored envelopes (People/Animals/Things), 4 preposition cards (above, below, across, through), White word strips & marker",
+    "make": "Title the board COLLECTIVE NOUNS & PREPOSITIONS. Paste 3 sorting pockets: People, Animals, Things. Arrange 4 position cards with dot-and-line visuals on the right.",
+    "use": "Students sort noun strips and frame one preposition sentence aloud.",
+    "game": "Sort & Point! — Call out a noun like 'wolves' or 'flowers'. Students clap once (People), twice (Animals), or thrice (Things) and shout the collective noun!"
+  },
+  "homework": [
+    "Learn and use 5 new words from 'Together We Can' in your own sentences.",
+    "Complete 3 MCQs, 2 SAQs, and 1 LAQ from the AB GyanSetu Chapter Question Bank.",
+    "Write a 4-role <i>Swachh Vidyalaya</i> teamwork plan using <b>will</b> (Riya will…, Kabir will…, Ananya will…, I will…). Speak with a partner about your favourite festival and food."
+  ],
+  "cbq": [
+    "Two friends in your Kabaddi team argue after losing. As captain, what 3 steps will you take?",
+    "Spot the error: ‘A herd of birds flew on the bridge.’"
+  ]
+},
+  "4|English|2": {
+  "periods": "6 Periods",
+  "concepts": [
+    "Theme & Reading Comprehension: The Tinkling Bells (Unit 1: My Land)",
+    "Vocabulary, Synonyms, Opposites & Usage (8+ target words)",
+    "Grammar Focus: Degrees of Comparison (-er + than, the -est)",
+    "Creative Writing, Speaking & Real-life Indian Context"
+  ],
+  "lo": [
+    "Reads and comprehends 'The Tinkling Bells' aloud with appropriate expression, rhythm, and fluency (C-1.2).",
+    "Applies target grammar (Degrees of Comparison (-er + than, the -est)) accurately in speaking, sorting activities, and notebook writing.",
+    "Answers multi-type competency questions (MCQs, SAQ, LAQ, HOTS) and composes guided creative responses."
+  ],
+  "ped": [
+    "Prior-knowledge activation through picture walk, bilingual Hindi bridge, and interactive oral questioning.",
+    "Inductive grammar discovery using the reusable 'Degrees of Comparison Ladder Board (-er / -est)' and collaborative pair sorting.",
+    "Scaffolded writing practice (sentence frames, guided paragraph/dialogue) with peer review and rubric feedback."
+  ],
+  "intg": "Integrated with TWAU (community/nature/safety), Art (TLM craft & drawing), and Music/Sports where relevant.",
+  "ass": "Formative observation during sorting games, oral fluency checks, and written CBQ/SAQ/LAQ notebook check.",
+  "res": "NCERT Santoor Class 4 (The Tinkling Bells), Degrees of Comparison Ladder Board (-er / -est), Printable A4 Cut-Out Sheet, Live Classroom Tool.",
+  "skills": "Listening, Speaking, Reading, Guided Writing, Critical Thinking (HOTS), Collaboration.",
+  "ext": "Extended home connection connecting vocabulary, grammar, and Indian family/community examples.",
+  "tlm": {
+    "name": "Degrees of Comparison Ladder Board (-er / -est)",
+    "cost": "₹0–₹15",
+    "time": "15 mins",
+    "materials": "1 cardboard base, 3 rising colored paper ladders, Adjective tiles & rule strip, Marker & clips",
+    "make": "Paste 3 rising ladder columns labeled Base, Two (-er + than), Group (the -est). Place adjective family tiles (small, bright, shiny). Add bottom rule strip: 'than → compare 2 | the → compare 3+'.",
+    "use": "Students arrange mixed tiles on the ladder and speak full comparison sentences.",
+    "game": "2 or 3+ Comparison Snap! — Show 2 pencils (shout '-er!') or 3+ pencils (shout '-est!') and make a complete comparison sentence!"
+  },
+  "homework": [
+    "Learn and use 5 new words from 'The Tinkling Bells' in your own sentences.",
+    "Complete 3 MCQs, 2 SAQs, and 1 LAQ from the AB GyanSetu Chapter Question Bank.",
+    "Write a short 6-line dialogue between a buyer and an honest shopkeeper using <b>politely, mistake, honest, smaller, biggest</b>. Try playing ‘Pretend Shop’ in pairs!"
+  ],
+  "cbq": [
+    "At a local shop, you buy a ₹15 notebook with a ₹50 note and get ₹45 back. What should you do?",
+    "Put in order: returned money · lost Dadaji’s money · bought bells · wanted bells for Tara."
+  ]
+},
+  "4|English|3": {
+  "periods": "6 Periods",
+  "concepts": [
+    "Theme & Reading Comprehension: Be Smart, Be Safe (Unit 1: My Land)",
+    "Vocabulary, Synonyms, Opposites & Usage (8+ target words)",
+    "Grammar Focus: Countable (C) vs Uncountable (U) Nouns",
+    "Creative Writing, Speaking & Real-life Indian Context"
+  ],
+  "lo": [
+    "Reads and comprehends 'Be Smart, Be Safe' aloud with appropriate expression, rhythm, and fluency (C-1.2).",
+    "Applies target grammar (Countable (C) vs Uncountable (U) Nouns) accurately in speaking, sorting activities, and notebook writing.",
+    "Answers multi-type competency questions (MCQs, SAQ, LAQ, HOTS) and composes guided creative responses."
+  ],
+  "ped": [
+    "Prior-knowledge activation through picture walk, bilingual Hindi bridge, and interactive oral questioning.",
+    "Inductive grammar discovery using the reusable 'Countable vs Uncountable Sorting Pockets Board' and collaborative pair sorting.",
+    "Scaffolded writing practice (sentence frames, guided paragraph/dialogue) with peer review and rubric feedback."
+  ],
+  "intg": "Integrated with TWAU (community/nature/safety), Art (TLM craft & drawing), and Music/Sports where relevant.",
+  "ass": "Formative observation during sorting games, oral fluency checks, and written CBQ/SAQ/LAQ notebook check.",
+  "res": "NCERT Santoor Class 4 (Be Smart, Be Safe), Countable vs Uncountable Sorting Pockets Board, Printable A4 Cut-Out Sheet, Live Classroom Tool.",
+  "skills": "Listening, Speaking, Reading, Guided Writing, Critical Thinking (HOTS), Collaboration.",
+  "ext": "Extended home connection connecting vocabulary, grammar, and Indian family/community examples.",
+  "tlm": {
+    "name": "Countable vs Uncountable Sorting Pockets Board",
+    "cost": "₹0–₹15",
+    "time": "15 mins",
+    "materials": "1 cardboard base, 2 colored envelopes (Countable C / Uncountable U), Word strips & marker",
+    "make": "Title the board COUNTABLE vs UNCOUNTABLE. Paste yellow pocket 'Countable (C)' and green pocket 'Uncountable (U)'. Mix word strips (buses, helmets, bananas, traffic, milk, safety).",
+    "use": "Students test 'Can I say 1, 2, 3?' before dropping each strip in the right pocket.",
+    "game": "C or U Hands-Up! — Read a noun aloud. Show fingers (C) if countable, or cross arms (U) if uncountable!"
+  },
+  "homework": [
+    "Learn and use 5 new words from 'Be Smart, Be Safe' in your own sentences.",
+    "Complete 3 MCQs, 2 SAQs, and 1 LAQ from the AB GyanSetu Chapter Question Bank.",
+    "Write a 5-step recipe (like a Banana Milkshake or Nimbu Paani) and underline <b>countable</b> nouns and circle <b>uncountable</b> nouns!"
+  ],
+  "cbq": [
+    "Your younger brother wants to chase a cricket ball onto the main road. What will you do?",
+    "Sort: <i>biscuits, curd, helmets, speed</i> into Countable (C) and Uncountable (U)."
+  ]
+},
+  "4|English|4": {
+  "periods": "5 Periods",
+  "concepts": [
+    "Theme & Reading Comprehension: One Thing at a Time (Unit 2: My Beautiful World)",
+    "Vocabulary, Synonyms, Opposites & Usage (8+ target words)",
+    "Grammar Focus: Time Clause ‘while’ & Daily Routine Verbs",
+    "Creative Writing, Speaking & Real-life Indian Context"
+  ],
+  "lo": [
+    "Reads and comprehends 'One Thing at a Time' aloud with appropriate expression, rhythm, and fluency (C-1.1).",
+    "Applies target grammar (Time Clause ‘while’ & Daily Routine Verbs) accurately in speaking, sorting activities, and notebook writing.",
+    "Answers multi-type competency questions (MCQs, SAQ, LAQ, HOTS) and composes guided creative responses."
+  ],
+  "ped": [
+    "Prior-knowledge activation through picture walk, bilingual Hindi bridge, and interactive oral questioning.",
+    "Inductive grammar discovery using the reusable 'Time & Action ‘while’ Routine Board' and collaborative pair sorting.",
+    "Scaffolded writing practice (sentence frames, guided paragraph/dialogue) with peer review and rubric feedback."
+  ],
+  "intg": "Integrated with TWAU (community/nature/safety), Art (TLM craft & drawing), and Music/Sports where relevant.",
+  "ass": "Formative observation during sorting games, oral fluency checks, and written CBQ/SAQ/LAQ notebook check.",
+  "res": "NCERT Santoor Class 4 (One Thing at a Time), Time & Action ‘while’ Routine Board, Printable A4 Cut-Out Sheet, Live Classroom Tool.",
+  "skills": "Listening, Speaking, Reading, Guided Writing, Critical Thinking (HOTS), Collaboration.",
+  "ext": "Extended home connection connecting vocabulary, grammar, and Indian family/community examples.",
+  "tlm": {
+    "name": "Time & Action ‘while’ Routine Board",
+    "cost": "₹0–₹15",
+    "time": "15 mins",
+    "materials": "1 cardboard sheet, 4 colored horizontal strips, Sentence banner & marker",
+    "make": "Paste sentence frame 'Work while you work, and play while you play.' at top. Arrange 4 routine strips: Morning, School, Evening, Night. Students insert their own verb (read, cycle, sweep, sleep) and read aloud using Simple Present.",
+    "use": "Students insert their own verb (read, cycle, sweep, sleep) and read aloud using Simple Present.",
+    "game": "While Mime Game! — One student mimes a daily habit (brushing teeth, reading, skipping). Classmates guess and frame: 'He studies while we sit!'"
+  },
+  "homework": [
+    "Learn and use 5 new words from 'One Thing at a Time' in your own sentences.",
+    "Complete 3 MCQs, 2 SAQs, and 1 LAQ from the AB GyanSetu Chapter Question Bank.",
+    "Design your <b>4-Block Sunday Routine</b> (Morning, Afternoon, Evening, Night) using <b>while</b> in at least 2 sentences!"
+  ],
+  "cbq": [
+    "Rohan tries to eat snacks, watch cartoons, and write his test notes together. Give him 2 smart tips.",
+    "Solve the riddle from the chapter: ‘Tall lady in a white frock, yellow face, red nose—the longer she stands, the shorter she grows.’"
+  ]
+},
+  "4|English|5": {
+  "periods": "6 Periods",
+  "concepts": [
+    "Theme & Reading Comprehension: The Old Stag (Unit 2: My Beautiful World)",
+    "Vocabulary, Synonyms, Opposites & Usage (8+ target words)",
+    "Grammar Focus: Cause → Effect Connectors (because, so, therefore)",
+    "Creative Writing, Speaking & Real-life Indian Context"
+  ],
+  "lo": [
+    "Reads and comprehends 'The Old Stag' aloud with appropriate expression, rhythm, and fluency (C-1.2).",
+    "Applies target grammar (Cause → Effect Connectors (because, so, therefore)) accurately in speaking, sorting activities, and notebook writing.",
+    "Answers multi-type competency questions (MCQs, SAQ, LAQ, HOTS) and composes guided creative responses."
+  ],
+  "ped": [
+    "Prior-knowledge activation through picture walk, bilingual Hindi bridge, and interactive oral questioning.",
+    "Inductive grammar discovery using the reusable 'Cause → Effect Builder Board' and collaborative pair sorting.",
+    "Scaffolded writing practice (sentence frames, guided paragraph/dialogue) with peer review and rubric feedback."
+  ],
+  "intg": "Integrated with TWAU (community/nature/safety), Art (TLM craft & drawing), and Music/Sports where relevant.",
+  "ass": "Formative observation during sorting games, oral fluency checks, and written CBQ/SAQ/LAQ notebook check.",
+  "res": "NCERT Santoor Class 4 (The Old Stag), Cause → Effect Builder Board, Printable A4 Cut-Out Sheet, Live Classroom Tool.",
+  "skills": "Listening, Speaking, Reading, Guided Writing, Critical Thinking (HOTS), Collaboration.",
+  "ext": "Extended home connection connecting vocabulary, grammar, and Indian family/community examples.",
+  "tlm": {
+    "name": "Cause → Effect Builder Board",
+    "cost": "₹0–₹15",
+    "time": "15 mins",
+    "materials": "1 cardboard base, 2 columns (CAUSE / EFFECT), 6 pastel matching cards & marker arrows",
+    "make": "Draw two columns: CAUSE (Why?) and EFFECT (Result) linked with bold arrows. Shuffle the 6 pastel cards and hand them to groups. Students match each cause to its effect and join them aloud using 'because' or 'so'.",
+    "use": "Students match each cause to its effect and join them aloud using 'because' or 'so'.",
+    "game": "Because or So? — Read two short facts. Students clap for 'because' (Effect first) or jump for 'so' (Cause first)!"
+  },
+  "homework": [
+    "Learn and use 5 new words from 'The Old Stag' in your own sentences.",
+    "Complete 3 MCQs, 2 SAQs, and 1 LAQ from the AB GyanSetu Chapter Question Bank.",
+    "Write a 4-line <b>“Save Our School Trees”</b> pledge using <i>because</i> and <i>so</i> at least once each!"
+  ],
+  "cbq": [
+    "Make a Cause–Effect sentence from: <i>People cut down too many trees</i> / <i>Birds lose their homes.</i>",
+    "If your friend leaves a tap running while brushing, what polite advice will you give?"
+  ]
+},
+  "4|English|6": {
+  "periods": "6 Periods",
+  "concepts": [
+    "Theme & Reading Comprehension: Braille (Unit 2: My Beautiful World)",
+    "Vocabulary, Synonyms, Opposites & Usage (8+ target words)",
+    "Grammar Focus: Past Continuous Tense (was / were + verb-ing)",
+    "Creative Writing, Speaking & Real-life Indian Context"
+  ],
+  "lo": [
+    "Reads and comprehends 'Braille' aloud with appropriate expression, rhythm, and fluency (C-1.2).",
+    "Applies target grammar (Past Continuous Tense (was / were + verb-ing)) accurately in speaking, sorting activities, and notebook writing.",
+    "Answers multi-type competency questions (MCQs, SAQ, LAQ, HOTS) and composes guided creative responses."
+  ],
+  "ped": [
+    "Prior-knowledge activation through picture walk, bilingual Hindi bridge, and interactive oral questioning.",
+    "Inductive grammar discovery using the reusable 'Past Continuous Pockets Board (was / were + ing)' and collaborative pair sorting.",
+    "Scaffolded writing practice (sentence frames, guided paragraph/dialogue) with peer review and rubric feedback."
+  ],
+  "intg": "Integrated with TWAU (community/nature/safety), Art (TLM craft & drawing), and Music/Sports where relevant.",
+  "ass": "Formative observation during sorting games, oral fluency checks, and written CBQ/SAQ/LAQ notebook check.",
+  "res": "NCERT Santoor Class 4 (Braille), Past Continuous Pockets Board (was / were + ing), Printable A4 Cut-Out Sheet, Live Classroom Tool.",
+  "skills": "Listening, Speaking, Reading, Guided Writing, Critical Thinking (HOTS), Collaboration.",
+  "ext": "Extended home connection connecting vocabulary, grammar, and Indian family/community examples.",
+  "tlm": {
+    "name": "Past Continuous Pockets Board (was / were + ing)",
+    "cost": "₹0–₹15",
+    "time": "15 mins",
+    "materials": "1 cardboard base, 2 colored envelopes (was / were), Verb-ing strips & formula strip",
+    "make": "Title the board PAST CONTINUOUS: was / were + ing. Paste pockets: 'was (I/He/She/It)' and 'were (You/We/They)'. Attach formula strip 'Subject + was/were + verb-ing' at bottom.",
+    "use": "Call out a subject; students choose the pocket + a verb-ing card to speak a sentence.",
+    "game": "Was or Were Freeze! — Say a subject ('My friends', 'Riya', 'You'). Students jump left for WAS or right for WERE and add any -ing action!"
+  },
+  "homework": [
+    "Learn and use 5 new words from 'Braille' in your own sentences.",
+    "Complete 3 MCQs, 2 SAQs, and 1 LAQ from the AB GyanSetu Chapter Question Bank.",
+    "Paste small <b>bindis</b> on paper to spell <b>CAT</b> or your name in raised dots—then write 4 sentences using <i>was / were + -ing</i> describing what your classmates were doing yesterday!"
+  ],
+  "cbq": [
+    "Convert to Past Continuous: ‘Grandfather is searching for his spectacles’ and ‘Birds are flying.’",
+    "List 2 ways you keep your eyes safe during Diwali or at school."
+  ]
+},
+  "4|English|7": {
+  "periods": "5 Periods",
+  "concepts": [
+    "Theme & Reading Comprehension: Fit Body, Fit Mind, Fit Nation (Unit 3: Fun with Games)",
+    "Vocabulary, Synonyms, Opposites & Usage (8+ target words)",
+    "Grammar Focus: Adjectives (Describing Words) & Rhyming Pairs",
+    "Creative Writing, Speaking & Real-life Indian Context"
+  ],
+  "lo": [
+    "Reads and comprehends 'Fit Body, Fit Mind, Fit Nation' aloud with appropriate expression, rhythm, and fluency (C-1.1).",
+    "Applies target grammar (Adjectives (Describing Words) & Rhyming Pairs) accurately in speaking, sorting activities, and notebook writing.",
+    "Answers multi-type competency questions (MCQs, SAQ, LAQ, HOTS) and composes guided creative responses."
+  ],
+  "ped": [
+    "Prior-knowledge activation through picture walk, bilingual Hindi bridge, and interactive oral questioning.",
+    "Inductive grammar discovery using the reusable 'Adjectives & Rhyming Pairs Board' and collaborative pair sorting.",
+    "Scaffolded writing practice (sentence frames, guided paragraph/dialogue) with peer review and rubric feedback."
+  ],
+  "intg": "Integrated with TWAU (community/nature/safety), Art (TLM craft & drawing), and Music/Sports where relevant.",
+  "ass": "Formative observation during sorting games, oral fluency checks, and written CBQ/SAQ/LAQ notebook check.",
+  "res": "NCERT Santoor Class 4 (Fit Body, Fit Mind, Fit Nation), Adjectives & Rhyming Pairs Board, Printable A4 Cut-Out Sheet, Live Classroom Tool.",
+  "skills": "Listening, Speaking, Reading, Guided Writing, Critical Thinking (HOTS), Collaboration.",
+  "ext": "Extended home connection connecting vocabulary, grammar, and Indian family/community examples.",
+  "tlm": {
+    "name": "Adjectives & Rhyming Pairs Board",
+    "cost": "₹0–₹15",
+    "time": "15 mins",
+    "materials": "1 cardboard base, 4 pastel adjective tiles, 4 matching rhyming pair strips & marker",
+    "make": "Place 'Describing Words' column on left (active, graceful, swift, cheerful). Place rhyming pair cards on right (hockey/rocky, skates/mistakes, guitar/sitar, race/pace). Students match rhymes and pair each adjective with a classmate’s name!",
+    "use": "Students match rhymes and pair each adjective with a classmate’s name!",
+    "game": "Name & Quality Circle! — Go around in a circle. Each student says a describing word matching their name's first letter (e.g., 'Happy Harsh!') with an action!"
+  },
+  "homework": [
+    "Learn and use 5 new words from 'Fit Body, Fit Mind, Fit Nation' in your own sentences.",
+    "Complete 3 MCQs, 2 SAQs, and 1 LAQ from the AB GyanSetu Chapter Question Bank.",
+    "Write a 4-line rhyming verse celebrating your class’s favourite game or hobby using at least 2 adjectives!"
+  ],
+  "cbq": [
+    "Create your own alliteration line like ‘Active Anant’ using your name’s first letter.",
+    "List 3 Indian national sports stars who inspire you to stay fit."
+  ]
+},
+  "4|English|8": {
+  "periods": "6 Periods",
+  "concepts": [
+    "Theme & Reading Comprehension: The Lagori Champions (Unit 3: Fun with Games)",
+    "Vocabulary, Synonyms, Opposites & Usage (8+ target words)",
+    "Grammar Focus: Story Sequencing & Action/Sports Verbs",
+    "Creative Writing, Speaking & Real-life Indian Context"
+  ],
+  "lo": [
+    "Reads and comprehends 'The Lagori Champions' aloud with appropriate expression, rhythm, and fluency (C-1.2).",
+    "Applies target grammar (Story Sequencing & Action/Sports Verbs) accurately in speaking, sorting activities, and notebook writing.",
+    "Answers multi-type competency questions (MCQs, SAQ, LAQ, HOTS) and composes guided creative responses."
+  ],
+  "ped": [
+    "Prior-knowledge activation through picture walk, bilingual Hindi bridge, and interactive oral questioning.",
+    "Inductive grammar discovery using the reusable 'Story Sequence & Sports Verbs Board' and collaborative pair sorting.",
+    "Scaffolded writing practice (sentence frames, guided paragraph/dialogue) with peer review and rubric feedback."
+  ],
+  "intg": "Integrated with TWAU (community/nature/safety), Art (TLM craft & drawing), and Music/Sports where relevant.",
+  "ass": "Formative observation during sorting games, oral fluency checks, and written CBQ/SAQ/LAQ notebook check.",
+  "res": "NCERT Santoor Class 4 (The Lagori Champions), Story Sequence & Sports Verbs Board, Printable A4 Cut-Out Sheet, Live Classroom Tool.",
+  "skills": "Listening, Speaking, Reading, Guided Writing, Critical Thinking (HOTS), Collaboration.",
+  "ext": "Extended home connection connecting vocabulary, grammar, and Indian family/community examples.",
+  "tlm": {
+    "name": "Story Sequence & Sports Verbs Board",
+    "cost": "₹0–₹15",
+    "time": "15 mins",
+    "materials": "1 cardboard base, 4 colored sequence arrows, 3 large verb cards (throw, dodge, rebuild)",
+    "make": "Fix 4 numbered arrows on left: 1. First, 2. Next, 3. Then, 4. Finally. Place verb cards (throw, dodge, rebuild) on right. Mix story strips and ask teams to sequence the match and pick matching action verbs.",
+    "use": "Mix story strips and ask teams to sequence the match and pick matching action verbs.",
+    "game": "Action Verb Charades! — Pick a verb card (throw, dodge, rebuild, stack). Mime it silently while teams guess the exact verb and spell it!"
+  },
+  "homework": [
+    "Learn and use 5 new words from 'The Lagori Champions' in your own sentences.",
+    "Complete 3 MCQs, 2 SAQs, and 1 LAQ from the AB GyanSetu Chapter Question Bank.",
+    "Write a 4-step <b>“How to Play My Favourite Street Game”</b> guide using <b>First, Next, Then, Finally</b> and 3 action verbs!"
+  ],
+  "cbq": [
+    "Put these events in order: (a) Rebuilt stack (b) Referee blew whistle (c) Both teams shook hands (d) Nidhi scattered stones.",
+    "What does calling the same game ‘Lagori’ and ‘Satoliya’ tell us about India?"
+  ]
+},
+  "4|English|9": {
+  "periods": "6 Periods",
+  "concepts": [
+    "Theme & Reading Comprehension: Hekko (Unit 3: Fun with Games)",
+    "Vocabulary, Synonyms, Opposites & Usage (8+ target words)",
+    "Grammar Focus: Simple Past (-ed) & Homophones",
+    "Creative Writing, Speaking & Real-life Indian Context"
+  ],
+  "lo": [
+    "Reads and comprehends 'Hekko' aloud with appropriate expression, rhythm, and fluency (C-1.2).",
+    "Applies target grammar (Simple Past (-ed) & Homophones) accurately in speaking, sorting activities, and notebook writing.",
+    "Answers multi-type competency questions (MCQs, SAQ, LAQ, HOTS) and composes guided creative responses."
+  ],
+  "ped": [
+    "Prior-knowledge activation through picture walk, bilingual Hindi bridge, and interactive oral questioning.",
+    "Inductive grammar discovery using the reusable 'Past Tense (-ed) & Homophones Board' and collaborative pair sorting.",
+    "Scaffolded writing practice (sentence frames, guided paragraph/dialogue) with peer review and rubric feedback."
+  ],
+  "intg": "Integrated with TWAU (community/nature/safety), Art (TLM craft & drawing), and Music/Sports where relevant.",
+  "ass": "Formative observation during sorting games, oral fluency checks, and written CBQ/SAQ/LAQ notebook check.",
+  "res": "NCERT Santoor Class 4 (Hekko), Past Tense (-ed) & Homophones Board, Printable A4 Cut-Out Sheet, Live Classroom Tool.",
+  "skills": "Listening, Speaking, Reading, Guided Writing, Critical Thinking (HOTS), Collaboration.",
+  "ext": "Extended home connection connecting vocabulary, grammar, and Indian family/community examples.",
+  "tlm": {
+    "name": "Past Tense (-ed) & Homophones Board",
+    "cost": "₹0–₹15",
+    "time": "15 mins",
+    "materials": "1 cardboard base, 3 laminated verb-shift cards, 3 pastel homophone pair cards",
+    "make": "Place VERB SHIFTS on left (live→lived, challenge→challenged, declare→declared). Place HOMOPHONES on right (their/there, two/too, hear/here). Call out a homophone sentence; students tap the exact spelling and explain its meaning.",
+    "use": "Call out a homophone sentence; students tap the exact spelling and explain its meaning.",
+    "game": "Homophone Showdown! — Read a blank sentence ('Put your bag ___'). Teams write 'there' or 'their' on slates and hold it up in 5 seconds!"
+  },
+  "homework": [
+    "Learn and use 5 new words from 'Hekko' in your own sentences.",
+    "Complete 3 MCQs, 2 SAQs, and 1 LAQ from the AB GyanSetu Chapter Question Bank.",
+    "Invent your own playground game! Write its <b>Name</b>, <b>Number of Players</b>, <b>3 Rules</b>, and use at least 2 past-tense (-ed) verbs."
+  ],
+  "cbq": [
+    "Identify the games from clues: (a) Chanting game across a line (b) Two wooden sticks (c) Glass marbles.",
+    "Pick the correct homophones: ‘___ (Two/Too) boys went ___ (their/there) to play.’"
+  ]
+},
+  "4|English|10": {
+  "periods": "5 Periods",
+  "concepts": [
+    "Theme & Reading Comprehension: The Swing (Unit 4: Up High)",
+    "Vocabulary, Synonyms, Opposites & Usage (8+ target words)",
+    "Grammar Focus: Same Word as Noun vs Verb (+ Prepositions)",
+    "Creative Writing, Speaking & Real-life Indian Context"
+  ],
+  "lo": [
+    "Reads and comprehends 'The Swing' aloud with appropriate expression, rhythm, and fluency (C-1.1).",
+    "Applies target grammar (Same Word as Noun vs Verb (+ Prepositions)) accurately in speaking, sorting activities, and notebook writing.",
+    "Answers multi-type competency questions (MCQs, SAQ, LAQ, HOTS) and composes guided creative responses."
+  ],
+  "ped": [
+    "Prior-knowledge activation through picture walk, bilingual Hindi bridge, and interactive oral questioning.",
+    "Inductive grammar discovery using the reusable 'Same Word: Noun vs Verb Pockets Board' and collaborative pair sorting.",
+    "Scaffolded writing practice (sentence frames, guided paragraph/dialogue) with peer review and rubric feedback."
+  ],
+  "intg": "Integrated with TWAU (community/nature/safety), Art (TLM craft & drawing), and Music/Sports where relevant.",
+  "ass": "Formative observation during sorting games, oral fluency checks, and written CBQ/SAQ/LAQ notebook check.",
+  "res": "NCERT Santoor Class 4 (The Swing), Same Word: Noun vs Verb Pockets Board, Printable A4 Cut-Out Sheet, Live Classroom Tool.",
+  "skills": "Listening, Speaking, Reading, Guided Writing, Critical Thinking (HOTS), Collaboration.",
+  "ext": "Extended home connection connecting vocabulary, grammar, and Indian family/community examples.",
+  "tlm": {
+    "name": "Same Word: Noun vs Verb Pockets Board",
+    "cost": "₹0–₹15",
+    "time": "15 mins",
+    "materials": "1 cardboard base, 2 colored envelopes (NOUN / VERB), 4 laminated cards (swing, dance, wave, watch)",
+    "make": "Paste blue pocket 'NOUN (Naming Word)' and yellow pocket 'VERB (Action Word)'. Read a sentence using swing/dance/wave/watch. Students decide if it names a thing or shows an action and drop it in the right pocket.",
+    "use": "Students decide if it names a thing or shows an action and drop it in the right pocket.",
+    "game": "Noun or Verb Rapid Fire! — Read a sentence aloud. Students touch their head for NOUN (thing) or jog in place for VERB (action)!"
+  },
+  "homework": [
+    "Learn and use 5 new words from 'The Swing' in your own sentences.",
+    "Complete 3 MCQs, 2 SAQs, and 1 LAQ from the AB GyanSetu Chapter Question Bank.",
+    "Draw a <b>Magical Swing</b> and write 2 sentences each using <b>swing, dance, wave, watch</b> (once as a noun, once as a verb!)."
+  ],
+  "cbq": [
+    "Identify Noun or Verb for the bold word: (a) Check the time on your <b>watch</b>. (b) We <b>dance</b> in harmony.",
+    "Where do swings get used safely in your school or park? Mention 2 safety habits."
+  ]
+},
+  "4|English|11": {
+  "periods": "6 Periods",
+  "concepts": [
+    "Theme & Reading Comprehension: A Journey to the Magical Mountains (Unit 4: Up High)",
+    "Vocabulary, Synonyms, Opposites & Usage (8+ target words)",
+    "Grammar Focus: Descriptive Adjectives & Travel Connectors",
+    "Creative Writing, Speaking & Real-life Indian Context"
+  ],
+  "lo": [
+    "Reads and comprehends 'A Journey to the Magical Mountains' aloud with appropriate expression, rhythm, and fluency (C-1.2).",
+    "Applies target grammar (Descriptive Adjectives & Travel Connectors) accurately in speaking, sorting activities, and notebook writing.",
+    "Answers multi-type competency questions (MCQs, SAQ, LAQ, HOTS) and composes guided creative responses."
+  ],
+  "ped": [
+    "Prior-knowledge activation through picture walk, bilingual Hindi bridge, and interactive oral questioning.",
+    "Inductive grammar discovery using the reusable 'Travel Words & Connectors Board' and collaborative pair sorting.",
+    "Scaffolded writing practice (sentence frames, guided paragraph/dialogue) with peer review and rubric feedback."
+  ],
+  "intg": "Integrated with TWAU (community/nature/safety), Art (TLM craft & drawing), and Music/Sports where relevant.",
+  "ass": "Formative observation during sorting games, oral fluency checks, and written CBQ/SAQ/LAQ notebook check.",
+  "res": "NCERT Santoor Class 4 (A Journey to the Magical Mountains), Travel Words & Connectors Board, Printable A4 Cut-Out Sheet, Live Classroom Tool.",
+  "skills": "Listening, Speaking, Reading, Guided Writing, Critical Thinking (HOTS), Collaboration.",
+  "ext": "Extended home connection connecting vocabulary, grammar, and Indian family/community examples.",
+  "tlm": {
+    "name": "Travel Words & Connectors Board",
+    "cost": "₹0–₹15",
+    "time": "15 mins",
+    "materials": "1 cardboard base, 4 mountain-icon adjective tiles, 4 colored connector cards (First, After that, Soon, Finally)",
+    "make": "Place 4 laminated adjective tiles on left (snowy, peaceful, winding, magical). Stack 4 colored connectors on right (First, After that, Soon, Finally). Students build a 4-sentence travel story orally picking 1 adjective + 1 connector per turn!",
+    "use": "Students build a 4-sentence travel story orally picking 1 adjective + 1 connector per turn!",
+    "game": "4-Sentence Trip Chain! — Four students stand up for First, After that, Soon, Finally—each adds one vivid sentence using a travel adjective!"
+  },
+  "homework": [
+    "Learn and use 5 new words from 'A Journey to the Magical Mountains' in your own sentences.",
+    "Complete 3 MCQs, 2 SAQs, and 1 LAQ from the AB GyanSetu Chapter Question Bank.",
+    "Design a <b>4-Line Travel Postcard</b> to your friend from a hill station using <i>snowy, peaceful, winding, magical</i>!"
+  ],
+  "cbq": [
+    "Upgrade this plain sentence using 2 adjectives: ‘We saw a mountain and a road.’",
+    "Why should travellers wear warm layers in high mountains even during summer?"
+  ]
+},
+  "4|English|12": {
+  "periods": "6 Periods",
+  "concepts": [
+    "Theme & Reading Comprehension: Maheshwar (Unit 4: Up High)",
+    "Vocabulary, Synonyms, Opposites & Usage (8+ target words)",
+    "Grammar Focus: Common vs Proper Nouns & Wh- Questions",
+    "Creative Writing, Speaking & Real-life Indian Context"
+  ],
+  "lo": [
+    "Reads and comprehends 'Maheshwar' aloud with appropriate expression, rhythm, and fluency (C-1.2).",
+    "Applies target grammar (Common vs Proper Nouns & Wh- Questions) accurately in speaking, sorting activities, and notebook writing.",
+    "Answers multi-type competency questions (MCQs, SAQ, LAQ, HOTS) and composes guided creative responses."
+  ],
+  "ped": [
+    "Prior-knowledge activation through picture walk, bilingual Hindi bridge, and interactive oral questioning.",
+    "Inductive grammar discovery using the reusable 'Proper Nouns & Wh- Questions Board' and collaborative pair sorting.",
+    "Scaffolded writing practice (sentence frames, guided paragraph/dialogue) with peer review and rubric feedback."
+  ],
+  "intg": "Integrated with TWAU (community/nature/safety), Art (TLM craft & drawing), and Music/Sports where relevant.",
+  "ass": "Formative observation during sorting games, oral fluency checks, and written CBQ/SAQ/LAQ notebook check.",
+  "res": "NCERT Santoor Class 4 (Maheshwar), Proper Nouns & Wh- Questions Board, Printable A4 Cut-Out Sheet, Live Classroom Tool.",
+  "skills": "Listening, Speaking, Reading, Guided Writing, Critical Thinking (HOTS), Collaboration.",
+  "ext": "Extended home connection connecting vocabulary, grammar, and Indian family/community examples.",
+  "tlm": {
+    "name": "Proper Nouns & Wh- Questions Board",
+    "cost": "₹0–₹15",
+    "time": "15 mins",
+    "materials": "1 cardboard base, 2 colored envelopes (Common / Proper Noun), 4 laminated Wh- question tiles",
+    "make": "Paste pockets: Common Noun (river, fort) and Proper Noun (Narmada, Maheshwar). Arrange 4 Wh- tiles on right (Who?, Where?, When?, Why?). Students pick a noun strip, drop it in the right pocket, and frame a matching Wh- question!",
+    "use": "Students pick a noun strip, drop it in the right pocket, and frame a matching Wh- question!",
+    "game": "Wh- Rapid Quiz! — Point to any Wh- tile (Who, Where, When, Why). Classmates instantly shout a complete question about Maheshwar or their school!"
+  },
+  "homework": [
+    "Learn and use 5 new words from 'Maheshwar' in your own sentences.",
+    "Complete 3 MCQs, 2 SAQs, and 1 LAQ from the AB GyanSetu Chapter Question Bank.",
+    "Write a <b>4-Question Heritage Quiz</b> (using <i>Who, Where, When, Why</i>) about any famous place in India, and swap with a friend to answer!"
+  ],
+  "cbq": [
+    "Capitalize the proper nouns: ‘rani ahilya bai lived in maheshwar near river narmada.’",
+    "Frame a Wh- question for the answer: ‘Skilled weavers make sarees on handlooms.’"
+  ]
+},
+  "4|Hindi|1": {
+  "periods": "6",
+  "concepts": [
+    "चिड़िया का गीत",
+    "कविता",
+    "तुकांत शब्द एवं भाववाचक संज्ञा"
+  ],
+  "lo": [
+    "पाठ 'चिड़िया का गीत' का शुद्ध उच्चारण व भावसहित वाचन करना और मुख्य भाव समझना।",
+    "व्याकरण बिंदु 'तुकांत शब्द एवं भाववाचक संज्ञा' की पहचान कर वाक्यों में सही प्रयोग करना।",
+    "पाठ के आधार पर मौखिक, लघु एवं दीर्घ उत्तरीय प्रश्नों के तर्कसंगत उत्तर लिखना।"
+  ],
+  "ped": [
+    "पूर्व-ज्ञान पर आधारित रोचक प्रश्न पूछकर पाठ का परिचय।",
+    "पाठ वाचन और शब्दार्थ चर्चा (तुकांत शब्द एवं भाववाचक संज्ञा के उदाहरणों सहित)।",
+    "TLM गतिविधि: तुकांत शब्द व भाववाचक संज्ञा पॉकेट चार्ट द्वारा समूह अभ्यास।",
+    "अभ्यास प्रश्न बैंक (SAQ/LAQ/HOTS) एवं सृजनात्मक लेखन।"
+  ],
+  "intg": "कला व जीवन-कौशल: पोस्टर निर्माण, संवाद वाचन और भारतीय सांस्कृतिक संदर्भों से जोड़ना।",
+  "ass": "मौखिक प्रश्नोत्तरी, TLM कार्ड छँटाई गतिविधि, कार्यपत्रक (SAQ/LAQ) और सहपाठी जाँच।",
+  "res": "NCERT वीणा कक्षा 4, श्यामपट्ट, तुकांत शब्द व भाववाचक संज्ञा पॉकेट चार्ट, AB GyanSetu डिजिटल नोट्स।",
+  "skills": "C-1.1, C-2.1, C-2.3 | भाषा बोध, तार्किक चिंतन एवं सृजनात्मक लेखन",
+  "ext": "कल्पना कीजिए आप एक नन्हीं चिड़िया हैं। अपनी पहली उड़ान पर 4 पंक्तियों की एक छोटी कविता या अनुभव लिखिए।",
+  "tlm": {
+    "name": "तुकांत शब्द व भाववाचक संज्ञा पॉकेट चार्ट",
+    "cost": "₹0–₹15",
+    "time": "15 मिनट",
+    "materials": "चार्ट पेपर, रंगीन लिफाफे/पॉकेट, स्केच पेन, शब्द कार्ड",
+    "make": "चार्ट पेपर पर दो पॉकेट चिपकाएँ: 'तुकांत शब्द' और 'भाववाचक संज्ञा'। अलग-अलग शब्द कार्ड तैयार करें (घर-पर, डाली-काली, सुंदरता, मित्रता)। बच्चे कार्ड पढ़कर सही पॉकेट में डालें और वाक्य बोलें।",
+    "use": "कविता वाचन के बाद हर बच्चा एक नया तुकांत जोड़ा बोर्ड पर जोड़े।",
+    "game": "तुकांत रेलगाड़ी — शिक्षक एक शब्द बोलें ('संसार'), बच्चे बारी-बारी से उसी लय वाले नए शब्द ('अपार', 'विचार', 'प्यार') जोड़कर रेल बनाएँ।"
+  },
+  "homework": [
+    "'चिड़िया का गीत' से 5 नए शब्दों के अर्थ और वाक्य कॉपी में लिखें।",
+    "AB GyanSetu प्रश्न बैंक से 3 MCQ, 2 SAQ और 1 LAQ हल करें।",
+    "कल्पना कीजिए आप एक नन्हीं चिड़िया हैं। अपनी पहली उड़ान पर 4 पंक्तियों की एक छोटी कविता या अनुभव लिखिए।"
+  ],
+  "cbq": [
+    "यदि आप पहली बार किसी नए शहर या स्कूल जाएँ तो चिड़िया की तरह कौन-सी नई बातें सीखना चाहेंगे?",
+    "घोंसले और खुले आसमान में क्या अंतर है? अपने जीवन से जोड़कर बताइए।"
+  ]
+},
+  "4|Hindi|2": {
+  "periods": "6",
+  "concepts": [
+    "बगीचे का घोंघा",
+    "कहानी",
+    "विशेषण एवं विलोम शब्द"
+  ],
+  "lo": [
+    "पाठ 'बगीचे का घोंघा' का शुद्ध उच्चारण व भावसहित वाचन करना और मुख्य भाव समझना।",
+    "व्याकरण बिंदु 'विशेषण एवं विलोम शब्द' की पहचान कर वाक्यों में सही प्रयोग करना।",
+    "पाठ के आधार पर मौखिक, लघु एवं दीर्घ उत्तरीय प्रश्नों के तर्कसंगत उत्तर लिखना।"
+  ],
+  "ped": [
+    "पूर्व-ज्ञान पर आधारित रोचक प्रश्न पूछकर पाठ का परिचय।",
+    "पाठ वाचन और शब्दार्थ चर्चा (विशेषण एवं विलोम शब्द के उदाहरणों सहित)।",
+    "TLM गतिविधि: विशेषण एवं विलोम शब्द मिलान बोर्ड द्वारा समूह अभ्यास।",
+    "अभ्यास प्रश्न बैंक (SAQ/LAQ/HOTS) एवं सृजनात्मक लेखन।"
+  ],
+  "intg": "कला व जीवन-कौशल: पोस्टर निर्माण, संवाद वाचन और भारतीय सांस्कृतिक संदर्भों से जोड़ना।",
+  "ass": "मौखिक प्रश्नोत्तरी, TLM कार्ड छँटाई गतिविधि, कार्यपत्रक (SAQ/LAQ) और सहपाठी जाँच।",
+  "res": "NCERT वीणा कक्षा 4, श्यामपट्ट, विशेषण एवं विलोम शब्द मिलान बोर्ड, AB GyanSetu डिजिटल नोट्स।",
+  "skills": "C-1.2, C-2.2, C-3.1 | भाषा बोध, तार्किक चिंतन एवं सृजनात्मक लेखन",
+  "ext": "बगीचे में घोंघा और तितली की एक छोटी बातचीत (4 संवाद) लिखिए।",
+  "tlm": {
+    "name": "विशेषण एवं विलोम शब्द मिलान बोर्ड",
+    "cost": "₹0–₹15",
+    "time": "15 मिनट",
+    "materials": "रंगीन चार्ट पेपर, धागा/ऊन, स्केच पेन, कागज की पर्चियाँ",
+    "make": "चार्ट पर बाएँ तरफ विशेषण और दाएँ तरफ विलोम शब्द पर्चियाँ चिपकाएँ। हर जोड़े के पास छोटे छेद या पिन लगाएँ। बच्चे धागे से सही विलोम जोड़े मिलाएँ।",
+    "use": "एक वाक्य में दोनों शब्दों का प्रयोग करें।",
+    "game": "उल्टा बोलो, सही बोलो — शिक्षक शब्द बोलें ('तेज़') और गेंद उछालें; जिस बच्चे को गेंद मिले, वह तुरंत उसका विलोम ('धीमा') बोले।"
+  },
+  "homework": [
+    "'बगीचे का घोंघा' से 5 नए शब्दों के अर्थ और वाक्य कॉपी में लिखें।",
+    "AB GyanSetu प्रश्न बैंक से 3 MCQ, 2 SAQ और 1 LAQ हल करें।",
+    "बगीचे में घोंघा और तितली की एक छोटी बातचीत (4 संवाद) लिखिए।"
+  ],
+  "cbq": [
+    "यदि आपका कोई सहपाठी धीरे-धीरे पढ़ता या लिखता है तो आप उसके साथ कैसा व्यवहार करेंगे?",
+    "अपने स्कूल के बगीचे के किन्हीं तीन विशेषण-विशेष्य जोड़े लिखिए।"
+  ]
+},
+  "4|Hindi|3": {
+  "periods": "5",
+  "concepts": [
+    "नीम",
+    "कविता",
+    "पर्यायवाची एवं क्रिया शब्द"
+  ],
+  "lo": [
+    "पाठ 'नीम' का शुद्ध उच्चारण व भावसहित वाचन करना और मुख्य भाव समझना।",
+    "व्याकरण बिंदु 'पर्यायवाची एवं क्रिया शब्द' की पहचान कर वाक्यों में सही प्रयोग करना।",
+    "पाठ के आधार पर मौखिक, लघु एवं दीर्घ उत्तरीय प्रश्नों के तर्कसंगत उत्तर लिखना।"
+  ],
+  "ped": [
+    "पूर्व-ज्ञान पर आधारित रोचक प्रश्न पूछकर पाठ का परिचय।",
+    "पाठ वाचन और शब्दार्थ चर्चा (पर्यायवाची एवं क्रिया शब्द के उदाहरणों सहित)।",
+    "TLM गतिविधि: पर्यायवाची एवं क्रिया वृक्ष चार्ट द्वारा समूह अभ्यास।",
+    "अभ्यास प्रश्न बैंक (SAQ/LAQ/HOTS) एवं सृजनात्मक लेखन।"
+  ],
+  "intg": "कला व जीवन-कौशल: पोस्टर निर्माण, संवाद वाचन और भारतीय सांस्कृतिक संदर्भों से जोड़ना।",
+  "ass": "मौखिक प्रश्नोत्तरी, TLM कार्ड छँटाई गतिविधि, कार्यपत्रक (SAQ/LAQ) और सहपाठी जाँच।",
+  "res": "NCERT वीणा कक्षा 4, श्यामपट्ट, पर्यायवाची एवं क्रिया वृक्ष चार्ट, AB GyanSetu डिजिटल नोट्स।",
+  "skills": "C-1.1, C-2.1, C-2.3 | भाषा बोध, तार्किक चिंतन एवं सृजनात्मक लेखन",
+  "ext": "एक छोटा पोस्टर नारा (Slogan) और 3 पंक्तियाँ 'नीम को बचाओ' पर लिखिए।",
+  "tlm": {
+    "name": "पर्यायवाची एवं क्रिया वृक्ष चार्ट",
+    "cost": "₹0–₹15",
+    "time": "15 मिनट",
+    "materials": "हरा व भूरा चार्ट पेपर, पत्ती के आकार के कार्ड, मार्कर, गोंद",
+    "make": "चार्ट पर एक बड़ा नीम का पेड़ बनाएँ। पेड़ की हर डाल पर मूल शब्द लिखें ('पेड़', 'हवा', 'जल', 'छाया')। बच्चे हरी पत्तियों पर पर्यायवाची और पीले कार्ड पर क्रिया शब्द चिपकाएँ।",
+    "use": "हर बच्चा एक वाक्य बोलकर कार्ड पढ़ाए।",
+    "game": "हरी पत्ती, पीली पत्ती — पर्यायवाची सुनते ही दोनों हाथ ऊपर (पेड़ की डाल) करें और क्रिया सुनते ही ताली बजाएँ।"
+  },
+  "homework": [
+    "'नीम' से 5 नए शब्दों के अर्थ और वाक्य कॉपी में लिखें।",
+    "AB GyanSetu प्रश्न बैंक से 3 MCQ, 2 SAQ और 1 LAQ हल करें।",
+    "एक छोटा पोस्टर नारा (Slogan) और 3 पंक्तियाँ 'नीम को बचाओ' पर लिखिए।"
+  ],
+  "cbq": [
+    "गर्मी में सीमेंट की सड़क के किनारे बैठना अच्छा लगेगा या नीम के पेड़ के नीचे? क्यों?",
+    "आपके घर में नीम या तुलसी का उपयोग कब होता है?"
+  ]
+},
+  "4|Hindi|4": {
+  "periods": "5",
+  "concepts": [
+    "हमारा आहार",
+    "कविता",
+    "एकवचन और बहुवचन"
+  ],
+  "lo": [
+    "पाठ 'हमारा आहार' का शुद्ध उच्चारण व भावसहित वाचन करना और मुख्य भाव समझना।",
+    "व्याकरण बिंदु 'एकवचन और बहुवचन' की पहचान कर वाक्यों में सही प्रयोग करना।",
+    "पाठ के आधार पर मौखिक, लघु एवं दीर्घ उत्तरीय प्रश्नों के तर्कसंगत उत्तर लिखना।"
+  ],
+  "ped": [
+    "पूर्व-ज्ञान पर आधारित रोचक प्रश्न पूछकर पाठ का परिचय।",
+    "पाठ वाचन और शब्दार्थ चर्चा (एकवचन और बहुवचन के उदाहरणों सहित)।",
+    "TLM गतिविधि: एकवचन → बहुवचन फ्लैप बोर्ड द्वारा समूह अभ्यास।",
+    "अभ्यास प्रश्न बैंक (SAQ/LAQ/HOTS) एवं सृजनात्मक लेखन।"
+  ],
+  "intg": "कला व जीवन-कौशल: पोस्टर निर्माण, संवाद वाचन और भारतीय सांस्कृतिक संदर्भों से जोड़ना।",
+  "ass": "मौखिक प्रश्नोत्तरी, TLM कार्ड छँटाई गतिविधि, कार्यपत्रक (SAQ/LAQ) और सहपाठी जाँच।",
+  "res": "NCERT वीणा कक्षा 4, श्यामपट्ट, एकवचन → बहुवचन फ्लैप बोर्ड, AB GyanSetu डिजिटल नोट्स।",
+  "skills": "C-1.2, C-2.1, C-3.2 | भाषा बोध, तार्किक चिंतन एवं सृजनात्मक लेखन",
+  "ext": "अपनी मनपसंद 'स्वस्थ लंच-बॉक्स थाली' की सूची बनाइए और उस पर 3 वाक्य लिखिए।",
+  "tlm": {
+    "name": "एकवचन → बहुवचन फ्लैप बोर्ड",
+    "cost": "₹0–₹15",
+    "time": "15 मिनट",
+    "materials": "चार्ट पेपर, फ़ोल्डेड कागज के फ्लैप, रंगीन पेन",
+    "make": "बाएँ तरफ एकवचन शब्द (रोटी, सब्ज़ी, केला, कटोरी) लिखें। दाएँ तरफ कागज़ के फ्लैप के नीचे सही बहुवचन छिपाकर लिखें। बच्चे पहले अंदाज़ा लगाएँ, फिर फ्लैप खोलकर मात्रा (ि/ी) जाँचें।",
+    "use": "बच्चे पहले अंदाज़ा लगाएँ, फिर फ्लैप खोलकर मात्रा (ि/ी) जाँचें।",
+    "game": "एक हाथ या दो हाथ — एकवचन शब्द सुनकर एक हाथ ऊपर करें और बहुवचन शब्द सुनकर दोनों हाथ ऊपर करें।"
+  },
+  "homework": [
+    "'हमारा आहार' से 5 नए शब्दों के अर्थ और वाक्य कॉपी में लिखें।",
+    "AB GyanSetu प्रश्न बैंक से 3 MCQ, 2 SAQ और 1 LAQ हल करें।",
+    "अपनी मनपसंद 'स्वस्थ लंच-बॉक्स थाली' की सूची बनाइए और उस पर 3 वाक्य लिखिए।"
+  ],
+  "cbq": [
+    "यदि आपके मित्र के टिफिन में रोज़ केवल बिस्किट या चिप्स आते हैं तो आप उसे प्यार से क्या सलाह देंगे?",
+    "वचन पहचानिए: 'कटोरियों में ताज़े फल रखे हैं।' में बहुवचन शब्द कौन-से हैं?"
+  ]
+},
+  "4|Hindi|5": {
+  "periods": "5",
+  "concepts": [
+    "आसमान गिरा",
+    "लघुकथा",
+    "घटनाक्रम एवं विराम-चिह्न"
+  ],
+  "lo": [
+    "पाठ 'आसमान गिरा' का शुद्ध उच्चारण व भावसहित वाचन करना और मुख्य भाव समझना।",
+    "व्याकरण बिंदु 'घटनाक्रम एवं विराम-चिह्न' की पहचान कर वाक्यों में सही प्रयोग करना।",
+    "पाठ के आधार पर मौखिक, लघु एवं दीर्घ उत्तरीय प्रश्नों के तर्कसंगत उत्तर लिखना।"
+  ],
+  "ped": [
+    "पूर्व-ज्ञान पर आधारित रोचक प्रश्न पूछकर पाठ का परिचय।",
+    "पाठ वाचन और शब्दार्थ चर्चा (घटनाक्रम एवं विराम-चिह्न के उदाहरणों सहित)।",
+    "TLM गतिविधि: घटनाक्रम एवं विराम-चिह्न ट्रैफिक बोर्ड द्वारा समूह अभ्यास।",
+    "अभ्यास प्रश्न बैंक (SAQ/LAQ/HOTS) एवं सृजनात्मक लेखन।"
+  ],
+  "intg": "कला व जीवन-कौशल: पोस्टर निर्माण, संवाद वाचन और भारतीय सांस्कृतिक संदर्भों से जोड़ना।",
+  "ass": "मौखिक प्रश्नोत्तरी, TLM कार्ड छँटाई गतिविधि, कार्यपत्रक (SAQ/LAQ) और सहपाठी जाँच।",
+  "res": "NCERT वीणा कक्षा 4, श्यामपट्ट, घटनाक्रम एवं विराम-चिह्न ट्रैफिक बोर्ड, AB GyanSetu डिजिटल नोट्स।",
+  "skills": "C-1.2, C-2.2, C-3.1 | भाषा बोध, तार्किक चिंतन एवं सृजनात्मक लेखन",
+  "ext": "अगर खरगोश की जगह आप होते और अचानक आवाज़ आती, तो आप क्या करते? 4 पंक्तियों में लिखिए।",
+  "tlm": {
+    "name": "घटनाक्रम एवं विराम-चिह्न ट्रैफिक बोर्ड",
+    "cost": "₹0–₹15",
+    "time": "15 मिनट",
+    "materials": "चार्ट पेपर, गोल लाल/हरा/पीला कागज, स्केच पेन",
+    "make": "चार्ट पर चार बड़े विराम-चिह्न रंगीन गोलों में चिपकाएँ (। , ? !)। वाक्य पट्टियाँ बिना चिह्न के बनाएँ। बच्चे वाक्य पढ़कर सही चिह्न वाला गोला वाक्य के अंत में रखें।",
+    "use": "बच्चे वाक्य पढ़कर सही चिह्न वाला गोला वाक्य के अंत में रखें।",
+    "game": "चिह्न पहचानो एक्शन गेम — शिक्षक वाक्य बोलें—पूर्ण विराम पर ठहरें, प्रश्न पर कंधे उचकाएँ, और आश्चर्य पर हाथ खोलें।"
+  },
+  "homework": [
+    "'आसमान गिरा' से 5 नए शब्दों के अर्थ और वाक्य कॉपी में लिखें।",
+    "AB GyanSetu प्रश्न बैंक से 3 MCQ, 2 SAQ और 1 LAQ हल करें।",
+    "अगर खरगोश की जगह आप होते और अचानक आवाज़ आती, तो आप क्या करते? 4 पंक्तियों में लिखिए।"
+  ],
+  "cbq": [
+    "अगर स्कूल में कोई सहपाठी अचानक कहे कि 'कल से स्कूल बंद है', तो आप क्या करेंगे?",
+    "सही विराम-चिह्न लगाइए: 'वाह कितना सुंदर बगीचा है'"
+  ]
+},
+  "4|Hindi|6": {
+  "periods": "6",
+  "concepts": [
+    "जयपुर से पत्र",
+    "पत्रलेखन",
+    "पत्र-लेखन प्रारूप (अनौपचारिक पत्र)"
+  ],
+  "lo": [
+    "पाठ 'जयपुर से पत्र' का शुद्ध उच्चारण व भावसहित वाचन करना और मुख्य भाव समझना।",
+    "व्याकरण बिंदु 'पत्र-लेखन प्रारूप (अनौपचारिक पत्र)' की पहचान कर वाक्यों में सही प्रयोग करना।",
+    "पाठ के आधार पर मौखिक, लघु एवं दीर्घ उत्तरीय प्रश्नों के तर्कसंगत उत्तर लिखना।"
+  ],
+  "ped": [
+    "पूर्व-ज्ञान पर आधारित रोचक प्रश्न पूछकर पाठ का परिचय।",
+    "पाठ वाचन और शब्दार्थ चर्चा (पत्र-लेखन प्रारूप (अनौपचारिक पत्र) के उदाहरणों सहित)।",
+    "TLM गतिविधि: पत्र-लेखन प्रारूप मॉडल चार्ट द्वारा समूह अभ्यास।",
+    "अभ्यास प्रश्न बैंक (SAQ/LAQ/HOTS) एवं सृजनात्मक लेखन।"
+  ],
+  "intg": "कला व जीवन-कौशल: पोस्टर निर्माण, संवाद वाचन और भारतीय सांस्कृतिक संदर्भों से जोड़ना।",
+  "ass": "मौखिक प्रश्नोत्तरी, TLM कार्ड छँटाई गतिविधि, कार्यपत्रक (SAQ/LAQ) और सहपाठी जाँच।",
+  "res": "NCERT वीणा कक्षा 4, श्यामपट्ट, पत्र-लेखन प्रारूप मॉडल चार्ट, AB GyanSetu डिजिटल नोट्स।",
+  "skills": "C-2.2, C-3.1, C-3.3 | भाषा बोध, तार्किक चिंतन एवं सृजनात्मक लेखन",
+  "ext": "एक खाली पोस्टकार्ड का डिब्बा कॉपी में बनाकर उस पर किसी मित्र को 3 वाक्य का संदेश लिखिए।",
+  "tlm": {
+    "name": "पत्र-लेखन प्रारूप मॉडल चार्ट",
+    "cost": "₹0–₹15",
+    "time": "15 मिनट",
+    "materials": "चार्ट पेपर, रंगीन पट्टियाँ, स्केच पेन",
+    "make": "चार्ट को एक बड़े पत्र के आकार में सजाएँ। पाँचों भागों को अलग रंग की पट्टियों में चिपकाएँ। बच्चे खाली कार्ड पर अपना पता/दिनांक/संबोधन भरकर चिपकाएँ।",
+    "use": "बच्चे खाली कार्ड पर अपना पता/दिनांक/संबोधन भरकर चिपकाएँ।",
+    "game": "सही जगह चिपकाओ — पत्र के 5 अलग हिस्से बच्चों को बाँटें; जो समूह सबसे पहले सही क्रम में बोर्ड पर लगाए, वह विजेता।"
+  },
+  "homework": [
+    "'जयपुर से पत्र' से 5 नए शब्दों के अर्थ और वाक्य कॉपी में लिखें।",
+    "AB GyanSetu प्रश्न बैंक से 3 MCQ, 2 SAQ और 1 LAQ हल करें।",
+    "एक खाली पोस्टकार्ड का डिब्बा कॉपी में बनाकर उस पर किसी मित्र को 3 वाक्य का संदेश लिखिए।"
+  ],
+  "cbq": [
+    "यदि आपको अपनी दादी को जन्मदिन की बधाई देनी हो तो आप क्या लिखेंगे?",
+    "जंतर-मंतर किस विषय से जुड़ी ऐतिहासिक जगह है?"
+  ]
+},
+  "4|Hindi|7": {
+  "periods": "5",
+  "concepts": [
+    "नकली हीरे",
+    "चित्रकथा",
+    "मुहावरे एवं लिंग बदलो"
+  ],
+  "lo": [
+    "पाठ 'नकली हीरे' का शुद्ध उच्चारण व भावसहित वाचन करना और मुख्य भाव समझना।",
+    "व्याकरण बिंदु 'मुहावरे एवं लिंग बदलो' की पहचान कर वाक्यों में सही प्रयोग करना।",
+    "पाठ के आधार पर मौखिक, लघु एवं दीर्घ उत्तरीय प्रश्नों के तर्कसंगत उत्तर लिखना।"
+  ],
+  "ped": [
+    "पूर्व-ज्ञान पर आधारित रोचक प्रश्न पूछकर पाठ का परिचय।",
+    "पाठ वाचन और शब्दार्थ चर्चा (मुहावरे एवं लिंग बदलो के उदाहरणों सहित)।",
+    "TLM गतिविधि: मुहावरे एवं लिंग बदलो पहिया बोर्ड द्वारा समूह अभ्यास।",
+    "अभ्यास प्रश्न बैंक (SAQ/LAQ/HOTS) एवं सृजनात्मक लेखन।"
+  ],
+  "intg": "कला व जीवन-कौशल: पोस्टर निर्माण, संवाद वाचन और भारतीय सांस्कृतिक संदर्भों से जोड़ना।",
+  "ass": "मौखिक प्रश्नोत्तरी, TLM कार्ड छँटाई गतिविधि, कार्यपत्रक (SAQ/LAQ) और सहपाठी जाँच।",
+  "res": "NCERT वीणा कक्षा 4, श्यामपट्ट, मुहावरे एवं लिंग बदलो पहिया बोर्ड, AB GyanSetu डिजिटल नोट्स।",
+  "skills": "C-1.2, C-2.2, C-3.1 | भाषा बोध, तार्किक चिंतन एवं सृजनात्मक लेखन",
+  "ext": "'नकली हीरे' की सीख पर आधारित 3 वाक्य का एक छोटा संवाद बनाइए।",
+  "tlm": {
+    "name": "मुहावरे एवं लिंग बदलो पहिया बोर्ड",
+    "cost": "₹0–₹15",
+    "time": "15 मिनट",
+    "materials": "चार्ट पेपर, कार्डबोर्ड पिन, स्केच पेन",
+    "make": "पहिए के बाहरी घेरे पर पुल्लिंग और भीतरी घेरे पर स्त्रीलिंग लिखें। नीचे 3 मुहावरों के फ्लैप-कार्ड लगाएँ जिन पर अंदर अर्थ लिखा हो। बच्चे पहिया घुमाकर सही जोड़ा मिलाएँ और वाक्य बोलें।",
+    "use": "बच्चे पहिया घुमाकर सही जोड़ा मिलाएँ और वाक्य बोलें।",
+    "game": "जोड़ी ढूँढो — आधे बच्चों को पुल्लिंग कार्ड और आधों को स्त्रीलिंग कार्ड दें; ताली बजते ही अपनी सही जोड़ी खोजें।"
+  },
+  "homework": [
+    "'नकली हीरे' से 5 नए शब्दों के अर्थ और वाक्य कॉपी में लिखें।",
+    "AB GyanSetu प्रश्न बैंक से 3 MCQ, 2 SAQ और 1 LAQ हल करें।",
+    "'नकली हीरे' की सीख पर आधारित 3 वाक्य का एक छोटा संवाद बनाइए।"
+  ],
+  "cbq": [
+    "अगर बाजार में कोई दुकानदार बहुत सस्ती चीज़ दिखाकर तुरंत खरीदने का दबाव डाले तो क्या करना चाहिए?",
+    "सही जोड़ा बनाइए: 'अध्यापक' और 'बालक' के स्त्रीलिंग लिखिए।"
+  ]
+},
+  "4|Hindi|8": {
+  "periods": "5",
+  "concepts": [
+    "ओणम के रंग",
+    "निबंध",
+    "संज्ञा के भेद (व्यक्तिवाचक, जातिवाचक, भाववाचक)"
+  ],
+  "lo": [
+    "पाठ 'ओणम के रंग' का शुद्ध उच्चारण व भावसहित वाचन करना और मुख्य भाव समझना।",
+    "व्याकरण बिंदु 'संज्ञा के भेद (व्यक्तिवाचक, जातिवाचक, भाववाचक)' की पहचान कर वाक्यों में सही प्रयोग करना।",
+    "पाठ के आधार पर मौखिक, लघु एवं दीर्घ उत्तरीय प्रश्नों के तर्कसंगत उत्तर लिखना।"
+  ],
+  "ped": [
+    "पूर्व-ज्ञान पर आधारित रोचक प्रश्न पूछकर पाठ का परिचय।",
+    "पाठ वाचन और शब्दार्थ चर्चा (संज्ञा के भेद (व्यक्तिवाचक, जातिवाचक, भाववाचक) के उदाहरणों सहित)।",
+    "TLM गतिविधि: संज्ञा के भेद तीन-पॉकेट चार्ट द्वारा समूह अभ्यास।",
+    "अभ्यास प्रश्न बैंक (SAQ/LAQ/HOTS) एवं सृजनात्मक लेखन।"
+  ],
+  "intg": "कला व जीवन-कौशल: पोस्टर निर्माण, संवाद वाचन और भारतीय सांस्कृतिक संदर्भों से जोड़ना।",
+  "ass": "मौखिक प्रश्नोत्तरी, TLM कार्ड छँटाई गतिविधि, कार्यपत्रक (SAQ/LAQ) और सहपाठी जाँच।",
+  "res": "NCERT वीणा कक्षा 4, श्यामपट्ट, संज्ञा के भेद तीन-पॉकेट चार्ट, AB GyanSetu डिजिटल नोट्स।",
+  "skills": "C-1.2, C-2.2, C-3.2 | भाषा बोध, तार्किक चिंतन एवं सृजनात्मक लेखन",
+  "ext": "अपने मनपसंद त्योहार का नाम लिखकर उसके बारे में 4 पंक्तियाँ और एक रंगोली का छोटा चित्र बनाएँ।",
+  "tlm": {
+    "name": "संज्ञा के भेद तीन-पॉकेट चार्ट",
+    "cost": "₹0–₹15",
+    "time": "15 मिनट",
+    "materials": "चार्ट पेपर, 3 रंगीन लिफाफे, शब्द कार्ड",
+    "make": "चार्ट पर 3 पॉकेट चिपकाएँ: व्यक्तिवाचक, जातिवाचक, भाववाचक। ओणम से जुड़े शब्द कार्ड बनाएँ (ओणम, केरल, फूल, त्योहार, खुशी, एकता)। बच्चे कार्ड पढ़कर सही पॉकेट में रखें।",
+    "use": "बच्चे कार्ड पढ़कर सही पॉकेट में रखें।",
+    "game": "तीन कोने दौड़ — कक्षा के तीन कोनों में व्यक्तिवाचक, जातिवाचक और भाववाचक लिखें; शिक्षक शब्द बोलें और बच्चे सही कोने की ओर जाएँ।"
+  },
+  "homework": [
+    "'ओणम के रंग' से 5 नए शब्दों के अर्थ और वाक्य कॉपी में लिखें।",
+    "AB GyanSetu प्रश्न बैंक से 3 MCQ, 2 SAQ और 1 LAQ हल करें।",
+    "अपने मनपसंद त्योहार का नाम लिखकर उसके बारे में 4 पंक्तियाँ और एक रंगोली का छोटा चित्र बनाएँ।"
+  ],
+  "cbq": [
+    "ओणम पर फूलों की रंगोली बनाने के लिए प्लास्टिक की जगह असली फूलों/पत्तियों का उपयोग क्यों बेहतर है?",
+    "छँटनी करें: 'ओणम', 'फूल', 'खुशी' को सही संज्ञा भेद में रखें।"
+  ]
+},
+  "4|Hindi|9": {
+  "periods": "5",
+  "concepts": [
+    "मिठाइयों का सम्मेलन",
+    "कहानी / संवाद",
+    "विशेषण और विशेष्य"
+  ],
+  "lo": [
+    "पाठ 'मिठाइयों का सम्मेलन' का शुद्ध उच्चारण व भावसहित वाचन करना और मुख्य भाव समझना।",
+    "व्याकरण बिंदु 'विशेषण और विशेष्य' की पहचान कर वाक्यों में सही प्रयोग करना।",
+    "पाठ के आधार पर मौखिक, लघु एवं दीर्घ उत्तरीय प्रश्नों के तर्कसंगत उत्तर लिखना।"
+  ],
+  "ped": [
+    "पूर्व-ज्ञान पर आधारित रोचक प्रश्न पूछकर पाठ का परिचय।",
+    "पाठ वाचन और शब्दार्थ चर्चा (विशेषण और विशेष्य के उदाहरणों सहित)।",
+    "TLM गतिविधि: विशेषण–विशेष्य धागा मिलान बोर्ड द्वारा समूह अभ्यास।",
+    "अभ्यास प्रश्न बैंक (SAQ/LAQ/HOTS) एवं सृजनात्मक लेखन।"
+  ],
+  "intg": "कला व जीवन-कौशल: पोस्टर निर्माण, संवाद वाचन और भारतीय सांस्कृतिक संदर्भों से जोड़ना।",
+  "ass": "मौखिक प्रश्नोत्तरी, TLM कार्ड छँटाई गतिविधि, कार्यपत्रक (SAQ/LAQ) और सहपाठी जाँच।",
+  "res": "NCERT वीणा कक्षा 4, श्यामपट्ट, विशेषण–विशेष्य धागा मिलान बोर्ड, AB GyanSetu डिजिटल नोट्स।",
+  "skills": "C-1.1, C-2.2, C-3.1 | भाषा बोध, तार्किक चिंतन एवं सृजनात्मक लेखन",
+  "ext": "अपनी मनपसंद मिठाई पर 4 पंक्तियों का एक मज़ेदार संवाद लिखिए।",
+  "tlm": {
+    "name": "विशेषण–विशेष्य धागा मिलान बोर्ड",
+    "cost": "₹0–₹15",
+    "time": "15 मिनट",
+    "materials": "सफ़ेद चार्ट पेपर, रंगीन ऊन/धागे, पिन/छेद",
+    "make": "बाएँ कॉलम में विशेषण (गोल, मीठी, गर्म, सफेद) लिखें। दाएँ कॉलम में विशेष्य (जलेबी, बर्फी, गुलाबजामुन, रसगुल्ला) लिखें। बच्चे धागे से सही जोड़ा मिलाएँ और नया वाक्य बोलें।",
+    "use": "बच्चे धागे से सही जोड़ा मिलाएँ और नया वाक्य बोलें।",
+    "game": "बोलो कौन है मेरा साथी — विशेषण कार्ड वाला बच्चा बोलता है 'मैं हूँ मीठी!' और विशेष्य कार्ड वाला बच्चा तुरंत आगे आकर जुड़ता है 'मैं हूँ बर्फी!'।"
+  },
+  "homework": [
+    "'मिठाइयों का सम्मेलन' से 5 नए शब्दों के अर्थ और वाक्य कॉपी में लिखें।",
+    "AB GyanSetu प्रश्न बैंक से 3 MCQ, 2 SAQ और 1 LAQ हल करें।",
+    "अपनी मनपसंद मिठाई पर 4 पंक्तियों का एक मज़ेदार संवाद लिखिए।"
+  ],
+  "cbq": [
+    "अधिक मीठा खाने से दाँतों व सेहत पर क्या प्रभाव पड़ता है?",
+    "जोड़ा चुनिए: 'स्वादिष्ट खीर' में विशेषण व विशेष्य अलग लिखिए।"
+  ]
+},
+  "4|Hindi|10": {
+  "periods": "5",
+  "concepts": [
+    "कैमरा",
+    "कविता",
+    "अनुस्वार (ं) और चंद्रबिंदु (ँ)"
+  ],
+  "lo": [
+    "पाठ 'कैमरा' का शुद्ध उच्चारण व भावसहित वाचन करना और मुख्य भाव समझना।",
+    "व्याकरण बिंदु 'अनुस्वार (ं) और चंद्रबिंदु (ँ)' की पहचान कर वाक्यों में सही प्रयोग करना।",
+    "पाठ के आधार पर मौखिक, लघु एवं दीर्घ उत्तरीय प्रश्नों के तर्कसंगत उत्तर लिखना।"
+  ],
+  "ped": [
+    "पूर्व-ज्ञान पर आधारित रोचक प्रश्न पूछकर पाठ का परिचय।",
+    "पाठ वाचन और शब्दार्थ चर्चा (अनुस्वार (ं) और चंद्रबिंदु (ँ) के उदाहरणों सहित)।",
+    "TLM गतिविधि: अनुस्वार (ं) और चंद्रबिंदु (ँ) लिफाफा बोर्ड द्वारा समूह अभ्यास।",
+    "अभ्यास प्रश्न बैंक (SAQ/LAQ/HOTS) एवं सृजनात्मक लेखन।"
+  ],
+  "intg": "कला व जीवन-कौशल: पोस्टर निर्माण, संवाद वाचन और भारतीय सांस्कृतिक संदर्भों से जोड़ना।",
+  "ass": "मौखिक प्रश्नोत्तरी, TLM कार्ड छँटाई गतिविधि, कार्यपत्रक (SAQ/LAQ) और सहपाठी जाँच।",
+  "res": "NCERT वीणा कक्षा 4, श्यामपट्ट, अनुस्वार (ं) और चंद्रबिंदु (ँ) लिफाफा बोर्ड, AB GyanSetu डिजिटल नोट्स।",
+  "skills": "C-1.1, C-2.1, C-2.3 | भाषा बोध, तार्किक चिंतन एवं सृजनात्मक लेखन",
+  "ext": "अपने परिवार की किसी एक पसंदीदा तस्वीर को याद करते हुए 4 पंक्तियों का वर्णन लिखिए।",
+  "tlm": {
+    "name": "अनुस्वार (ं) और चंद्रबिंदु (ँ) लिफाफा बोर्ड",
+    "cost": "₹0–₹15",
+    "time": "15 मिनट",
+    "materials": "नीला चार्ट पेपर, 2 रंगीन लिफाफे, शब्द कार्ड",
+    "make": "बाएँ नारंगी लिफाफे पर 'अनुस्वार (ं)' और दाएँ हरे लिफाफे पर 'चंद्रबिंदु (ँ)' लिखें। बच्चे शब्द कार्ड ऊँचे स्वर में बोलकर उच्चारण महसूस करें। सही लिफाफे में कार्ड डालकर बोर्ड पर जाँचें।",
+    "use": "सही लिफाफे में कार्ड डालकर बोर्ड पर जाँचें।",
+    "game": "बिंदी की ताली, चाँद की चुटकी — अनुस्वार शब्द सुनकर एक ताली बजाएँ और चंद्रबिंदु शब्द सुनकर दोनों हाथ सिर के ऊपर चाँद जैसा बनाएँ।"
+  },
+  "homework": [
+    "'कैमरा' से 5 नए शब्दों के अर्थ और वाक्य कॉपी में लिखें।",
+    "AB GyanSetu प्रश्न बैंक से 3 MCQ, 2 SAQ और 1 LAQ हल करें।",
+    "अपने परिवार की किसी एक पसंदीदा तस्वीर को याद करते हुए 4 पंक्तियों का वर्णन लिखिए।"
+  ],
+  "cbq": [
+    "किसी व्यक्ति की तस्वीर लेने से पहले हमें क्या ध्यान रखना चाहिए?",
+    "सही मात्रा चुनें: (हंसी / हँसी) और (सुन्दर / सुंदर) में प्रचलित सही रूप लिखें।"
+  ]
+},
+  "4|Hindi|11": {
+  "periods": "5",
+  "concepts": [
+    "कविता का कमाल",
+    "लोककथा",
+    "उपसर्ग और प्रत्यय"
+  ],
+  "lo": [
+    "पाठ 'कविता का कमाल' का शुद्ध उच्चारण व भावसहित वाचन करना और मुख्य भाव समझना।",
+    "व्याकरण बिंदु 'उपसर्ग और प्रत्यय' की पहचान कर वाक्यों में सही प्रयोग करना।",
+    "पाठ के आधार पर मौखिक, लघु एवं दीर्घ उत्तरीय प्रश्नों के तर्कसंगत उत्तर लिखना।"
+  ],
+  "ped": [
+    "पूर्व-ज्ञान पर आधारित रोचक प्रश्न पूछकर पाठ का परिचय।",
+    "पाठ वाचन और शब्दार्थ चर्चा (उपसर्ग और प्रत्यय के उदाहरणों सहित)।",
+    "TLM गतिविधि: उपसर्ग पहिया और प्रत्यय स्लाइडर द्वारा समूह अभ्यास।",
+    "अभ्यास प्रश्न बैंक (SAQ/LAQ/HOTS) एवं सृजनात्मक लेखन।"
+  ],
+  "intg": "कला व जीवन-कौशल: पोस्टर निर्माण, संवाद वाचन और भारतीय सांस्कृतिक संदर्भों से जोड़ना।",
+  "ass": "मौखिक प्रश्नोत्तरी, TLM कार्ड छँटाई गतिविधि, कार्यपत्रक (SAQ/LAQ) और सहपाठी जाँच।",
+  "res": "NCERT वीणा कक्षा 4, श्यामपट्ट, उपसर्ग पहिया और प्रत्यय स्लाइडर, AB GyanSetu डिजिटल नोट्स।",
+  "skills": "C-1.2, C-2.2, C-3.1 | भाषा बोध, तार्किक चिंतन एवं सृजनात्मक लेखन",
+  "ext": "अपने प्रिय स्कूल या प्रकृति पर 4 पंक्तियों की तुकांत कविता लिखिए।",
+  "tlm": {
+    "name": "उपसर्ग पहिया और प्रत्यय स्लाइडर",
+    "cost": "₹0–₹15",
+    "time": "15 मिनट",
+    "materials": "चार्ट पेपर, कार्डबोर्ड गोला, ब्रास पिन, स्लाइडर पट्टी",
+    "make": "बाईं ओर घूमने वाला उपसर्ग पहिया (सु-, अ-, बे-, कु-) लगाएँ। दाईं ओर खिसकने वाली प्रत्यय पट्टी (-ता, -वान, -ई) लगाएँ। बच्चे पहिया घुमाकर नए शब्द पढ़ें और उनका अर्थ बताएँ।",
+    "use": "बच्चे पहिया घुमाकर नए शब्द पढ़ें और उनका अर्थ बताएँ।",
+    "game": "शब्द बनाओ दौड़ — शिक्षक एक मूल शब्द ('सत्य' या 'दया') बोलें, समूह जल्दी से सही उपसर्ग या प्रत्यय जोड़कर नया शब्द बताए।"
+  },
+  "homework": [
+    "'कविता का कमाल' से 5 नए शब्दों के अर्थ और वाक्य कॉपी में लिखें।",
+    "AB GyanSetu प्रश्न बैंक से 3 MCQ, 2 SAQ और 1 LAQ हल करें।",
+    "अपने प्रिय स्कूल या प्रकृति पर 4 पंक्तियों की तुकांत कविता लिखिए।"
+  ],
+  "cbq": [
+    "दो शब्द बनाइए जिनमें 'सु-' उपसर्ग और '-ता' प्रत्यय लगा हो।",
+    "यदि दो मित्रों में झगड़ा हो जाए तो आप अपनी बात कैसे रखेंगे?"
+  ]
+},
+  "4|Hindi|12": {
+  "periods": "5",
+  "concepts": [
+    "शतरंज में मात",
+    "संवाद",
+    "कारक चिह्न (ने, को, से, के लिए, में, पर)"
+  ],
+  "lo": [
+    "पाठ 'शतरंज में मात' का शुद्ध उच्चारण व भावसहित वाचन करना और मुख्य भाव समझना।",
+    "व्याकरण बिंदु 'कारक चिह्न (ने, को, से, के लिए, में, पर)' की पहचान कर वाक्यों में सही प्रयोग करना।",
+    "पाठ के आधार पर मौखिक, लघु एवं दीर्घ उत्तरीय प्रश्नों के तर्कसंगत उत्तर लिखना।"
+  ],
+  "ped": [
+    "पूर्व-ज्ञान पर आधारित रोचक प्रश्न पूछकर पाठ का परिचय।",
+    "पाठ वाचन और शब्दार्थ चर्चा (कारक चिह्न (ने, को, से, के लिए, में, पर) के उदाहरणों सहित)।",
+    "TLM गतिविधि: कारक चिह्न फ्लिप-फ्लैप बोर्ड द्वारा समूह अभ्यास।",
+    "अभ्यास प्रश्न बैंक (SAQ/LAQ/HOTS) एवं सृजनात्मक लेखन।"
+  ],
+  "intg": "कला व जीवन-कौशल: पोस्टर निर्माण, संवाद वाचन और भारतीय सांस्कृतिक संदर्भों से जोड़ना।",
+  "ass": "मौखिक प्रश्नोत्तरी, TLM कार्ड छँटाई गतिविधि, कार्यपत्रक (SAQ/LAQ) और सहपाठी जाँच।",
+  "res": "NCERT वीणा कक्षा 4, श्यामपट्ट, कारक चिह्न फ्लिप-फ्लैप बोर्ड, AB GyanSetu डिजिटल नोट्स।",
+  "skills": "C-1.2, C-2.2, C-3.1 | भाषा बोध, तार्किक चिंतन एवं सृजनात्मक लेखन",
+  "ext": "खेल जीतने या हारने पर दो दोस्तों के बीच 4 लाइन का विनम्र संवाद लिखिए।",
+  "tlm": {
+    "name": "कारक चिह्न फ्लिप-फ्लैप बोर्ड",
+    "cost": "₹0–₹15",
+    "time": "15 मिनट",
+    "materials": "क्रीम चार्ट पेपर, रंगीन कार्डस्टॉक फ्लैप, स्केच पेन",
+    "make": "चार्ट पर 6 मुड़े हुए रंगीन फ्लैप बनाएँ: ने, को, से, के लिए, में, पर। हर फ्लैप के नीचे एक सरल उदाहरण वाक्य लिखें। बच्चे पहले खुद वाक्य बनाएँ, फिर फ्लैप उठाकर उदाहरण मिलाएँ।",
+    "use": "बच्चे पहले खुद वाक्य बनाएँ, फिर फ्लैप उठाकर उदाहरण मिलाएँ।",
+    "game": "खाली जगह भरो तेज़ गति — शिक्षक अधूरा वाक्य बोलें ('किताब मेज़ ____ है'), बच्चे सबसे पहले सही कारक चिह्न कार्ड ('पर') उठाएँ।"
+  },
+  "homework": [
+    "'शतरंज में मात' से 5 नए शब्दों के अर्थ और वाक्य कॉपी में लिखें।",
+    "AB GyanSetu प्रश्न बैंक से 3 MCQ, 2 SAQ और 1 LAQ हल करें।",
+    "खेल जीतने या हारने पर दो दोस्तों के बीच 4 लाइन का विनम्र संवाद लिखिए।"
+  ],
+  "cbq": [
+    "उचित कारक चिह्न भरिए: 'मोहित ____ अपनी बहन ____ किताब दी।'",
+    "शतरंज जैसे किसी एक अन्य दिमाग वाले खेल का नाम बताइए।"
+  ]
+},
+  "4|Hindi|13": {
+  "periods": "6",
+  "concepts": [
+    "हमारा आदित्य",
+    "संवाद",
+    "काल के तीन भेद (भूत, वर्तमान, भविष्यत्)"
+  ],
+  "lo": [
+    "पाठ 'हमारा आदित्य' का शुद्ध उच्चारण व भावसहित वाचन करना और मुख्य भाव समझना।",
+    "व्याकरण बिंदु 'काल के तीन भेद (भूत, वर्तमान, भविष्यत्)' की पहचान कर वाक्यों में सही प्रयोग करना।",
+    "पाठ के आधार पर मौखिक, लघु एवं दीर्घ उत्तरीय प्रश्नों के तर्कसंगत उत्तर लिखना।"
+  ],
+  "ped": [
+    "पूर्व-ज्ञान पर आधारित रोचक प्रश्न पूछकर पाठ का परिचय।",
+    "पाठ वाचन और शब्दार्थ चर्चा (काल के तीन भेद (भूत, वर्तमान, भविष्यत्) के उदाहरणों सहित)।",
+    "TLM गतिविधि: काल के तीन भेद स्लाइडर बोर्ड द्वारा समूह अभ्यास।",
+    "अभ्यास प्रश्न बैंक (SAQ/LAQ/HOTS) एवं सृजनात्मक लेखन।"
+  ],
+  "intg": "कला व जीवन-कौशल: पोस्टर निर्माण, संवाद वाचन और भारतीय सांस्कृतिक संदर्भों से जोड़ना।",
+  "ass": "मौखिक प्रश्नोत्तरी, TLM कार्ड छँटाई गतिविधि, कार्यपत्रक (SAQ/LAQ) और सहपाठी जाँच।",
+  "res": "NCERT वीणा कक्षा 4, श्यामपट्ट, काल के तीन भेद स्लाइडर बोर्ड, AB GyanSetu डिजिटल नोट्स।",
+  "skills": "C-1.2, C-2.2, C-3.2 | भाषा बोध, तार्किक चिंतन एवं सृजनात्मक लेखन",
+  "ext": "'सूरज और मैं' विषय पर 4 पंक्तियों का एक काल्पनिक संवाद या छोटी कहानी लिखिए।",
+  "tlm": {
+    "name": "काल के तीन भेद स्लाइडर बोर्ड",
+    "cost": "₹0–₹15",
+    "time": "15 मिनट",
+    "materials": "चार्ट पेपर, 3 रंगीन पेपर ट्रैक, तीर के निशान, वाक्य पट्टियाँ",
+    "make": "चार्ट पर 3 समानांतर स्लाइडिंग ट्रैक बनाएँ: भूतकाल, वर्तमान काल, भविष्यत् काल। हर ट्रैक में तीर और वाक्य पट्टी रखें ('कल यान गया था', 'आज हम पढ़ रहे हैं', 'कल हम सीखेंगे')। बच्चे पट्टी खिसकाकर एक ही क्रिया को तीनों कालों में बदलें।",
+    "use": "बच्चे पट्टी खिसकाकर एक ही क्रिया को तीनों कालों में बदलें।",
+    "game": "समय मशीन खेल — शिक्षक एक वाक्य बोलें; बाएँ कदम=भूतकाल, वहीं खड़े=वर्तमान, दाएँ कदम=भविष्यत् काल पर कूदें।"
+  },
+  "homework": [
+    "'हमारा आदित्य' से 5 नए शब्दों के अर्थ और वाक्य कॉपी में लिखें।",
+    "AB GyanSetu प्रश्न बैंक से 3 MCQ, 2 SAQ और 1 LAQ हल करें।",
+    "'सूरज और मैं' विषय पर 4 पंक्तियों का एक काल्पनिक संवाद या छोटी कहानी लिखिए।"
+  ],
+  "cbq": [
+    "घर में बिजली बचाने के लिए सूर्य के प्रकाश (सौर-ऊर्जा) का एक उपयोग लिखिए।",
+    "वाक्य को भविष्यत् काल में बदलिए: 'हम रोज़ नया सीखते हैं।'"
+  ]
+},
+  "4|Mathematics|1": {
+  "periods": "6",
+  "concepts": [
+    "Shapes Around Us",
+    "2D Flat & 3D Solid Shapes, Nets, Faces/Edges/Vertices"
+  ],
+  "lo": [
+    "Explain and visualize key concepts in 'Shapes Around Us' (2D Flat & 3D Solid Shapes, Nets, Faces/Edges/Vertices).",
+    "Apply formulas, properties, and mental strategies accurately in daily Indian contexts.",
+    "Solve objective, SAQ, LAQ, and HOTS word problems with clear verification steps."
+  ],
+  "ped": [
+    "Concrete real-life hook connecting maths concept to classroom objects.",
+    "Hands-on demonstration using 2D & 3D Shapes with Folded Nets Board.",
+    "Guided practice moving from visual models to written notation.",
+    "Independent worksheet (MCQ, SAQ, LAQ, CBQ) and peer review."
+  ],
+  "intg": "Art & Daily Life Integration: paper folding, drawing, shopping/measurement, and sports data.",
+  "ass": "Live TLM sorting/building check, mental maths drill, SAQ/LAQ worksheet, and error analysis.",
+  "res": "NCERT Maths Mela Class 4, blackboard, 2D & 3D Shapes with Folded Nets Board, AB GyanSetu digital notes.",
+  "skills": "C-2.1, C-2.2 | Numeracy, spatial reasoning & problem-solving",
+  "ext": "Draw the net of a cube on squared paper, cut it out, fold it, and colour opposite faces with matching colours.",
+  "tlm": {
+    "name": "2D & 3D Shapes with Folded Nets Board",
+    "cost": "₹0–₹15",
+    "time": "15 mins",
+    "materials": "Chart paper, Coloured craft paper, Ruler & glue, Scissors",
+    "make": "Paste 2D cutouts (triangle, square, circle, rectangle) on left half. Fold small paper cube, cuboid, cone, cylinder and paste next to their flat nets on right half. Students count faces, edges, and vertices using their fingers.",
+    "use": "Students count faces, edges, and vertices using their fingers.",
+    "game": "Mystery Feel Bag — Place wooden/cardboard solids in a cloth bag. A student feels one without looking and names it by counting faces/corners."
+  },
+  "homework": [
+    "Complete 3 MCQs, 2 SAQs, and 1 LAQ from 'Shapes Around Us' Question Bank.",
+    "Revise key terms and rules box with one real-life example.",
+    "Draw the net of a cube on squared paper, cut it out, fold it, and colour opposite faces with matching colours."
+  ],
+  "cbq": [
+    "Ria unfolds an empty biscuit box and counts the rectangles. How many flat rectangles should she find?",
+    "Which shape rolls AND slides smoothly depending on how you place it?"
+  ]
+},
+  "4|Mathematics|2": {
+  "periods": "5",
+  "concepts": [
+    "Hide and Seek",
+    "Top, Front & Side Views + Simple Grid Maps"
+  ],
+  "lo": [
+    "Explain and visualize key concepts in 'Hide and Seek' (Top, Front & Side Views + Simple Grid Maps).",
+    "Apply formulas, properties, and mental strategies accurately in daily Indian contexts.",
+    "Solve objective, SAQ, LAQ, and HOTS word problems with clear verification steps."
+  ],
+  "ped": [
+    "Concrete real-life hook connecting maths concept to classroom objects.",
+    "Hands-on demonstration using Top, Front & Side View Flip-Window Chart.",
+    "Guided practice moving from visual models to written notation.",
+    "Independent worksheet (MCQ, SAQ, LAQ, CBQ) and peer review."
+  ],
+  "intg": "Art & Daily Life Integration: paper folding, drawing, shopping/measurement, and sports data.",
+  "ass": "Live TLM sorting/building check, mental maths drill, SAQ/LAQ worksheet, and error analysis.",
+  "res": "NCERT Maths Mela Class 4, blackboard, Top, Front & Side View Flip-Window Chart, AB GyanSetu digital notes.",
+  "skills": "C-2.1, C-2.2 | Numeracy, spatial reasoning & problem-solving",
+  "ext": "Sketch the top view, front view, and side view of your school bag or water bottle.",
+  "tlm": {
+    "name": "Top, Front & Side View Flip-Window Chart",
+    "cost": "₹0–₹15",
+    "time": "15 mins",
+    "materials": "White chart paper, Pastel sticky/flip cards, Markers, Dot stickers",
+    "make": "Glue 3 pastel flip-windows labeled Top, Front, Side showing house/brick views. Draw a 4x4 grid (A–D, 1–4) below with Start and End stickers. Students trace the shortest path using step directions.",
+    "use": "Students trace the shortest path using step directions.",
+    "game": "Treasure Grid Hunt — One team hides a dot sticker mentally on the 4x4 grid; the other asks row/column clues to locate it in 4 guesses."
+  },
+  "homework": [
+    "Complete 3 MCQs, 2 SAQs, and 1 LAQ from 'Hide and Seek' Question Bank.",
+    "Revise key terms and rules box with one real-life example.",
+    "Sketch the top view, front view, and side view of your school bag or water bottle."
+  ],
+  "cbq": [
+    "A drone flying high takes a photo of a round stadium. What shape will appear in the photo?",
+    "If two students look at a desk from opposite ends, will their side views match?"
+  ]
+},
+  "4|Mathematics|3": {
+  "periods": "5",
+  "concepts": [
+    "Pattern Around Us",
+    "Repeating Patterns, Growing Patterns & Skip Counting Rules"
+  ],
+  "lo": [
+    "Explain and visualize key concepts in 'Pattern Around Us' (Repeating Patterns, Growing Patterns & Skip Counting Rules).",
+    "Apply formulas, properties, and mental strategies accurately in daily Indian contexts.",
+    "Solve objective, SAQ, LAQ, and HOTS word problems with clear verification steps."
+  ],
+  "ped": [
+    "Concrete real-life hook connecting maths concept to classroom objects.",
+    "Hands-on demonstration using 3-Track Patterns Around Us Board.",
+    "Guided practice moving from visual models to written notation.",
+    "Independent worksheet (MCQ, SAQ, LAQ, CBQ) and peer review."
+  ],
+  "intg": "Art & Daily Life Integration: paper folding, drawing, shopping/measurement, and sports data.",
+  "ass": "Live TLM sorting/building check, mental maths drill, SAQ/LAQ worksheet, and error analysis.",
+  "res": "NCERT Maths Mela Class 4, blackboard, 3-Track Patterns Around Us Board, AB GyanSetu digital notes.",
+  "skills": "C-2.1, C-3.1 | Numeracy, spatial reasoning & problem-solving",
+  "ext": "Design a colourful floor-tile border pattern using 3 shapes and write its repeating core.",
+  "tlm": {
+    "name": "3-Track Patterns Around Us Board",
+    "cost": "₹0–₹15",
+    "time": "15 mins",
+    "materials": "Yellow-bordered chart paper, Shape cutouts, Number cards, Answer pocket",
+    "make": "Create Row 1 (repeating shapes), Row 2 (growing dots 1,3,5,7), Row 3 (number strip 5,10,15,20,?). Attach a blank pocket at the end of each row. Students predict and slide the correct answer card inside.",
+    "use": "Students predict and slide the correct answer card inside.",
+    "game": "Clap-Snap-Stomp — Act out repeating rhythm patterns (Clap, Clap, Snap) and ask students to extend or invent the next rule."
+  },
+  "homework": [
+    "Complete 3 MCQs, 2 SAQs, and 1 LAQ from 'Pattern Around Us' Question Bank.",
+    "Revise key terms and rules box with one real-life example.",
+    "Design a colourful floor-tile border pattern using 3 shapes and write its repeating core."
+  ],
+  "cbq": [
+    "If a staircase grows in dot count as 1, 3, 6, 10..., how many dots are in the next step?",
+    "Spot the odd one out: 4, 8, 12, 15, 20."
+  ]
+},
+  "4|Mathematics|4": {
+  "periods": "7",
+  "concepts": [
+    "Thousands Around Us",
+    "4-Digit Numbers, Place Value (Th, H, T, O) & Expanded Form"
+  ],
+  "lo": [
+    "Explain and visualize key concepts in 'Thousands Around Us' (4-Digit Numbers, Place Value (Th, H, T, O) & Expanded Form).",
+    "Apply formulas, properties, and mental strategies accurately in daily Indian contexts.",
+    "Solve objective, SAQ, LAQ, and HOTS word problems with clear verification steps."
+  ],
+  "ped": [
+    "Concrete real-life hook connecting maths concept to classroom objects.",
+    "Hands-on demonstration using 4-Pocket Place Value Chart (Th, H, T, O).",
+    "Guided practice moving from visual models to written notation.",
+    "Independent worksheet (MCQ, SAQ, LAQ, CBQ) and peer review."
+  ],
+  "intg": "Art & Daily Life Integration: paper folding, drawing, shopping/measurement, and sports data.",
+  "ass": "Live TLM sorting/building check, mental maths drill, SAQ/LAQ worksheet, and error analysis.",
+  "res": "NCERT Maths Mela Class 4, blackboard, 4-Pocket Place Value Chart (Th, H, T, O), AB GyanSetu digital notes.",
+  "skills": "C-1.1, C-1.2 | Numeracy, spatial reasoning & problem-solving",
+  "ext": "Write the year of your birth and India's Independence (1947) in expanded form and number words.",
+  "tlm": {
+    "name": "4-Pocket Place Value Chart (Th, H, T, O)",
+    "cost": "₹0–₹15",
+    "time": "15 mins",
+    "materials": "Cardboard base, 4 coloured envelopes, Digit cards 0–9, Bundled ice-cream sticks",
+    "make": "Glue 4 vertical coloured pockets labeled Th (1000), H (100), T (10), O (1). Insert digit cards (e.g., 3, 4, 2, 5) and place matching stick bundles below. Call out a number and have students build it with cards and read expanded form.",
+    "use": "Call out a number and have students build it with cards and read expanded form.",
+    "game": "Make the Greatest Number — Draw 4 random digit cards from a bowl; teams race to arrange them into the largest and smallest 4-digit number."
+  },
+  "homework": [
+    "Complete 3 MCQs, 2 SAQs, and 1 LAQ from 'Thousands Around Us' Question Bank.",
+    "Revise key terms and rules box with one real-life example.",
+    "Write the year of your birth and India's Independence (1947) in expanded form and number words."
+  ],
+  "cbq": [
+    "A village library has 2,450 books and receives 100 more. How many books does it have now?",
+    "Why do we write a comma after the thousands digit (e.g., 3,425)?"
+  ]
+},
+  "4|Mathematics|5": {
+  "periods": "7",
+  "concepts": [
+    "Sharing and Measuring",
+    "Fractions: Half (1/2), Quarter (1/4), Third (1/3) & Equivalent Fractions"
+  ],
+  "lo": [
+    "Explain and visualize key concepts in 'Sharing and Measuring' (Fractions: Half (1/2), Quarter (1/4), Third (1/3) & Equivalent Fractions).",
+    "Apply formulas, properties, and mental strategies accurately in daily Indian contexts.",
+    "Solve objective, SAQ, LAQ, and HOTS word problems with clear verification steps."
+  ],
+  "ped": [
+    "Concrete real-life hook connecting maths concept to classroom objects.",
+    "Hands-on demonstration using Alignable Paper Fraction Wall.",
+    "Guided practice moving from visual models to written notation.",
+    "Independent worksheet (MCQ, SAQ, LAQ, CBQ) and peer review."
+  ],
+  "intg": "Art & Daily Life Integration: paper folding, drawing, shopping/measurement, and sports data.",
+  "ass": "Live TLM sorting/building check, mental maths drill, SAQ/LAQ worksheet, and error analysis.",
+  "res": "NCERT Maths Mela Class 4, blackboard, Alignable Paper Fraction Wall, AB GyanSetu digital notes.",
+  "skills": "C-1.2, C-1.3 | Numeracy, spatial reasoning & problem-solving",
+  "ext": "Fold a rectangular sheet of paper equally into halves, quarters, and eighths; shade 3/8 and label it.",
+  "tlm": {
+    "name": "Alignable Paper Fraction Wall",
+    "cost": "₹0–₹15",
+    "time": "15 mins",
+    "materials": "5 coloured paper strips of equal length, White chart board, Ruler & marker",
+    "make": "Paste orange whole strip on top labeled '1 WHOLE'. Below it align yellow halves (1/2), green thirds (1/3), blue quarters (1/4), and pink eighths (1/8). Students use a ruler vertically to discover equivalent fractions.",
+    "use": "Students use a ruler vertically to discover equivalent fractions.",
+    "game": "Match the Whole — Distribute fraction strips randomly; students rush to find partners whose strips add up to exactly 1 Whole."
+  },
+  "homework": [
+    "Complete 3 MCQs, 2 SAQs, and 1 LAQ from 'Sharing and Measuring' Question Bank.",
+    "Revise key terms and rules box with one real-life example.",
+    "Fold a rectangular sheet of paper equally into halves, quarters, and eighths; shade 3/8 and label it."
+  ],
+  "cbq": [
+    "Would you prefer 1/2 of a small biscuit or 1/2 of a large cake? Why?",
+    "Order from smallest to biggest: 1/2, 1/8, 1/4."
+  ]
+},
+  "4|Mathematics|6": {
+  "periods": "6",
+  "concepts": [
+    "Measuring Length",
+    "Centimetres (cm), Metres (m), Kilometres (km) & Conversions"
+  ],
+  "lo": [
+    "Explain and visualize key concepts in 'Measuring Length' (Centimetres (cm), Metres (m), Kilometres (km) & Conversions).",
+    "Apply formulas, properties, and mental strategies accurately in daily Indian contexts.",
+    "Solve objective, SAQ, LAQ, and HOTS word problems with clear verification steps."
+  ],
+  "ped": [
+    "Concrete real-life hook connecting maths concept to classroom objects.",
+    "Hands-on demonstration using 100 cm = 1 m Classroom Ruler Strip.",
+    "Guided practice moving from visual models to written notation.",
+    "Independent worksheet (MCQ, SAQ, LAQ, CBQ) and peer review."
+  ],
+  "intg": "Art & Daily Life Integration: paper folding, drawing, shopping/measurement, and sports data.",
+  "ass": "Live TLM sorting/building check, mental maths drill, SAQ/LAQ worksheet, and error analysis.",
+  "res": "NCERT Maths Mela Class 4, blackboard, 100 cm = 1 m Classroom Ruler Strip, AB GyanSetu digital notes.",
+  "skills": "C-2.2, C-3.1 | Numeracy, spatial reasoning & problem-solving",
+  "ext": "Measure 5 objects in your school bag in cm and write them in order from shortest to longest.",
+  "tlm": {
+    "name": "100 cm = 1 m Classroom Ruler Strip",
+    "cost": "₹0–₹15",
+    "time": "15 mins",
+    "materials": "Cream chart paper, Yellow 100 cm paper strip, Object cutouts (pencil, book, crayon), Cloth tape",
+    "make": "Glue a crisp 0–100 cm ruler strip across the bottom of the chart. Highlight '1/2 m = 50 cm' and '1 m = 100 cm' clearly. Place cutouts above (15 cm pencil, 25 cm book, 8 cm crayon) for estimation drills.",
+    "use": "Place cutouts above (15 cm pencil, 25 cm book, 8 cm crayon) for estimation drills.",
+    "game": "Estimate Then Check — Teams guess the length of a desk/book in cm, then measure with a tape. Closest estimate wins a point!"
+  },
+  "homework": [
+    "Complete 3 MCQs, 2 SAQs, and 1 LAQ from 'Measuring Length' Question Bank.",
+    "Revise key terms and rules box with one real-life example.",
+    "Measure 5 objects in your school bag in cm and write them in order from shortest to longest."
+  ],
+  "cbq": [
+    "If a ruler is broken at 0 and starts at 2 cm, and a pencil ends at 14 cm, what is its real length?",
+    "Estimate the length of your classroom door in metres."
+  ]
+},
+  "4|Mathematics|7": {
+  "periods": "6",
+  "concepts": [
+    "The Cleanest Village",
+    "Multi-Digit Addition & Subtraction Strategies (Jump Method)"
+  ],
+  "lo": [
+    "Explain and visualize key concepts in 'The Cleanest Village' (Multi-Digit Addition & Subtraction Strategies (Jump Method)).",
+    "Apply formulas, properties, and mental strategies accurately in daily Indian contexts.",
+    "Solve objective, SAQ, LAQ, and HOTS word problems with clear verification steps."
+  ],
+  "ped": [
+    "Concrete real-life hook connecting maths concept to classroom objects.",
+    "Hands-on demonstration using 100-Square Grid & Open Number Line Jump Board.",
+    "Guided practice moving from visual models to written notation.",
+    "Independent worksheet (MCQ, SAQ, LAQ, CBQ) and peer review."
+  ],
+  "intg": "Art & Daily Life Integration: paper folding, drawing, shopping/measurement, and sports data.",
+  "ass": "Live TLM sorting/building check, mental maths drill, SAQ/LAQ worksheet, and error analysis.",
+  "res": "NCERT Maths Mela Class 4, blackboard, 100-Square Grid & Open Number Line Jump Board, AB GyanSetu digital notes.",
+  "skills": "C-1.2, C-1.3 | Numeracy, spatial reasoning & problem-solving",
+  "ext": "Write one real-life addition or subtraction word problem about keeping your school campus clean and solve it.",
+  "tlm": {
+    "name": "100-Square Grid & Open Number Line Jump Board",
+    "cost": "₹0–₹15",
+    "time": "15 mins",
+    "materials": "White chart paper, 100-square grid, String with 10 wooden beads, Coloured tokens",
+    "make": "Paste a 100-square grid showing +10 down, -10 up, +1 right, -1 left. String 10 beads beside it as an open number line for jumps like 350 + 40 = 390. Students roll dice and jump tokens accurately.",
+    "use": "Students roll dice and jump tokens accurately.",
+    "game": "Target 500 — Teams start at 200 and take turns rolling two dice to add +10s or +1s; first to land exactly on 500 wins."
+  },
+  "homework": [
+    "Complete 3 MCQs, 2 SAQs, and 1 LAQ from 'The Cleanest Village' Question Bank.",
+    "Revise key terms and rules box with one real-life example.",
+    "Write one real-life addition or subtraction word problem about keeping your school campus clean and solve it."
+  ],
+  "cbq": [
+    "If you have ₹500 and buy a dustbin for ₹275, how much change should you get back?",
+    "Can you solve 99 + 46 mentally?"
+  ]
+},
+  "4|Mathematics|8": {
+  "periods": "6",
+  "concepts": [
+    "Weigh it, Pour it",
+    "Mass (g & kg) and Capacity (mL & L) Conversions"
+  ],
+  "lo": [
+    "Explain and visualize key concepts in 'Weigh it, Pour it' (Mass (g & kg) and Capacity (mL & L) Conversions).",
+    "Apply formulas, properties, and mental strategies accurately in daily Indian contexts.",
+    "Solve objective, SAQ, LAQ, and HOTS word problems with clear verification steps."
+  ],
+  "ped": [
+    "Concrete real-life hook connecting maths concept to classroom objects.",
+    "Hands-on demonstration using Weight & Capacity Visual Comparison Board.",
+    "Guided practice moving from visual models to written notation.",
+    "Independent worksheet (MCQ, SAQ, LAQ, CBQ) and peer review."
+  ],
+  "intg": "Art & Daily Life Integration: paper folding, drawing, shopping/measurement, and sports data.",
+  "ass": "Live TLM sorting/building check, mental maths drill, SAQ/LAQ worksheet, and error analysis.",
+  "res": "NCERT Maths Mela Class 4, blackboard, Weight & Capacity Visual Comparison Board, AB GyanSetu digital notes.",
+  "skills": "C-2.2, C-3.1 | Numeracy, spatial reasoning & problem-solving",
+  "ext": "Check 3 packed items in your kitchen at home and record their net weight/volume (in g/kg or mL/L).",
+  "tlm": {
+    "name": "Weight & Capacity Visual Comparison Board",
+    "cost": "₹0–₹15",
+    "time": "15 mins",
+    "materials": "Cream chart paper, Cutout weight & beaker cards, Sketch pens",
+    "make": "Divide chart into Mass (g & kg) with balance scale drawing and Capacity (mL & L) with beaker cutouts. Paste 1 kg = 1000 g, 500 g, 250 g on left and 1 L = 1000 mL, 500 mL, 200 mL on right. Ask students to combine cutouts to make 1 kg or 1 L.",
+    "use": "Ask students to combine cutouts to make 1 kg or 1 L.",
+    "game": "Make 1 Litre / 1 kg — Call out a target (e.g., 1 L); students pick cutout beakers/weights that add up to the exact target."
+  },
+  "homework": [
+    "Complete 3 MCQs, 2 SAQs, and 1 LAQ from 'Weigh it, Pour it' Question Bank.",
+    "Revise key terms and rules box with one real-life example.",
+    "Check 3 packed items in your kitchen at home and record their net weight/volume (in g/kg or mL/L)."
+  ],
+  "cbq": [
+    "A shopkeeper has only 500 g and 200 g weights. How can he weigh 300 g of spices?",
+    "Why should a doctor measure liquid medicine carefully in mL?"
+  ]
+},
+  "4|Mathematics|9": {
+  "periods": "7",
+  "concepts": [
+    "Equal Groups",
+    "Multiplication as Repeated Addition, Arrays & Tables"
+  ],
+  "lo": [
+    "Explain and visualize key concepts in 'Equal Groups' (Multiplication as Repeated Addition, Arrays & Tables).",
+    "Apply formulas, properties, and mental strategies accurately in daily Indian contexts.",
+    "Solve objective, SAQ, LAQ, and HOTS word problems with clear verification steps."
+  ],
+  "ped": [
+    "Concrete real-life hook connecting maths concept to classroom objects.",
+    "Hands-on demonstration using Button Array & 3-Cup Equal Groups Mat.",
+    "Guided practice moving from visual models to written notation.",
+    "Independent worksheet (MCQ, SAQ, LAQ, CBQ) and peer review."
+  ],
+  "intg": "Art & Daily Life Integration: paper folding, drawing, shopping/measurement, and sports data.",
+  "ass": "Live TLM sorting/building check, mental maths drill, SAQ/LAQ worksheet, and error analysis.",
+  "res": "NCERT Maths Mela Class 4, blackboard, Button Array & 3-Cup Equal Groups Mat, AB GyanSetu digital notes.",
+  "skills": "C-1.2, C-1.3 | Numeracy, spatial reasoning & problem-solving",
+  "ext": "Draw a 4 × 5 dot array using bindis or stickers and write both matching multiplication facts.",
+  "tlm": {
+    "name": "Button Array & 3-Cup Equal Groups Mat",
+    "cost": "₹0–₹15",
+    "time": "15 mins",
+    "materials": "White chart paper, 12 red buttons, 3 paper cups, 12 beads",
+    "make": "Glue a neat 3×4 red button array on top labeled '3 × 4 = 12'. Place 3 paper cups below holding 4 beads each ('4 + 4 + 4 = 12'). Have students rearrange beads to explore new facts like 2 × 6 = 12.",
+    "use": "Have students rearrange beads to explore new facts like 2 × 6 = 12.",
+    "game": "Array Builders — Call out a number like 12 or 16; teams arrange buttons into as many equal-row arrays as possible."
+  },
+  "homework": [
+    "Complete 3 MCQs, 2 SAQs, and 1 LAQ from 'Equal Groups' Question Bank.",
+    "Revise key terms and rules box with one real-life example.",
+    "Draw a 4 × 5 dot array using bindis or stickers and write both matching multiplication facts."
+  ],
+  "cbq": [
+    "If you know 5 × 6 = 30, how can you quickly find 6 × 6?",
+    "Does 3 + 3 + 4 represent an equal group?"
+  ]
+},
+  "4|Mathematics|10": {
+  "periods": "5",
+  "concepts": [
+    "Elephants, Tigers and Leopards",
+    "Comparing & Ordering Numbers (>, <, =) & Wildlife Data"
+  ],
+  "lo": [
+    "Explain and visualize key concepts in 'Elephants, Tigers and Leopards' (Comparing & Ordering Numbers (>, <, =) & Wildlife Data).",
+    "Apply formulas, properties, and mental strategies accurately in daily Indian contexts.",
+    "Solve objective, SAQ, LAQ, and HOTS word problems with clear verification steps."
+  ],
+  "ped": [
+    "Concrete real-life hook connecting maths concept to classroom objects.",
+    "Hands-on demonstration using Crocodile Mouth > < = Number Board.",
+    "Guided practice moving from visual models to written notation.",
+    "Independent worksheet (MCQ, SAQ, LAQ, CBQ) and peer review."
+  ],
+  "intg": "Art & Daily Life Integration: paper folding, drawing, shopping/measurement, and sports data.",
+  "ass": "Live TLM sorting/building check, mental maths drill, SAQ/LAQ worksheet, and error analysis.",
+  "res": "NCERT Maths Mela Class 4, blackboard, Crocodile Mouth > < = Number Board, AB GyanSetu digital notes.",
+  "skills": "C-1.1, C-1.2 | Numeracy, spatial reasoning & problem-solving",
+  "ext": "Write 3 real animal facts comparing their weight or height using >, <, or = symbols.",
+  "tlm": {
+    "name": "Crocodile Mouth > < = Number Board",
+    "cost": "₹0–₹15",
+    "time": "15 mins",
+    "materials": "Green-bordered chart paper, Crocodile mouth >, <, = cutouts, Number cards",
+    "make": "Paste two number cards with a blank slot in between. Students pick the green crocodile mouth cutout opening towards the bigger number. Read aloud: '452 is greater than 389'.",
+    "use": "Read aloud: '452 is greater than 389'.",
+    "game": "Human Crocodile Arms — Show two numbers on board; students stretch arms to make <, >, or = signs with their hands."
+  },
+  "homework": [
+    "Complete 3 MCQs, 2 SAQs, and 1 LAQ from 'Elephants, Tigers and Leopards' Question Bank.",
+    "Revise key terms and rules box with one real-life example.",
+    "Write 3 real animal facts comparing their weight or height using >, <, or = symbols."
+  ],
+  "cbq": [
+    "Which animal is heavier: a 400 kg tiger or a 4,000 kg elephant? How many times heavier?",
+    "Fill a digit to make true: 4__5 > 475."
+  ]
+},
+  "4|Mathematics|11": {
+  "periods": "5",
+  "concepts": [
+    "Fun with Symmetry",
+    "Line of Symmetry, Mirror Halves & Reflection"
+  ],
+  "lo": [
+    "Explain and visualize key concepts in 'Fun with Symmetry' (Line of Symmetry, Mirror Halves & Reflection).",
+    "Apply formulas, properties, and mental strategies accurately in daily Indian contexts.",
+    "Solve objective, SAQ, LAQ, and HOTS word problems with clear verification steps."
+  ],
+  "ped": [
+    "Concrete real-life hook connecting maths concept to classroom objects.",
+    "Hands-on demonstration using Mirror & Fold Line of Symmetry Board.",
+    "Guided practice moving from visual models to written notation.",
+    "Independent worksheet (MCQ, SAQ, LAQ, CBQ) and peer review."
+  ],
+  "intg": "Art & Daily Life Integration: paper folding, drawing, shopping/measurement, and sports data.",
+  "ass": "Live TLM sorting/building check, mental maths drill, SAQ/LAQ worksheet, and error analysis.",
+  "res": "NCERT Maths Mela Class 4, blackboard, Mirror & Fold Line of Symmetry Board, AB GyanSetu digital notes.",
+  "skills": "C-2.1, C-2.2 | Numeracy, spatial reasoning & problem-solving",
+  "ext": "Fold a sheet, put a few drops of water-colour on one half, press, open, and name the symmetrical pattern you see.",
+  "tlm": {
+    "name": "Mirror & Fold Line of Symmetry Board",
+    "cost": "₹0–₹15",
+    "time": "15 mins",
+    "materials": "Blue-bordered chart paper, Folded cutouts (butterfly, heart, star, A), Small mirror tile",
+    "make": "Draw a dashed red vertical center line down the chart. Glue folded cutouts (butterfly, heart, star, letter A) along the dashed line. Students test reflection with a small mirror tile.",
+    "use": "Students test reflection with a small mirror tile.",
+    "game": "Mirror Partner — Stand in pairs; one student makes a pose and the partner mirrors it exactly like a reflection."
+  },
+  "homework": [
+    "Complete 3 MCQs, 2 SAQs, and 1 LAQ from 'Fun with Symmetry' Question Bank.",
+    "Revise key terms and rules box with one real-life example.",
+    "Fold a sheet, put a few drops of water-colour on one half, press, open, and name the symmetrical pattern you see."
+  ],
+  "cbq": [
+    "If you stand in front of a mirror and hold up your right hand, which hand does your reflection appear to raise?",
+    "Which shape has infinite (uncountable) lines of symmetry?"
+  ]
+},
+  "4|Mathematics|12": {
+  "periods": "7",
+  "concepts": [
+    "Ticking Clocks and Turning Calendar",
+    "Analog Time (AM/PM, 1 hr = 60 min) & Calendar / Leap Year"
+  ],
+  "lo": [
+    "Explain and visualize key concepts in 'Ticking Clocks and Turning Calendar' (Analog Time (AM/PM, 1 hr = 60 min) & Calendar / Leap Year).",
+    "Apply formulas, properties, and mental strategies accurately in daily Indian contexts.",
+    "Solve objective, SAQ, LAQ, and HOTS word problems with clear verification steps."
+  ],
+  "ped": [
+    "Concrete real-life hook connecting maths concept to classroom objects.",
+    "Hands-on demonstration using Movable Cardboard Clock & Calendar Flip-Cards.",
+    "Guided practice moving from visual models to written notation.",
+    "Independent worksheet (MCQ, SAQ, LAQ, CBQ) and peer review."
+  ],
+  "intg": "Art & Daily Life Integration: paper folding, drawing, shopping/measurement, and sports data.",
+  "ass": "Live TLM sorting/building check, mental maths drill, SAQ/LAQ worksheet, and error analysis.",
+  "res": "NCERT Maths Mela Class 4, blackboard, Movable Cardboard Clock & Calendar Flip-Cards, AB GyanSetu digital notes.",
+  "skills": "C-2.2, C-3.1 | Numeracy, spatial reasoning & problem-solving",
+  "ext": "Draw an analog clock showing your favourite time of the day and write why you like it.",
+  "tlm": {
+    "name": "Movable Cardboard Clock & Calendar Flip-Cards",
+    "cost": "₹0–₹15",
+    "time": "15 mins",
+    "materials": "Cardboard circle, Red hour & blue minute hands, Brass brad fastener, Flip cards",
+    "make": "Fix movable red Hour hand and blue Minute hand onto the 1–12 clock dial using a brad fastener. Add 4 mini flip cards beside it: 1 hr=60 min, AM/PM, 365 Days, Leap Year: 366. Call out a time and let students turn hands to show it.",
+    "use": "Call out a time and let students turn hands to show it.",
+    "game": "Set the Clock Race — Teacher says 'Quarter to 4' or 'Half past 9'; teams race to set the movable clock hands correctly."
+  },
+  "homework": [
+    "Complete 3 MCQs, 2 SAQs, and 1 LAQ from 'Ticking Clocks and Turning Calendar' Question Bank.",
+    "Revise key terms and rules box with one real-life example.",
+    "Draw an analog clock showing your favourite time of the day and write why you like it."
+  ],
+  "cbq": [
+    "If a child's birthday falls on 29 February, how often does that exact date appear?",
+    "Which hand moves faster on a wall clock: hour hand or minute hand?"
+  ]
+},
+  "4|Mathematics|13": {
+  "periods": "7",
+  "concepts": [
+    "The Transport Museum",
+    "Division as Equal Sharing & Grouping + Remainder"
+  ],
+  "lo": [
+    "Explain and visualize key concepts in 'The Transport Museum' (Division as Equal Sharing & Grouping + Remainder).",
+    "Apply formulas, properties, and mental strategies accurately in daily Indian contexts.",
+    "Solve objective, SAQ, LAQ, and HOTS word problems with clear verification steps."
+  ],
+  "ped": [
+    "Concrete real-life hook connecting maths concept to classroom objects.",
+    "Hands-on demonstration using Equal Sharing 3-Bus Division Board.",
+    "Guided practice moving from visual models to written notation.",
+    "Independent worksheet (MCQ, SAQ, LAQ, CBQ) and peer review."
+  ],
+  "intg": "Art & Daily Life Integration: paper folding, drawing, shopping/measurement, and sports data.",
+  "ass": "Live TLM sorting/building check, mental maths drill, SAQ/LAQ worksheet, and error analysis.",
+  "res": "NCERT Maths Mela Class 4, blackboard, Equal Sharing 3-Bus Division Board, AB GyanSetu digital notes.",
+  "skills": "C-1.2, C-1.3 | Numeracy, spatial reasoning & problem-solving",
+  "ext": "Write one equal-sharing word problem about distributing crayons or sweets in your class and solve it.",
+  "tlm": {
+    "name": "Equal Sharing 3-Bus Division Board",
+    "cost": "₹0–₹15",
+    "time": "15 mins",
+    "materials": "Cream chart paper, 3 bus cutouts, 12 button tokens, Term pocket",
+    "make": "Paste 3 colourful bus cutouts under '12 ÷ 3 = 4'. Give students 12 tokens to deal equally—one by one—onto each bus. Slide Dividend, Divisor, Quotient cards into the bottom pocket strip.",
+    "use": "Slide Dividend, Divisor, Quotient cards into the bottom pocket strip.",
+    "game": "Deal the Tokens — Give pairs 20 beans and a divisor card (3, 4, or 5); students deal evenly into cups and shout quotient + remainder!"
+  },
+  "homework": [
+    "Complete 3 MCQs, 2 SAQs, and 1 LAQ from 'The Transport Museum' Question Bank.",
+    "Revise key terms and rules box with one real-life example.",
+    "Write one equal-sharing word problem about distributing crayons or sweets in your class and solve it."
+  ],
+  "cbq": [
+    "If 29 students travel in vans holding 6 each, how many vans must be hired so NO student is left behind?",
+    "Can you divide any number by 0?"
+  ]
+},
+  "4|Mathematics|14": {
+  "periods": "5",
+  "concepts": [
+    "Data Handling",
+    "Tally Marks, Pictographs (with Key/Scale) & Reading Charts"
+  ],
+  "lo": [
+    "Explain and visualize key concepts in 'Data Handling' (Tally Marks, Pictographs (with Key/Scale) & Reading Charts).",
+    "Apply formulas, properties, and mental strategies accurately in daily Indian contexts.",
+    "Solve objective, SAQ, LAQ, and HOTS word problems with clear verification steps."
+  ],
+  "ped": [
+    "Concrete real-life hook connecting maths concept to classroom objects.",
+    "Hands-on demonstration using Tally Marks & Sticker Pictograph Board.",
+    "Guided practice moving from visual models to written notation.",
+    "Independent worksheet (MCQ, SAQ, LAQ, CBQ) and peer review."
+  ],
+  "intg": "Art & Daily Life Integration: paper folding, drawing, shopping/measurement, and sports data.",
+  "ass": "Live TLM sorting/building check, mental maths drill, SAQ/LAQ worksheet, and error analysis.",
+  "res": "NCERT Maths Mela Class 4, blackboard, Tally Marks & Sticker Pictograph Board, AB GyanSetu digital notes.",
+  "skills": "C-2.2, C-3.2 | Numeracy, spatial reasoning & problem-solving",
+  "ext": "Ask 10 classmates their favourite colour, make a tally table, and draw a mini pictograph (1 dot = 2 students).",
+  "tlm": {
+    "name": "Tally Marks & Sticker Pictograph Board",
+    "cost": "₹0–₹15",
+    "time": "15 mins",
+    "materials": "White chart paper, Red border tape, Fruit stickers, Sketch pens",
+    "make": "Draw a Tally Table on the left (Apple 4, Mango 5, Banana 3). Draw a Pictograph on the right using Key: 1 sticker = 2 students (including half stickers for odd numbers). Let students place stickers live for a new class survey.",
+    "use": "Let students place stickers live for a new class survey.",
+    "game": "Live Class Vote — Ask students to vote between 3 sports; one student records tally marks live while another places stickers on the pictograph."
+  },
+  "homework": [
+    "Complete 3 MCQs, 2 SAQs, and 1 LAQ from 'Data Handling' Question Bank.",
+    "Revise key terms and rules box with one real-life example.",
+    "Ask 10 classmates their favourite colour, make a tally table, and draw a mini pictograph (1 dot = 2 students)."
+  ],
+  "cbq": [
+    "What if 1 star = 5 books and someone read 25 books? How many stars should be drawn?",
+    "Why are tally marks helpful when counting votes live on a blackboard?"
+  ]
+},
+  "4|TWAU|1": {
+  "periods": "5",
+  "concepts": [
+    "Unit 1: Our Community",
+    "Living Together",
+    "Family, Neighbours & Community Interdependence"
+  ],
+  "lo": [
+    "Observe, describe, and relate 'Living Together' (Family, Neighbours & Community Interdependence) to local surroundings.",
+    "Compare real-life Indian contexts with scientific/social concepts learned in class.",
+    "Answer MCQ, SAQ, LAQ, and HOTS questions with clear real-world reasoning."
+  ],
+  "ped": [
+    "Real-world observation hook using familiar local examples.",
+    "Hands-on activity using Interdependent Community Yarn Web Board.",
+    "Group discussion connecting concept to health, community, or environment.",
+    "Worksheet check (MCQ, SAQ, LAQ, CBQ) and mini project."
+  ],
+  "intg": "Art, Language & Value Integration: drawing, role-play, and eco/social responsibility.",
+  "ass": "Observation checklist, TLM live sort, SAQ/LAQ worksheet, and peer sharing.",
+  "res": "NCERT Our Wondrous World (TWAU) Class 4, Interdependent Community Yarn Web Board, AB GyanSetu notes.",
+  "skills": "C-1.1, C-4.1 | Observation, classification & environmental/social awareness",
+  "ext": "Write a 3-line 'Thank You' card for one helper in your school or colony.",
+  "tlm": {
+    "name": "Interdependent Community Yarn Web Board",
+    "cost": "₹0–₹15",
+    "time": "15 mins",
+    "materials": "Cream chart paper, Helper cutouts, Coloured yarn, Glue & markers",
+    "make": "Place 'OUR INTERDEPENDENT COMMUNITY' circle in the centre. Glue Family, Neighbours, Teacher, Doctor, Farmer, Sanitation Worker around it. Connect related helpers with coloured yarn labeled Help, Food, Health, Education, Cleanliness.",
+    "use": "Connect related helpers with coloured yarn labeled Help, Food, Health, Education, Cleanliness.",
+    "game": "Pass the Yarn Web — Students stand in a circle holding role cards and toss a yarn ball to someone they depend on, building a live web!"
+  },
+  "homework": [
+    "Complete 3 MCQs, 2 SAQs, and 1 LAQ from 'Living Together' Question Bank.",
+    "Explain one key fact from today's chapter to a family member.",
+    "Write a 3-line 'Thank You' card for one helper in your school or colony."
+  ],
+  "cbq": [
+    "What would happen if sanitation workers stopped working for just one week?",
+    "How can your class help during a school cleanliness drive?"
+  ]
+},
+  "4|TWAU|2": {
+  "periods": "5",
+  "concepts": [
+    "Unit 1: Our Community",
+    "Exploring Our Neighbourhood",
+    "Landmarks, Map Symbols, Key & Four Directions (N, S, E, W)"
+  ],
+  "lo": [
+    "Observe, describe, and relate 'Exploring Our Neighbourhood' (Landmarks, Map Symbols, Key & Four Directions (N, S, E, W)) to local surroundings.",
+    "Compare real-life Indian contexts with scientific/social concepts learned in class.",
+    "Answer MCQ, SAQ, LAQ, and HOTS questions with clear real-world reasoning."
+  ],
+  "ped": [
+    "Real-world observation hook using familiar local examples.",
+    "Hands-on activity using Neighbourhood Map, Symbols & Compass Board.",
+    "Group discussion connecting concept to health, community, or environment.",
+    "Worksheet check (MCQ, SAQ, LAQ, CBQ) and mini project."
+  ],
+  "intg": "Art, Language & Value Integration: drawing, role-play, and eco/social responsibility.",
+  "ass": "Observation checklist, TLM live sort, SAQ/LAQ worksheet, and peer sharing.",
+  "res": "NCERT Our Wondrous World (TWAU) Class 4, Neighbourhood Map, Symbols & Compass Board, AB GyanSetu notes.",
+  "skills": "C-2.1, C-4.2 | Observation, classification & environmental/social awareness",
+  "ext": "Sketch a mini map of your school campus showing 4 symbols and a small Map Key.",
+  "tlm": {
+    "name": "Neighbourhood Map, Symbols & Compass Board",
+    "cost": "₹0–₹15",
+    "time": "15 mins",
+    "materials": "White chart paper, Green border, Place icon cutouts, Ruler & markers",
+    "make": "Draw a clean street grid (Main Road, Market Road, Street 1). Stick cutouts for School, Hospital, Post Office, Park, Market. Add a Compass Rose (N, S, E, W) and a clear MAP KEY box at bottom right.",
+    "use": "Add a Compass Rose (N, S, E, W) and a clear MAP KEY box at bottom right.",
+    "game": "Point North! — Call out directions (East, West, North, South) quickly; students turn and point accurately without peeking."
+  },
+  "homework": [
+    "Complete 3 MCQs, 2 SAQs, and 1 LAQ from 'Exploring Our Neighbourhood' Question Bank.",
+    "Explain one key fact from today's chapter to a family member.",
+    "Sketch a mini map of your school campus showing 4 symbols and a small Map Key."
+  ],
+  "cbq": [
+    "If a map has NO key, what problem will a new visitor face?",
+    "Which neighbourhood service is most urgent during an emergency?"
+  ]
+},
+  "4|TWAU|3": {
+  "periods": "5",
+  "concepts": [
+    "Unit 2: Life Around Us",
+    "Nature Trail",
+    "Leaves, Bark Textures, Parts of a Plant & Biodiversity"
+  ],
+  "lo": [
+    "Observe, describe, and relate 'Nature Trail' (Leaves, Bark Textures, Parts of a Plant & Biodiversity) to local surroundings.",
+    "Compare real-life Indian contexts with scientific/social concepts learned in class.",
+    "Answer MCQ, SAQ, LAQ, and HOTS questions with clear real-world reasoning."
+  ],
+  "ped": [
+    "Real-world observation hook using familiar local examples.",
+    "Hands-on activity using Nature Trail: Real Leaf & Bark Rubbing Kit.",
+    "Group discussion connecting concept to health, community, or environment.",
+    "Worksheet check (MCQ, SAQ, LAQ, CBQ) and mini project."
+  ],
+  "intg": "Art, Language & Value Integration: drawing, role-play, and eco/social responsibility.",
+  "ass": "Observation checklist, TLM live sort, SAQ/LAQ worksheet, and peer sharing.",
+  "res": "NCERT Our Wondrous World (TWAU) Class 4, Nature Trail: Real Leaf & Bark Rubbing Kit, AB GyanSetu notes.",
+  "skills": "C-2.2, C-3.1 | Observation, classification & environmental/social awareness",
+  "ext": "Collect 2 fallen leaves of different shapes, trace their outlines in your notebook, and compare their veins.",
+  "tlm": {
+    "name": "Nature Trail: Real Leaf & Bark Rubbing Kit",
+    "cost": "₹0–₹15",
+    "time": "15 mins",
+    "materials": "Kraft chart paper, Fallen dried leaves, Pencil bark rubbing, Magnifying glass",
+    "make": "Tape a Big Leaf (Banyan/Mango) and Long Leaf (Grass/Neem) in labeled boxes. Mount a real pencil Bark Rubbing beside them. Draw a labeled Parts of a Plant diagram (Root, Stem, Leaf, Flower).",
+    "use": "Draw a labeled Parts of a Plant diagram (Root, Stem, Leaf, Flower).",
+    "game": "Leaf Detective — Describe a leaf ('long, thin, smooth edge' or 'big, oval, strong veins') and students guess the tree."
+  },
+  "homework": [
+    "Complete 3 MCQs, 2 SAQs, and 1 LAQ from 'Nature Trail' Question Bank.",
+    "Explain one key fact from today's chapter to a family member.",
+    "Collect 2 fallen leaves of different shapes, trace their outlines in your notebook, and compare their veins."
+  ],
+  "cbq": [
+    "What would happen to a plant if all its leaves were removed?",
+    "Why do shady trees feel cooler underneath on hot afternoons?"
+  ]
+},
+  "4|TWAU|4": {
+  "periods": "5",
+  "concepts": [
+    "Unit 2: Life Around Us",
+    "Growing up with Nature",
+    "Seed Germination & Plant Life Cycle (4 Stages)"
+  ],
+  "lo": [
+    "Observe, describe, and relate 'Growing up with Nature' (Seed Germination & Plant Life Cycle (4 Stages)) to local surroundings.",
+    "Compare real-life Indian contexts with scientific/social concepts learned in class.",
+    "Answer MCQ, SAQ, LAQ, and HOTS questions with clear real-world reasoning."
+  ],
+  "ped": [
+    "Real-world observation hook using familiar local examples.",
+    "Hands-on activity using 4-Stage Plant Life Cycle Spinner Wheel.",
+    "Group discussion connecting concept to health, community, or environment.",
+    "Worksheet check (MCQ, SAQ, LAQ, CBQ) and mini project."
+  ],
+  "intg": "Art, Language & Value Integration: drawing, role-play, and eco/social responsibility.",
+  "ass": "Observation checklist, TLM live sort, SAQ/LAQ worksheet, and peer sharing.",
+  "res": "NCERT Our Wondrous World (TWAU) Class 4, 4-Stage Plant Life Cycle Spinner Wheel, AB GyanSetu notes.",
+  "skills": "C-2.2, C-3.2 | Observation, classification & environmental/social awareness",
+  "ext": "Soak 5 moong beans at home and sketch how they change from Day 1 to Day 4.",
+  "tlm": {
+    "name": "4-Stage Plant Life Cycle Spinner Wheel",
+    "cost": "₹0–₹15",
+    "time": "15 mins",
+    "materials": "Orange-bordered chart paper, Circular paper wheel, Brass fastener, Small packet of rajma/moong",
+    "make": "Draw and divide a circle into 4 stages: 1. Seed, 2. Sprout, 3. Seedling, 4. Adult Plant. Connect with clockwise arrows and fix spinner with a brass brad. Tape a small transparent pouch with real dry rajma/moong seeds in the corner.",
+    "use": "Tape a small transparent pouch with real dry rajma/moong seeds in the corner.",
+    "game": "Act the Seed! — Curl up small like a Seed, stretch a toe out (Sprout), stand slowly (Seedling), open arms to the Sun (Adult Plant)."
+  },
+  "homework": [
+    "Complete 3 MCQs, 2 SAQs, and 1 LAQ from 'Growing up with Nature' Question Bank.",
+    "Explain one key fact from today's chapter to a family member.",
+    "Soak 5 moong beans at home and sketch how they change from Day 1 to Day 4."
+  ],
+  "cbq": [
+    "A seed placed completely underwater in a deep glass rots instead of sprouting. Why?",
+    "Why are farmers careful not to sow seeds too deep in hard soil?"
+  ]
+},
+  "4|TWAU|5": {
+  "periods": "5",
+  "concepts": [
+    "Unit 3: Health and Well-being",
+    "Food for Health",
+    "Balanced Thali: Energy-Giving, Body-Building, Protective Foods & Water"
+  ],
+  "lo": [
+    "Observe, describe, and relate 'Food for Health' (Balanced Thali: Energy-Giving, Body-Building, Protective Foods & Water) to local surroundings.",
+    "Compare real-life Indian contexts with scientific/social concepts learned in class.",
+    "Answer MCQ, SAQ, LAQ, and HOTS questions with clear real-world reasoning."
+  ],
+  "ped": [
+    "Real-world observation hook using familiar local examples.",
+    "Hands-on activity using Balanced Thali 4-Section Paper Plate Board.",
+    "Group discussion connecting concept to health, community, or environment.",
+    "Worksheet check (MCQ, SAQ, LAQ, CBQ) and mini project."
+  ],
+  "intg": "Art, Language & Value Integration: drawing, role-play, and eco/social responsibility.",
+  "ass": "Observation checklist, TLM live sort, SAQ/LAQ worksheet, and peer sharing.",
+  "res": "NCERT Our Wondrous World (TWAU) Class 4, Balanced Thali 4-Section Paper Plate Board, AB GyanSetu notes.",
+  "skills": "C-3.1, C-3.2 | Observation, classification & environmental/social awareness",
+  "ext": "Draw a round paper plate divided into 4 food groups and label your favourite Indian dish in each.",
+  "tlm": {
+    "name": "Balanced Thali 4-Section Paper Plate Board",
+    "cost": "₹0–₹15",
+    "time": "15 mins",
+    "materials": "White chart paper, Round paper plate, Food cutout stickers, Markers",
+    "make": "Glue a large paper plate divided into 4 coloured sections: Energy-Giving, Body-Building, Protective, Water. Cut out neat food pictures (roti, rice, dal, milk, egg, carrot, mango, water glass). Students sort each food picture into the correct pie section.",
+    "use": "Students sort each food picture into the correct pie section.",
+    "game": "Build a Healthy Thali — Teams race to pick 1 card from each of the 4 food groups to assemble the most balanced Indian lunch thali."
+  },
+  "homework": [
+    "Complete 3 MCQs, 2 SAQs, and 1 LAQ from 'Food for Health' Question Bank.",
+    "Explain one key fact from today's chapter to a family member.",
+    "Draw a round paper plate divided into 4 food groups and label your favourite Indian dish in each."
+  ],
+  "cbq": [
+    "Your friend skips breakfast every morning and feels tired in Period 2. What advice will you give?",
+    "Why should we wash fruits well before eating them?"
+  ]
+},
+  "4|TWAU|6": {
+  "periods": "5",
+  "concepts": [
+    "Unit 3: Health and Well-being",
+    "Happy and Healthy Living",
+    "Personal Hygiene, Exercise, Yoga, Sleep & Emotional Well-being"
+  ],
+  "lo": [
+    "Observe, describe, and relate 'Happy and Healthy Living' (Personal Hygiene, Exercise, Yoga, Sleep & Emotional Well-being) to local surroundings.",
+    "Compare real-life Indian contexts with scientific/social concepts learned in class.",
+    "Answer MCQ, SAQ, LAQ, and HOTS questions with clear real-world reasoning."
+  ],
+  "ped": [
+    "Real-world observation hook using familiar local examples.",
+    "Hands-on activity using 4-Pocket Happy & Healthy Habits Board.",
+    "Group discussion connecting concept to health, community, or environment.",
+    "Worksheet check (MCQ, SAQ, LAQ, CBQ) and mini project."
+  ],
+  "intg": "Art, Language & Value Integration: drawing, role-play, and eco/social responsibility.",
+  "ass": "Observation checklist, TLM live sort, SAQ/LAQ worksheet, and peer sharing.",
+  "res": "NCERT Our Wondrous World (TWAU) Class 4, 4-Pocket Happy & Healthy Habits Board, AB GyanSetu notes.",
+  "skills": "C-3.2, C-4.1 | Observation, classification & environmental/social awareness",
+  "ext": "Track 4 healthy habits for 7 days in a tiny notebook grid (tick ✓ each day you complete them).",
+  "tlm": {
+    "name": "4-Pocket Happy & Healthy Habits Board",
+    "cost": "₹0–₹15",
+    "time": "15 mins",
+    "materials": "Light blue chart paper, 4 coloured envelopes, Illustrated habit cards",
+    "make": "Glue 4 envelopes in a 2×2 grid: Personal Hygiene, Healthy Food, Daily Exercise, Rest & Sleep. Add a central 'Healthy Habits Wheel' label. Students pick habit cards (Brush teeth, Wash hands, Yoga, 8-Hour Sleep) and sort into the matching pocket.",
+    "use": "Students pick habit cards (Brush teeth, Wash hands, Yoga, 8-Hour Sleep) and sort into the matching pocket.",
+    "game": "Healthy Habit Mime — One student silently acts out a healthy habit (brushing, yoga tree pose, washing hands) while the class guesses the pillar."
+  },
+  "homework": [
+    "Complete 3 MCQs, 2 SAQs, and 1 LAQ from 'Happy and Healthy Living' Question Bank.",
+    "Explain one key fact from today's chapter to a family member.",
+    "Track 4 healthy habits for 7 days in a tiny notebook grid (tick ✓ each day you complete them)."
+  ],
+  "cbq": [
+    "Why should you cover your mouth/nose with your elbow when sneezing?",
+    "What can you do if you feel worried or sad before a test?"
+  ]
+},
+  "4|TWAU|7": {
+  "periods": "5",
+  "concepts": [
+    "Unit 4: Things Around Us",
+    "How Things Work",
+    "Simple Machines: Lever, Pulley, Wheel & Axle, Inclined Plane"
+  ],
+  "lo": [
+    "Observe, describe, and relate 'How Things Work' (Simple Machines: Lever, Pulley, Wheel & Axle, Inclined Plane) to local surroundings.",
+    "Compare real-life Indian contexts with scientific/social concepts learned in class.",
+    "Answer MCQ, SAQ, LAQ, and HOTS questions with clear real-world reasoning."
+  ],
+  "ped": [
+    "Real-world observation hook using familiar local examples.",
+    "Hands-on activity using 4-Box Simple Machines Craft Model Board.",
+    "Group discussion connecting concept to health, community, or environment.",
+    "Worksheet check (MCQ, SAQ, LAQ, CBQ) and mini project."
+  ],
+  "intg": "Art, Language & Value Integration: drawing, role-play, and eco/social responsibility.",
+  "ass": "Observation checklist, TLM live sort, SAQ/LAQ worksheet, and peer sharing.",
+  "res": "NCERT Our Wondrous World (TWAU) Class 4, 4-Box Simple Machines Craft Model Board, AB GyanSetu notes.",
+  "skills": "C-2.2, C-3.3 | Observation, classification & environmental/social awareness",
+  "ext": "Build a mini see-saw lever using a pencil (fulcrum) and a ruler, and balance two erasers on it.",
+  "tlm": {
+    "name": "4-Box Simple Machines Craft Model Board",
+    "cost": "₹0–₹15",
+    "time": "15 mins",
+    "materials": "Cardboard scraps, Toothpicks/straws, String, Cream chart paper",
+    "make": "Divide chart into 4 framed boxes: Lever, Pulley, Wheel & Axle, Inclined Plane. Draw clear Effort/Load/Fulcrum diagrams beside tiny cardboard working models. Students demonstrate how each model reduces effort.",
+    "use": "Students demonstrate how each model reduces effort.",
+    "game": "Name That Machine! — Read real-life clues ('helps lift a flag', 'cuts cloth', 'rolls luggage'); teams buzz in with the machine name."
+  },
+  "homework": [
+    "Complete 3 MCQs, 2 SAQs, and 1 LAQ from 'How Things Work' Question Bank.",
+    "Explain one key fact from today's chapter to a family member.",
+    "Build a mini see-saw lever using a pencil (fulcrum) and a ruler, and balance two erasers on it."
+  ],
+  "cbq": [
+    "A shopkeeper wants to load a heavy drum onto a truck. Should he lift it straight up or roll it up a wooden plank?",
+    "Why do trolleys and school bags now come with tiny wheels?"
+  ]
+},
+  "4|TWAU|8": {
+  "periods": "5",
+  "concepts": [
+    "Unit 4: Things Around Us",
+    "How Things Are Made",
+    "Raw Materials → Process → Finished Products (Cloth, Pot, Paper)"
+  ],
+  "lo": [
+    "Observe, describe, and relate 'How Things Are Made' (Raw Materials → Process → Finished Products (Cloth, Pot, Paper)) to local surroundings.",
+    "Compare real-life Indian contexts with scientific/social concepts learned in class.",
+    "Answer MCQ, SAQ, LAQ, and HOTS questions with clear real-world reasoning."
+  ],
+  "ped": [
+    "Real-world observation hook using familiar local examples.",
+    "Hands-on activity using Raw Material → Finished Product Flow Board.",
+    "Group discussion connecting concept to health, community, or environment.",
+    "Worksheet check (MCQ, SAQ, LAQ, CBQ) and mini project."
+  ],
+  "intg": "Art, Language & Value Integration: drawing, role-play, and eco/social responsibility.",
+  "ass": "Observation checklist, TLM live sort, SAQ/LAQ worksheet, and peer sharing.",
+  "res": "NCERT Our Wondrous World (TWAU) Class 4, Raw Material → Finished Product Flow Board, AB GyanSetu notes.",
+  "skills": "C-2.2, C-4.2 | Observation, classification & environmental/social awareness",
+  "ext": "Write 3 steps showing how your favourite object (wooden pencil or woollen sweater) is made.",
+  "tlm": {
+    "name": "Raw Material → Finished Product Flow Board",
+    "cost": "₹0–₹15",
+    "time": "15 mins",
+    "materials": "Brown-bordered chart paper, Real cotton tuft, Arrow cutouts, Cloth swatch",
+    "make": "Paste Row 1: Real cotton tuft → Thread → Cloth swatch. Paste Row 2: Clay → Potter's wheel → Matka pot. Paste Row 3: Trees → Pulp → Paper notebook with bold arrows.",
+    "use": "Paste Row 3: Trees → Pulp → Paper notebook with bold arrows.",
+    "game": "Order the Journey — Shuffle process cards; groups race to line up Raw Material → Process → Finished Product correctly."
+  },
+  "homework": [
+    "Complete 3 MCQs, 2 SAQs, and 1 LAQ from 'How Things Are Made' Question Bank.",
+    "Explain one key fact from today's chapter to a family member.",
+    "Write 3 steps showing how your favourite object (wooden pencil or woollen sweater) is made."
+  ],
+  "cbq": [
+    "Why is an earthen matka placed in a breezy shady corner?",
+    "What can you do with the blank pages left in last year's notebook?"
+  ]
+},
+  "4|TWAU|9": {
+  "periods": "5",
+  "concepts": [
+    "Unit 5: Our Environment",
+    "Different Lands, Different Lives",
+    "Indian Landforms (Mountains, Desert, Plains, Coast) & Houses/Lifestyles"
+  ],
+  "lo": [
+    "Observe, describe, and relate 'Different Lands, Different Lives' (Indian Landforms (Mountains, Desert, Plains, Coast) & Houses/Lifestyles) to local surroundings.",
+    "Compare real-life Indian contexts with scientific/social concepts learned in class.",
+    "Answer MCQ, SAQ, LAQ, and HOTS questions with clear real-world reasoning."
+  ],
+  "ped": [
+    "Real-world observation hook using familiar local examples.",
+    "Hands-on activity using 4-Landform India Homes Comparison Chart.",
+    "Group discussion connecting concept to health, community, or environment.",
+    "Worksheet check (MCQ, SAQ, LAQ, CBQ) and mini project."
+  ],
+  "intg": "Art, Language & Value Integration: drawing, role-play, and eco/social responsibility.",
+  "ass": "Observation checklist, TLM live sort, SAQ/LAQ worksheet, and peer sharing.",
+  "res": "NCERT Our Wondrous World (TWAU) Class 4, 4-Landform India Homes Comparison Chart, AB GyanSetu notes.",
+  "skills": "C-2.1, C-4.2 | Observation, classification & environmental/social awareness",
+  "ext": "Paste or draw 2 Indian houses from different regions and write one reason why their roof looks that way.",
+  "tlm": {
+    "name": "4-Landform India Homes Comparison Chart",
+    "cost": "₹0–₹15",
+    "time": "15 mins",
+    "materials": "Cream chart paper, Indigo border, 4 illustrated columns, Markers",
+    "make": "Divide chart into 4 columns: Mountains, Desert, Plains, Coast. Illustrate each landform with its matching traditional Indian house. Add bold labels below explaining the climate adaptation.",
+    "use": "Add bold labels below explaining the climate adaptation.",
+    "game": "Climate Match! — Show a weather card ('Heavy snowfall', 'Hot sandstorm', 'Sea breeze'); students point to the matching house column."
+  },
+  "homework": [
+    "Complete 3 MCQs, 2 SAQs, and 1 LAQ from 'Different Lands, Different Lives' Question Bank.",
+    "Explain one key fact from today's chapter to a family member.",
+    "Paste or draw 2 Indian houses from different regions and write one reason why their roof looks that way."
+  ],
+  "cbq": [
+    "If a village near a river floods every monsoon, what type of house design is safest?",
+    "Why do coastal towns often eat more fish and rice?"
+  ]
+},
+  "4|TWAU|10": {
+  "periods": "5",
+  "concepts": [
+    "Unit 5: Our Environment",
+    "Our Sky",
+    "Day Sky vs Night Sky, Sun, Stars & Phases of the Moon"
+  ],
+  "lo": [
+    "Observe, describe, and relate 'Our Sky' (Day Sky vs Night Sky, Sun, Stars & Phases of the Moon) to local surroundings.",
+    "Compare real-life Indian contexts with scientific/social concepts learned in class.",
+    "Answer MCQ, SAQ, LAQ, and HOTS questions with clear real-world reasoning."
+  ],
+  "ped": [
+    "Real-world observation hook using familiar local examples.",
+    "Hands-on activity using Day Sky / Night Sky & Moon Phases Split Board.",
+    "Group discussion connecting concept to health, community, or environment.",
+    "Worksheet check (MCQ, SAQ, LAQ, CBQ) and mini project."
+  ],
+  "intg": "Art, Language & Value Integration: drawing, role-play, and eco/social responsibility.",
+  "ass": "Observation checklist, TLM live sort, SAQ/LAQ worksheet, and peer sharing.",
+  "res": "NCERT Our Wondrous World (TWAU) Class 4, Day Sky / Night Sky & Moon Phases Split Board, AB GyanSetu notes.",
+  "skills": "C-2.2, C-3.2 | Observation, classification & environmental/social awareness",
+  "ext": "Watch the Moon for 4 nights with an elder and draw its changing shape in your notebook with dates.",
+  "tlm": {
+    "name": "Day Sky / Night Sky & Moon Phases Split Board",
+    "cost": "₹0–₹15",
+    "time": "15 mins",
+    "materials": "Sky-blue & dark-navy chart sheets, Sun & cloud cutouts, Star stickers, 4 Moon cutouts",
+    "make": "Split board vertically: sky-blue left (DAY SKY) with Sun/clouds, dark-navy right (NIGHT SKY) with stars. Glue 4 labeled Moon phases in order: New Moon, Crescent, Half Moon, Full Moon. Ask students to point out the phase they saw last night.",
+    "use": "Ask students to point out the phase they saw last night.",
+    "game": "Moon Phase Order — Give 4 students unlabeled Moon phase cards; class guides them to stand in exact order from Amavasya to Purnima."
+  },
+  "homework": [
+    "Complete 3 MCQs, 2 SAQs, and 1 LAQ from 'Our Sky' Question Bank.",
+    "Explain one key fact from today's chapter to a family member.",
+    "Watch the Moon for 4 nights with an elder and draw its changing shape in your notebook with dates."
+  ],
+  "cbq": [
+    "Why should we NEVER look directly at the Sun with bare eyes?",
+    "If tonight is a Full Moon, what will the Moon look like about 15 days later?"
+  ]
+}
 };
