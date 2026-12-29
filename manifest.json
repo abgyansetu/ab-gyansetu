@@ -1,0 +1,21 @@
+{
+  "name": "AB GyanSetu — Learning Resources & Assembly Corner",
+  "short_name": "AB GyanSetu",
+  "description": "Free worksheets, grammar practice, reading mission, quizzes, and daily Morning Assembly Corner for Classes 3–5.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b2545",
+  "theme_color": "#0b2545",
+  "icons": [
+    {
+      "src": "assets/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "assets/ab-share-card.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
