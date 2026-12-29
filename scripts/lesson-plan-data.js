@@ -1572,5 +1572,425 @@ window.AB_LP_DATA = {
       "'गंगोत्री से निकलते समय मेरा चाँदी जैसा चमकीला रूप काशी तक मटमैला हो जाता है।' ऐसा क्यों होता है?",
       "यदि नदियाँ लगातार प्रदूषित होती रहें, तो हमारे स्वास्थ्य और खेती पर क्या प्रभाव पड़ेगा?"
     ]
+  },
+  "5|TWAU|1": {
+    "periods": "7 Periods",
+    "concepts": [
+      "Freshwater vs salty ocean water sources and uses",
+      "Three states of water & phase changes (Melting, Evaporation, Condensation)",
+      "Water cycle & groundwater recharge through soil layers",
+      "Aquatic food webs, waxy leaf adaptation & water conservation"
+    ],
+    "lo": [
+      "Differentiates saline and freshwater sources; demonstrates three states of water (C-1.1, C-1.3).",
+      "Constructs a simple model explaining evaporation, condensation, precipitation, and groundwater seepage (C-2.1).",
+      "Explains interdependence in aquatic habitats and proposes water-saving actions (C-2.2, C-3.2)."
+    ],
+    "ped": [
+      "Prior Knowledge Activation: Brainstorm daily water sources and why seawater tastes salty.",
+      "Predict–Observe–Explain (POE) Demonstration: Ice-filled steel tumbler condensation test and States of Water wheel.",
+      "Hands-On Inquiry Lab: Sealed Mini Water Cycle ziplock bag, layered Groundwater Seepage jar, wax-crayon leaf test, and Aquatic Food Web string game."
+    ],
+    "intg": "Mathematics (volume estimation), Geography (rivers, aquifers), Value Education (water stewardship).",
+    "ass": "Observation log of water-cycle bag, 3-state matching exit slip, Food Web participation & 1 HOTS CBQ.",
+    "res": "Physical: NCERT Our Wondrous World Ch. 1, ziplock bag, pebbles/sand/soil jar, States of Water wheel, food-web cards & yarn | Digital: AB GyanSetu Ch. 1 Live Tool.",
+    "skills": "Scientific inquiry, observation, experimental recording, ecosystem reasoning, conservation habits.",
+    "ext": "Conduct a 1-day Home Water Audit listing 3 ways your family saves or wastes water.",
+    "tlm": {
+      "name": "Mini Water Cycle Bag + Groundwater Jar + States Wheel",
+      "cost": "₹0–₹20",
+      "time": "15 mins",
+      "materials": "Clear ziplock bag, blue colour, plastic jar, pebbles, sand, soil, cardboard wheel, string cards.",
+      "make": "Tape water-cycle-drawn ziplock bag with 2 spoons blue water to window; layer pebbles→sand→soil in clear jar; make 3-state rotating wheel.",
+      "use": "Observe evaporation/rain in bag over 2 hrs, pour water into soil jar to see aquifer collection, spin wheel to quiz phase changes.",
+      "game": "Food Web Drop — Hold role cards connected with yarn; drop 'Small Fish' to feel the entire web loosen!"
+    },
+    "homework": [
+      "Draw and label the Water Cycle.",
+      "List 3 ways to make your home water-friendly.",
+      "Write a 4-link aquatic food chain."
+    ],
+    "cbq": [
+      "Why does cemented flooring reduce groundwater recharge? Suggest 2 solutions.",
+      "What happens if it does not rain in a region for two years?"
+    ]
+  },
+  "5|TWAU|2": {
+    "periods": "7 Periods",
+    "concepts": [
+      "Autobiographical journey of the Godavari river from origin to sea",
+      "Three river stages: Origin (hills/fast flow), Meander (plains), Delta (mouth)",
+      "River-based livelihoods, floods, dams & pollution causes",
+      "River restoration and community stewardship"
+    ],
+    "lo": [
+      "Traces the physical journey and landforms formed by a river from source to sea (C-1.1, C-2.1).",
+      "Analyses how human activities pollute rivers and impact aquatic life and livelihoods (C-2.2).",
+      "Proposes community actions for clean rivers (C-3.2)."
+    ],
+    "ped": [
+      "Map-Based Inquiry: Trace the Godavari river on an India map from Nashik hills to the Bay of Bengal.",
+      "Tactile Model Demonstration: Use blue yarn meandering river cardboard model to contrast narrow fast upper flow with wide slow delta.",
+      "Collaborative Cause–Effect Analysis: Sort river-friendly vs river-harming actions on the classroom mat."
+    ],
+    "intg": "Geography (landforms, India rivers), Language (autobiography writing), Social Studies (farming & fishing).",
+    "ass": "3-stage landform labelling, upstream vs downstream quiz, 1 river-conservation CBQ.",
+    "res": "Physical: Cardboard meandering river model, blue yarn, pebbles, India river map | Digital: AB GyanSetu Ch. 2 Live Tool.",
+    "skills": "Map reading, spatial reasoning, environmental empathy, cause–effect thinking.",
+    "ext": "Find the name of the river closest to your town/district and list 3 ways people depend on it.",
+    "tlm": {
+      "name": "Cardboard Meandering River Path Model",
+      "cost": "₹0–₹20",
+      "time": "15 mins",
+      "materials": "Old cardboard base, blue yarn, small pebbles, green paper trees, 3 flag tags.",
+      "make": "Shape hills on one corner with crumpled paper, paint green plains, lay blue yarn curving down and splitting into a delta into the sea.",
+      "use": "Place flags: Origin (Hills), Meander (Plains), Delta (Sea). Ask students where water moves fastest and where silt deposits.",
+      "game": "Upstream-Downstream Relay — Pass a paper boat; at each stop shout one change in water speed or cleanliness!"
+    },
+    "homework": [
+      "Draw the 3 stages of a river with labels.",
+      "List 3 ways factories and cities affect river water.",
+      "Write 3 sentences as a river speaking to students."
+    ],
+    "cbq": [
+      "Why does a river slow down and split into channels near the sea?",
+      "Why do floods affect plains more than steep mountain valleys?"
+    ]
+  },
+  "5|TWAU|3": {
+    "periods": "7 Periods",
+    "concepts": [
+      "Balanced food groups (Grains, Proteins, Fruits/Veg, Dairy, Fats)",
+      "Role of invisible microbes in food spoilage and helpful fermentation",
+      "Food preservation methods: Drying, Pickling, Cooling, Salting",
+      "Safe hygiene and preventing food wastage"
+    ],
+    "lo": [
+      "Classifies daily foods into balanced nutrition groups (C-1.1).",
+      "Explains how microbes cause spoilage as well as helpful changes like curd formation (C-2.1).",
+      "Matches foods to suitable preservation methods (C-2.2, C-3.2)."
+    ],
+    "ped": [
+      "Sensory Observation & Prior Knowledge: Compare fresh bread/fruit vs spoiled sample pictures safely.",
+      "Sorting Mat Activity: Group food-preservation cards under Drying, Pickling, Cooling, and Salting.",
+      "Paper-Plate Food-Group Wheel: Students spin the wheel and build a healthy tiffin menu."
+    ],
+    "intg": "Health & Nutrition, Science (microbes & hygiene), Maths (counting food groups in a meal).",
+    "ass": "Healthy tiffin builder task, preservation matching worksheet, 1 microbe-reasoning CBQ.",
+    "res": "Physical: Food Spoilage & Preservation sorting mat, paper-plate food wheel, sample cards | Digital: AB GyanSetu Ch. 3 Live Tool.",
+    "skills": "Scientific classification, health literacy, observation, responsible consumption.",
+    "ext": "Check your home kitchen and list 1 food each preserved by drying, cooling, pickling, and salting.",
+    "tlm": {
+      "name": "Food Spoilage Sorting Mat & Paper-Plate Food Wheel",
+      "cost": "₹0–₹15",
+      "time": "12 mins",
+      "materials": "Paper plate, crayons, brad pin, chart paper mat, preservation cards.",
+      "make": "Divide a paper plate into 5 food-group wedges with a spinning arrow; draw a 2-column Fresh/Spoiled mat with Drying, Pickling, Cooling, Salting cards.",
+      "use": "Spin plate to pick a balanced meal; match food items (mango, milk, papad, fish) to their preservation card.",
+      "game": "Save That Food! — Call out 'Milk in summer!'; teams rush to hold up 'Boiling / Cooling!' first."
+    },
+    "homework": [
+      "Draw a healthy balanced lunch plate with 4 food groups.",
+      "Name 1 helpful microbe use and 1 harmful effect.",
+      "Write 2 reasons why we should not waste food."
+    ],
+    "cbq": [
+      "Why do pickles stay fresh for months while cooked rice spoils in a day?",
+      "Why does moisture make bread grow mould faster?"
+    ]
+  },
+  "5|TWAU|4": {
+    "periods": "6 Periods",
+    "concepts": [
+      "Mapping school spaces with symbols and compass directions (N, S, E, W)",
+      "Identifying safe, clean, green & inclusive school zones",
+      "Planning and carrying out a simple student-led improvement action",
+      "Shared responsibility, cooperation & anti-litter habits"
+    ],
+    "lo": [
+      "Draws and reads a simple floor plan of the school using directions and labels (C-1.1, C-2.1).",
+      "Audits school cleanliness, safety, and inclusivity with evidence (C-2.2).",
+      "Designs a practical teamwork plan to improve one school area (C-3.2)."
+    ],
+    "ped": [
+      "Campus Walk & Observation Audit: Students observe classrooms, playground, library, garden & water taps.",
+      "Collaborative Floor-Plan Mapping: Assemble colour-coded zone cards with compass rose on chart paper.",
+      "Action Planning Circle (Think–Plan–Act): Teams propose 1 realistic monthly kindness/cleanliness pledge."
+    ],
+    "intg": "Mathematics (directions, layout & counts), Civic Values (teamwork, empathy, inclusion).",
+    "ass": "School map accuracy rubric, Safe & Clean audit sheet, group action pledge.",
+    "res": "Physical: Chart paper school floor-plan map, arrow tags, compass rose, checklist | Digital: AB GyanSetu Ch. 4 Live Tool.",
+    "skills": "Mapping, survey & data collection, civic responsibility, teamwork, inclusive thinking.",
+    "ext": "Spot 1 helpful thing and 1 thing needing repair/cleaning in your classroom and suggest a fix.",
+    "tlm": {
+      "name": "School Floor-Plan Map & Safe-Clean Checklist",
+      "cost": "₹0–₹15",
+      "time": "15 mins",
+      "materials": "Chart paper, crayons, coloured paper arrow tags, ruler.",
+      "make": "Sketch your school layout with Classrooms, Playground, Library, Garden & Water Tap plus a N-S-E-W compass rose.",
+      "use": "Use arrow tags to trace safe entry/exit routes and mark green ticks for clean zones or red stars for spots needing action.",
+      "game": "Compass Scavenger — Call 'Walk North from the Garden!'; students trace the finger path on the map!"
+    },
+    "homework": [
+      "Sketch a neat map of your home street with 3 landmarks.",
+      "Write 3 duties that make a school happy and safe for all.",
+      "List 1 way to make school friendlier for Divyang peers."
+    ],
+    "cbq": [
+      "Why should water taps and toilets be placed away from dustbins?",
+      "How can students maintain a school garden without wasting water?"
+    ]
+  },
+  "5|TWAU|5": {
+    "periods": "7 Periods",
+    "concepts": [
+      "Exploring India's unity in diversity through everyday currency notes",
+      "Observing National Emblem, scripts/languages, monuments & signatures",
+      "Cultural, linguistic & regional diversity across Indian states",
+      "Respecting national symbols and shared heritage"
+    ],
+    "lo": [
+      "Identifies key national symbols, monuments, and language panels on Indian currency notes (C-1.1, C-2.1).",
+      "Appreciates India's rich diversity of languages, scripts, and heritage (C-2.2).",
+      "Communicates observations accurately using magnifying/clue inquiry (C-1.3)."
+    ],
+    "ped": [
+      "Object-Based Inquiry (Detective Method): Examine play currency notes with magnifying glasses to list hidden details.",
+      "Display Board Matching: Link National Emblem, Script Panel, Monument, and Unity cards to real clues.",
+      "Collaborative Map Pinning: Locate the states of monuments/languages observed on the India map."
+    ],
+    "intg": "Social Studies (heritage, Constitution symbols), Art (sketching emblems), Language (multilingual respect).",
+    "ass": "Currency-clue observation sheet, symbol matching quiz, 1 diversity CBQ.",
+    "res": "Physical: Display board, play-currency cards, magnifying glass, clue strips | Digital: AB GyanSetu Ch. 5 Live Tool.",
+    "skills": "Close observation, cultural respect, heritage awareness, inquiry-based learning.",
+    "ext": "Find which monument appears on a ₹10, ₹50, ₹100, or ₹200 note at home and write its state.",
+    "tlm": {
+      "name": "Currency & National Symbols Detective Board",
+      "cost": "₹0–₹15",
+      "time": "12 mins",
+      "materials": "Cardboard display board, 4 symbol cards, magnifying glass, pastel clue strips.",
+      "make": "Mount 4 cards: National Emblem, Script & Languages, Historical Monument, Unity in Diversity. Add clue strips beside it.",
+      "use": "Hand out clue strips; teams use a magnifying glass on sample/play notes to match the correct symbol card.",
+      "game": "Spot the Clue! — Read 'Count the languages on the back panel!'; fastest team lifts the matching card."
+    },
+    "homework": [
+      "List 3 features you noticed on an Indian currency note.",
+      "Name 2 official national symbols of India.",
+      "Write 4 sentences on why multiple languages make India vibrant."
+    ],
+    "cbq": [
+      "Why do Indian currency notes print the value in many different languages?",
+      "What does the phrase 'Unity in Diversity' mean in your own classroom?"
+    ]
+  },
+  "5|TWAU|6": {
+    "periods": "7 Periods",
+    "concepts": [
+      "Discovering India's unique landscapes: Islands, Deserts, High Mountains & Living Root Bridges",
+      "How climate & terrain shape houses, plants, clothing & travel",
+      "Comparing daily life adaptations across extreme regions",
+      "Respecting local traditions and fragile ecosystems"
+    ],
+    "lo": [
+      "Matches landforms/climates with suitable houses, plants, and clothing (C-1.1, C-2.1).",
+      "Explains how communities adapt creatively to geography (e.g., living root bridges, stilt houses) (C-2.2).",
+      "Values sustainable local practices in fragile regions (C-3.2)."
+    ],
+    "ped": [
+      "Visual Travelogue & Map Pinning: Locate Thar Desert, Himalayas, Islands & Meghalaya on an India map.",
+      "4-Zone Landform Sorting Mat: Teams sort House, Plant & Clothes cards into Islands, Desert, High Mountains, and Root Bridges.",
+      "Comparative Inquiry Discussion: Ask why a flat mud house suits desert heat while sloping roofs suit snow/rain."
+    ],
+    "intg": "Geography (climate zones, states), Art (landform collage), Environmental Studies (adaptation).",
+    "ass": "4-zone sorting accuracy, adaptation reasoning worksheet, 1 climate-house CBQ.",
+    "res": "Physical: 4-zone cardboard sorting mat, House/Plant/Clothes cards, India map | Digital: AB GyanSetu Ch. 6 Live Tool.",
+    "skills": "Comparative analysis, geographic literacy, environmental adaptation understanding.",
+    "ext": "Choose one unique Indian region and draw its house, one local plant, and typical clothing.",
+    "tlm": {
+      "name": "4-Zone Landform & Adaptation Sorting Mat",
+      "cost": "₹0–₹20",
+      "time": "15 mins",
+      "materials": "Cardboard base, 4 pastel zones, matching cards (House, Plant, Clothes).",
+      "make": "Divide cardboard into Islands, Desert, High Mountains, and Living Root Bridges. Cut matching cards for each zone.",
+      "use": "Shuffle all cards and let groups sort the right house, plant, and clothing onto each landform zone and explain WHY.",
+      "game": "Where Do I Belong? — Hold up 'Prickly Pear Cactus!'; teams race to point to 'Desert!' and explain."
+    },
+    "homework": [
+      "Write 1 adaptation each for Desert, Mountains, and Islands.",
+      "What makes Meghalaya's living root bridges eco-friendly?",
+      "Compare clothes worn in Ladakh vs coastal islands."
+    ],
+    "cbq": [
+      "Why do houses in heavy-rain regions have stilt legs and sloping roofs?",
+      "Why are living root bridges stronger during monsoons than simple wooden planks?"
+    ]
+  },
+  "5|TWAU|7": {
+    "periods": "7 Periods",
+    "concepts": [
+      "Everyday forms of energy: solar, wind, water, electrical, fuel & food",
+      "Clean/Renewable energy vs Limited/Fossil fuels",
+      "Hands-on wind pinwheel demonstration of energy causing motion",
+      "Saving electricity and fuel in daily school & home routines"
+    ],
+    "lo": [
+      "Identifies energy sources used to power everyday devices and vehicles (C-1.1).",
+      "Classifies sources into Clean/Renewable vs Limited/Fossil fuels (C-2.1).",
+      "Demonstrates wind energy using a paper pinwheel and suggests energy-saving habits (C-2.2, C-3.2)."
+    ],
+    "ped": [
+      "Predict–Observe–Explain (POE): Blow gently vs strongly on the paper pinwheel to link wind speed to motion.",
+      "2-Column Sorting Chart: Sort Sun, Wind, Water, Coal, and Petrol into Renewable vs Limited.",
+      "Energy-Detective Walk: Count fans/lights/devices in the classroom and suggest saving switches."
+    ],
+    "intg": "Science (force, motion, energy), Maths (counting energy units/appliances), Environmental Ethics.",
+    "ass": "Renewable vs fossil sort test, pinwheel observation note, 1 energy-saving CBQ.",
+    "res": "Physical: Sources of Energy sorting chart, handmade paper pinwheel, device cards | Digital: AB GyanSetu Ch. 7 Live Tool.",
+    "skills": "Experimental inquiry, classification, sustainability mindset, practical problem solving.",
+    "ext": "Record 3 appliances at home and note what energy source powers each one.",
+    "tlm": {
+      "name": "Sources of Energy Chart & Paper Pinwheel",
+      "cost": "₹0–₹10",
+      "time": "10 mins",
+      "materials": "Square pastel paper, pin, stick/straw, 2-column sorting chart.",
+      "make": "Fold a square paper diagonally, snip corners, pin to a straw/stick for a working Wind Energy pinwheel. Draw Clean/Renewable vs Limited/Fossil chart.",
+      "use": "Spin pinwheel by blowing or holding near fan; sort picture cards of Sun, Wind, Water, Coal & Petrol.",
+      "game": "Clean or Limited? — Name an energy source; students raise hands UP for Renewable or FIST for Fossil!"
+    },
+    "homework": [
+      "List 3 renewable and 2 fossil energy sources.",
+      "Draw one machine powered by wind or solar energy.",
+      "Write 3 habits that save electricity at home."
+    ],
+    "cbq": [
+      "Why should we shift from coal/petrol toward solar and wind energy?",
+      "What happens when you blow harder on the paper pinwheel? What does that prove?"
+    ]
+  },
+  "5|TWAU|8": {
+    "periods": "7 Periods",
+    "concepts": [
+      "4-step journey from raw fibre to finished cloth: Fibre → Spinning → Weaving → Stitching",
+      "Natural fibres & textures: Cotton, Wool, Silk, Jute",
+      "Seasonal & regional clothing suitability",
+      "Appreciating weavers, artisans & caring for/mending clothes"
+    ],
+    "lo": [
+      "Sequences the four stages of cloth-making accurately (C-1.1, C-2.1).",
+      "Identifies natural fibres (Cotton, Wool, Silk, Jute) by source, texture, and season (C-1.3).",
+      "Values traditional handloom artisans and cloth reuse (C-2.2, C-3.2)."
+    ],
+    "ped": [
+      "Tactile Swatch Exploration: Pass real taped Cotton, Wool, Silk, and Jute swatches for eyes-closed touch-guessing.",
+      "Sequencing Strip Activity: Arrange mixed Fibre, Spinning, Weaving, and Stitching cards in order.",
+      "Paper-Strip Weaving Demo: Simple over-under paper loom showing how warp and weft lock together."
+    ],
+    "intg": "Art & Craft (paper weaving), Social Studies (handloom heritage & farmers), Science (material properties).",
+    "ass": "4-step sequence check, fibre-to-source match, tactile observation reflection.",
+    "res": "Physical: Sequencing strip board, 4 fabric swatch cards (Cotton, Wool, Silk, Jute), paper strips | Digital: AB GyanSetu Ch. 8 Live Tool.",
+    "skills": "Sensory observation, process sequencing, cultural appreciation, sustainable habits.",
+    "ext": "Check the care label of 2 clothes at home and note which fibre they are made from.",
+    "tlm": {
+      "name": "How Clothes Are Made Strip & Fabric Swatch Cards",
+      "cost": "₹0–₹15",
+      "time": "15 mins",
+      "materials": "Scrap cloth pieces (cotton, wool, silk, jute), cardboard, tape, 4 step cards.",
+      "make": "Tape small scraps of Cotton, Wool, Silk, Jute on square cardboard cards. Create 4 step cards: 1. Fibre, 2. Spinning, 3. Weaving, 4. Stitching.",
+      "use": "Let students feel each fabric swatch and guess its season/source; mix step cards and order the cloth-making journey.",
+      "game": "Touch & Tell! — Blindfold a student to feel a swatch and name the fibre + best season to wear it."
+    },
+    "homework": [
+      "Write the 4 stages of making clothes in order.",
+      "Match Cotton, Wool, Silk, and Jute to their plant/animal source.",
+      "Suggest 2 ways to reuse old clothes instead of throwing them."
+    ],
+    "cbq": [
+      "Why do we prefer cotton clothes in summer and woollen clothes in winter?",
+      "Why is weaving essential before stitching a shirt?"
+    ]
+  },
+  "5|TWAU|9": {
+    "periods": "6 Periods",
+    "concepts": [
+      "Repeating natural cycles: Day & Night, Seasons, Rain & Monsoon, Plant Growth",
+      "Earth's rotation vs revolution shaping predictable patterns",
+      "Traditional calendars, harvests & animal responses to seasons",
+      "Observing and recording nature patterns over time"
+    ],
+    "lo": [
+      "Explains repeating patterns such as Day & Night, Seasons, Monsoon, and Plant Growth (C-1.1, C-2.1).",
+      "Records systematic observations in a simple nature log (C-1.3).",
+      "Connects seasonal rhythms to local farming, festivals, and daily routines (C-2.2)."
+    ],
+    "ped": [
+      "Nature Wheel Demonstration: Spin the 4-quadrant Rhythms of Nature wheel to link each cycle to daily life.",
+      "Observation Log Setup: Guide students to track sunrise/weather/leaves over 1 week.",
+      "Think–Pair–Share Inquiry: Discuss how irregular rain or extreme heat disturbs plant growth and farming."
+    ],
+    "intg": "Science (Earth cycles, germination), Maths (calendar/time tracking), Art (seasonal sketching).",
+    "ass": "Completed 4-day Observation Log, cycle matching check, 1 pattern-disruption CBQ.",
+    "res": "Physical: Rhythms of Nature rotating wheel, printable observation log card, crayons | Digital: AB GyanSetu Ch. 9 Live Tool.",
+    "skills": "Pattern recognition, longitudinal observation, scientific logging, climate awareness.",
+    "ext": "Track today's morning sky, wind, and one nearby tree in your Observation Log for 3 days.",
+    "tlm": {
+      "name": "Rhythms of Nature Rotating Wheel & Log Card",
+      "cost": "₹0–₹15",
+      "time": "12 mins",
+      "materials": "Cardboard circle, brass brad arrow, crayons, paper log card.",
+      "make": "Divide cardboard wheel into Day & Night, Seasons, Rain & Monsoon, and Plant Growth with a spinning arrow; prepare mini observation log cards.",
+      "use": "Spin wheel to pick a cycle; ask students to describe 1 sign they notice in nature when that cycle shifts.",
+      "game": "Spot the Rhythm! — Read 'Seeds sprout after soft rain!'; teams point the arrow to the matching quadrant."
+    },
+    "homework": [
+      "Write 1 sign each of summer, monsoon, and winter near your home.",
+      "Put these in order: Seed → Flower → Sprout → Mature Plant.",
+      "Why do farmers wait for the monsoon rhythm?"
+    ],
+    "cbq": [
+      "How would plants and birds be affected if winter suddenly lasted only 2 weeks?",
+      "What is the difference between a weather event today and a repeating seasonal rhythm?"
+    ]
+  },
+  "5|TWAU|10": {
+    "periods": "7 Periods",
+    "concepts": [
+      "'Vasudhaiva Kutumbakam' — the world as one interconnected family",
+      "Waste segregation into 3 bins: Wet / Compost, Dry / Recycle, Reuse",
+      "Reducing single-use plastic & caring for shared air, water, and soil",
+      "Responsible global & local citizenship"
+    ],
+    "lo": [
+      "Sorts everyday waste items accurately into Wet/Compost, Dry/Recycle, and Reuse bins (C-1.1, C-2.1).",
+      "Explains how individual daily choices protect Earth's shared resources (C-2.2).",
+      "Applies the idea of 'Vasudhaiva Kutumbakam' through a concrete eco-pledge (C-3.2)."
+    ],
+    "ped": [
+      "3-Bin Live Sorting Activity: Pass real/picture waste cards (banana peel, paper, glass jar, old T-shirt) for hands-on bin placement.",
+      "Interdependence Discussion: Connect clean air, shared oceans, and forests to 'Vasudhaiva Kutumbakam'.",
+      "Pledge Badge Ceremony: Students design a 1-line Earth-care promise on their paper badge."
+    ],
+    "intg": "Civic Values (shared global citizenship), Science (composting & recycling), Art (eco-pledge badges).",
+    "ass": "3-bin sorting accuracy test, 1 sustainability CBQ, personal Earth-care pledge card.",
+    "res": "Physical: 3-bin waste sorting mat, item cards, pledge badge cut-outs | Digital: AB GyanSetu Ch. 10 Live Tool.",
+    "skills": "Environmental stewardship, practical sorting, ethical reasoning, collaborative citizenship.",
+    "ext": "Start a 2-bin (Wet vs Dry) check at home for 3 days and note which items you reused.",
+    "tlm": {
+      "name": "3-Bin Waste Sorting Mat & Vasudhaiva Badge",
+      "cost": "₹0–₹15",
+      "time": "12 mins",
+      "materials": "Cardboard mat, green/blue/yellow bin labels, item cards, circular paper badge.",
+      "make": "Draw 3 bins: Wet/Compost (green), Dry/Recycle (blue), Reuse (yellow). Cut item cards (Banana Peel, Paper, Glass Jar, Old T-Shirt) + eco pledge badge.",
+      "use": "Hand each group 4 item cards to sort into the right bin and explain how compost or reuse gives waste a second life.",
+      "game": "Bin Toss Race — Teacher calls 'Old glass jar!'; groups race to place it on Reuse or Dry/Recycle!"
+    },
+    "homework": [
+      "List 2 items each for Compost, Recycle, and Reuse.",
+      "Write 3 sentences explaining 'Vasudhaiva Kutumbakam'.",
+      "Create a small poster: 'One Earth, One Home'"
+    ],
+    "cbq": [
+      "Why should wet food scraps never be mixed with dry plastic and paper?",
+      "Why is reusing an old glass jar better than buying a new plastic bottle?"
+    ]
   }
 };
