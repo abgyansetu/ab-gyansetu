@@ -189,7 +189,7 @@
       alert('Please allow pop-ups in your browser to print or save the full chapter PDF.');
       return;
     }
-    const wmText = 'AB GYANSETU — Prepared by ABHISHEK PRAJAPATI';
+    const wmText = 'AB GYANSETU · ab-gyansetu.pages.dev';
     const wmRowH = `<span class="wm-item">${wmText}</span><span class="wm-item">${wmText}</span><span class="wm-item">${wmText}</span>`;
     const wmRowV = `<span class="wm-item">${wmText}</span><span class="wm-item">${wmText}</span><span class="wm-item">${wmText}</span><span class="wm-item">${wmText}</span>`;
     const printDoc = `<!doctype html>
@@ -198,53 +198,45 @@
 <meta charset="utf-8">
 <title>Class ${note.class_no} ${esc(note.subject)} Ch.${note.chapter_no} — ${esc(note.chapter_title)}</title>
 <style>
-  @page{size:A4 portrait;margin:6mm}
-  *{box-sizing:border-box}
-  html,body{margin:0;padding:0;background:#fff;color:#243039;font-family:Arial,Helvetica,sans-serif;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
-  .wm-outer,.wm-inner,.wm-strip,.wm-corner{display:none}
+  @page{size:A4 portrait;margin:0}
+  *{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  html,body{margin:0;padding:0;background:#ffffff;color:#111111;font-family:Arial,"Segoe UI",sans-serif;font-size:8.7pt;line-height:1.42}
+  .wm-outer,.wm-inner,.wm-strip{display:none}
   .print-layout{width:100%;border-collapse:collapse;table-layout:fixed;position:relative;z-index:2}
   .print-layout thead{display:table-header-group}
   .print-layout tfoot{display:table-footer-group}
-  .print-gap-top,.print-gap-bot{height:10mm;padding:0;border:none;background:transparent}
-  .print-body-cell{padding:0 11mm;vertical-align:top;text-align:left!important;border:none;background:transparent}
-  .p-head{text-align:center;border-bottom:1.5px solid #cbd5e1;padding:0 0 9px;margin-bottom:11px}
-  .p-logo-row{display:inline-flex;align-items:center;gap:8px;margin-bottom:4px}
-  .p-logo-mark{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:7px;background:#1e3a4c;color:#f5c542;font-weight:900;font-size:15px;border:1.5px solid #b89b67}
-  .p-brand{font-weight:800;letter-spacing:2.5px;color:#b89b67;font-size:10.5pt}
-  h1{font-family:Georgia,serif;font-size:16.5pt;color:#1e3a4c;margin:3px 0 3px;text-align:center}
-  .p-meta{font-size:9pt;color:#475569;text-align:center}
-  .p-cg{background:#fffaf0;border:1px solid #e2d3b3;border-left:3.5px solid #b89b67;border-radius:6px;padding:7px 11px;margin:0 0 10px;font-size:9pt;line-height:1.45;text-align:left!important;break-inside:avoid;page-break-inside:avoid}
-  .p-cg div{margin:2px 0;text-align:left!important}
-  .nn-cg-tag{display:inline-block;background:#1e3a4c;color:#fff;font-size:7.2pt;font-weight:800;padding:1.5px 6px;border-radius:4px;margin-right:5px;vertical-align:middle}
-  .nn-sec{background:#eef6fc;border-left:4px solid #1e3a4c;color:#1e3a4c;font-weight:800;font-size:10.2pt;padding:5px 10px;margin:11px 0 6px;text-align:left!important;break-after:avoid;page-break-after:avoid}
-  .nn-sub{font-weight:700;font-size:9.6pt;color:#1e3a4c;margin:8px 0 3px;text-align:left!important;break-after:avoid;page-break-after:avoid}
-  p{font-size:9.3pt;line-height:1.5;margin:3px 0 5px;text-align:left!important}
-  li{font-size:9.3pt;line-height:1.48;margin:2.5px 0;text-align:left!important}
-  ul,ol{margin:4px 0 7px;padding-left:20px;text-align:left!important}
-  ul li{list-style-type:disc}
-  .nn-table-wrap{margin:7px 0;break-inside:avoid;page-break-inside:avoid}
-  .nn-table-wrap table{width:100%;border-collapse:collapse;font-size:8.8pt}
-  .nn-table-wrap th{background:#1e3a4c;color:#fff;padding:5px 6px;border:1px solid #1e3a4c;text-align:center;font-weight:700}
-  .nn-table-wrap td{padding:5px 6px;border:1px solid #cbd5e1;text-align:center;vertical-align:middle}
-  .nn-ex,.nn-q{border:1px solid #dbe6f0;border-left:3px solid #3b82f6;border-radius:5px;padding:6px 10px;margin:5px 0;font-size:9.1pt;line-height:1.46;text-align:left!important;break-inside:avoid;page-break-inside:avoid;background:#ffffff}
-  .nn-ex{border-left-color:#1e3a4c;background:#f8fafc}
-  .nn-ans{display:block!important;margin-top:4px;padding:4px 8px;background:#faf7f0;border-left:2.5px solid #b89b67;font-size:8.8pt;text-align:left!important;color:#1e293b}
-  .nn-tip{background:#f0fdf4;border:1px solid #86efac;border-left:3.5px solid #16a34a;border-radius:5px;padding:6px 10px;margin:8px 0;font-size:9pt;line-height:1.45;text-align:left!important;break-inside:avoid;page-break-inside:avoid}
-  .nn-warn{background:#fef2f2;border:1px solid #fecaca;border-left:3.5px solid #dc2626;border-radius:5px;padding:6px 10px;margin:7px 0;font-size:9pt;line-height:1.45;text-align:left!important;break-inside:avoid;page-break-inside:avoid}
+  .print-gap-top,.print-gap-bot{height:12mm;padding:0;border:none;background:transparent}
+  .print-body-cell{padding:0 13mm;vertical-align:top;text-align:left!important;border:none;background:transparent}
+  .p-head{text-align:center;border-bottom:1.2pt solid #111111;padding-bottom:6px;margin-bottom:9px;background:none;color:#111111}
+  .p-brand{font-size:7.2pt;font-weight:700;letter-spacing:0.16em;color:#444444;text-transform:uppercase}
+  h1{font-family:Georgia,serif;font-size:15.5pt;margin:2px 0;color:#111111;text-align:center}
+  .p-meta{font-size:8.2pt;color:#444444;text-align:center}
+  .p-cg{background:none;border:0.6pt solid #777777;padding:5.5px 9px;margin:0 0 8px;font-size:8pt;line-height:1.4;text-align:left!important;break-inside:avoid;page-break-inside:avoid}
+  .p-cg div{margin:1.5px 0;text-align:left!important}
+  .nn-cg-tag{display:inline-block;font-weight:800;color:#111111;font-size:7pt;margin-right:4px;border:0.6pt solid #333333;padding:0 4px;background:none}
+  .nn-sec{background:none;border:none;border-bottom:1pt solid #111111;color:#111111;font-weight:800;font-size:9.5pt;text-transform:uppercase;letter-spacing:0.03em;padding:3px 0 2px;margin:11px 0 5px;text-align:left!important;break-after:avoid;page-break-after:avoid}
+  .nn-sub{font-weight:700;font-size:8.9pt;color:#111111;margin:7px 0 2.5px;text-align:left!important;break-after:avoid;page-break-after:avoid}
+  p{font-size:8.6pt;line-height:1.42;margin:2.5px 0 4.5px;text-align:left!important}
+  ul,ol{margin:2.5px 0 5px;padding-left:17px;text-align:left!important}
+  li{font-size:8.6pt;line-height:1.4;margin:1.8px 0;text-align:left!important}
+  .nn-table-wrap{margin:5px 0 7px;break-inside:avoid;page-break-inside:avoid}
+  .nn-table-wrap table{width:100%;border-collapse:collapse;font-size:8.2pt}
+  .nn-table-wrap th{background:#f2f2f2;color:#111111;padding:4.5px 5px;border:0.7pt solid #333333;font-weight:700;text-align:center}
+  .nn-table-wrap td{padding:4.5px 5px;border:0.6pt solid #555555;text-align:center;background:#ffffff;vertical-align:middle}
+  .nn-try{background:none;border:0.6pt dashed #444444;border-left:1.8pt solid #111111;padding:5px 9px;margin:5px 0 7px;font-size:8.1pt;line-height:1.4;break-inside:avoid;page-break-inside:avoid}
+  .nn-try-title{font-weight:800;color:#111111;font-size:7.5pt;text-transform:uppercase;margin-bottom:1.5px}
+  .nn-tip,.nn-warn{background:none;border-top:0.6pt dashed #666666;border-bottom:0.6pt dashed #666666;padding:4px 2px;margin:5px 0;font-size:8pt;color:#222222;line-height:1.4;break-inside:avoid;page-break-inside:avoid}
+  .nn-ex,.nn-q{background:none;border:none;border-bottom:0.5pt dotted #888888;padding:4px 0 4.5px;margin:1px 0;font-size:8.5pt;line-height:1.4;text-align:left!important;break-inside:avoid;page-break-inside:avoid}
+  .nn-cbadge{display:inline-block;background:none;color:#222222;border:0.6pt solid #444444;font-size:6.4pt;font-weight:700;padding:0 4px;border-radius:2px;margin:0 2px;vertical-align:middle}
+  .nn-ans{display:block!important;margin-top:2px;padding-left:8px;border-left:1pt solid #666666;font-size:8pt;color:#222222;background:none;text-align:left!important}
   @media print{
-    .wm-outer{display:block!important;position:fixed!important;inset:0!important;border:0.5mm solid #1e3a4c!important;z-index:0!important;pointer-events:none!important}
-    .wm-inner{display:block!important;position:fixed!important;top:4.2mm!important;right:4.2mm!important;bottom:4.2mm!important;left:4.2mm!important;border:0.25mm solid #b89b67!important;z-index:0!important;pointer-events:none!important}
-    .wm-strip{display:flex!important;align-items:center!important;justify-content:space-around!important;position:fixed!important;font:4.8pt Arial,sans-serif!important;font-weight:700!important;letter-spacing:.35pt!important;color:rgba(30,58,76,0.48)!important;white-space:nowrap!important;overflow:hidden!important;z-index:1!important;pointer-events:none!important}
-    .wm-item{display:inline-block!important;padding:0 4mm!important}
-    .wm-top{top:0.35mm!important;left:5mm!important;right:5mm!important;height:3.7mm!important}
-    .wm-bottom{bottom:0.35mm!important;left:5mm!important;right:5mm!important;height:3.7mm!important}
-    .wm-left{top:5mm!important;bottom:5mm!important;left:0.35mm!important;width:3.7mm!important;writing-mode:vertical-rl!important;transform:rotate(180deg)!important}
-    .wm-right{top:5mm!important;bottom:5mm!important;right:0.35mm!important;width:3.7mm!important;writing-mode:vertical-rl!important}
-    .wm-corner{display:flex!important;align-items:center!important;justify-content:center!important;position:fixed!important;width:4mm!important;height:4mm!important;font-size:6pt!important;color:#b89b67!important;background:#fff!important;z-index:2!important}
-    .c-tl{top:0.2mm!important;left:0.2mm!important}
-    .c-tr{top:0.2mm!important;right:0.2mm!important}
-    .c-bl{bottom:0.2mm!important;left:0.2mm!important}
-    .c-br{bottom:0.2mm!important;right:0.2mm!important}
+    .wm-outer{display:block!important;position:fixed!important;inset:4mm!important;border:0.45mm solid #222222!important;pointer-events:none!important;z-index:0!important}
+    .wm-inner{display:block!important;position:fixed!important;inset:7.8mm!important;border:0.2mm solid #888888!important;pointer-events:none!important;z-index:0!important}
+    .wm-strip{display:flex!important;align-items:center!important;justify-content:space-around!important;position:fixed!important;font:4.8pt Arial,sans-serif!important;font-weight:700!important;letter-spacing:0.35pt!important;color:#666666!important;white-space:nowrap!important;pointer-events:none!important;z-index:1!important}
+    .wm-top{top:4.5mm!important;left:9mm!important;right:9mm!important;height:3mm!important}
+    .wm-bot{bottom:4.5mm!important;left:9mm!important;right:9mm!important;height:3mm!important}
+    .wm-left{top:146.9mm!important;left:-124.1mm!important;width:260mm!important;height:3.2mm!important;line-height:3.2mm!important;transform:rotate(-90deg)!important;transform-origin:center center!important}
+    .wm-right{top:146.9mm!important;left:74.1mm!important;width:260mm!important;height:3.2mm!important;line-height:3.2mm!important;transform:rotate(90deg)!important;transform-origin:center center!important}
   }
 </style>
 </head>
@@ -252,25 +244,21 @@
   <div class="wm-outer"></div>
   <div class="wm-inner"></div>
   <div class="wm-strip wm-top">${wmRowH}</div>
-  <div class="wm-strip wm-bottom">${wmRowH}</div>
+  <div class="wm-strip wm-bot">${wmRowH}</div>
   <div class="wm-strip wm-left">${wmRowV}</div>
   <div class="wm-strip wm-right">${wmRowV}</div>
-  <div class="wm-corner c-tl">✦</div>
-  <div class="wm-corner c-tr">✦</div>
-  <div class="wm-corner c-bl">✦</div>
-  <div class="wm-corner c-br">✦</div>
   <table class="print-layout">
     <thead><tr><td class="print-gap-top"></td></tr></thead>
     <tfoot><tr><td class="print-gap-bot"></td></tr></tfoot>
     <tbody><tr><td class="print-body-cell">
       <div class="p-head">
-        <div class="p-logo-row"><span class="p-logo-mark">अ</span><span class="p-brand">AB GYANSETU</span></div>
+        <div class="p-brand">AB GYANSETU · NEW NCERT (2026–27)</div>
         <h1>Chapter ${note.chapter_no}: ${esc(note.chapter_title)}</h1>
-        <div class="p-meta">Class ${note.class_no} · ${esc(note.subject)}${note.book_name ? ' · New NCERT (' + esc(note.book_name) + ')' : ''}</div>
+        <div class="p-meta">Class ${note.class_no} · ${esc(note.subject)}${note.book_name ? ' · ' + esc(note.book_name) : ''} · Complete Notes, Practice &amp; Competency Bank</div>
       </div>
       <div class="p-cg">
-        ${note.curricular_goal ? `<div><span class="nn-cg-tag">CG</span> ${esc(note.curricular_goal)}</div>` : ''}
-        ${note.competencies ? `<div><span class="nn-cg-tag">Competencies</span> ${esc(note.competencies)}</div>` : ''}
+        ${note.curricular_goal ? `<div><span class="nn-cg-tag">CURRICULAR GOAL</span> ${esc(note.curricular_goal)}</div>` : ''}
+        ${note.competencies ? `<div><span class="nn-cg-tag">COMPETENCIES</span> ${esc(note.competencies)}</div>` : ''}
       </div>
       <div class="p-content">${note.content_html || ''}</div>
     </td></tr></tbody>
@@ -380,8 +368,33 @@
     $('nnAdSaveBtn').textContent = 'Save Note';
   }
 
+  function injectDualViewStyles() {
+    if (document.getElementById('nn-dual-view-css')) return;
+    const st = document.createElement('style');
+    st.id = 'nn-dual-view-css';
+    st.textContent = `
+      #nnBody .nn-sec{background:#eef4f8;border-left:4px solid #1e3a4c;color:#1e3a4c;font-weight:800;font-size:15px;padding:8px 13px;border-radius:0 8px 8px 0;margin:18px 0 9px}
+      #nnBody .nn-sub{font-weight:700;font-size:14px;color:#1e3a4c;margin:11px 0 4px}
+      #nnBody .nn-table-wrap{overflow-x:auto;margin:9px 0 12px}
+      #nnBody .nn-table-wrap table{width:100%;border-collapse:collapse;font-size:13.5px}
+      #nnBody .nn-table-wrap th{background:#1e3a4c;color:#fff;padding:7px 9px;border:1px solid #1e3a4c;text-align:center;font-weight:700}
+      #nnBody .nn-table-wrap td{padding:7px 9px;border:1px solid #dae2e8;text-align:center}
+      #nnBody .nn-table-wrap tr.nn-alt td,#nnBody .nn-table-wrap tr:nth-child(even) td{background:#f2f6f8}
+      #nnBody .nn-try{background:#f0f9f8;border:1px solid #99d6cf;border-left:4px solid #0f766e;border-radius:8px;padding:10px 13px;margin:10px 0 13px;font-size:13.8px;line-height:1.55}
+      #nnBody .nn-try-title{font-weight:800;color:#0f766e;font-size:11.5px;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:4px}
+      #nnBody .nn-tip{background:#fffdf5;border:1px dashed #b89b67;border-radius:8px;padding:9px 12px;margin:10px 0;font-size:13.6px;color:#5c4b2b;line-height:1.5}
+      #nnBody .nn-warn{background:#fef2f2;border:1px solid #fecaca;border-left:4px solid #dc2626;border-radius:8px;padding:9px 12px;margin:10px 0;font-size:13.6px;color:#7f1d1d;line-height:1.5}
+      #nnBody .nn-ex,#nnBody .nn-q{background:#f9fbfd;border:1px solid #dde6ee;border-radius:9px;padding:9px 13px;margin:7px 0;font-size:14px;line-height:1.55}
+      #nnBody .nn-ex{border-left:4px solid #1e3a4c;background:#f4f7fa}
+      #nnBody .nn-cbadge{display:inline-block;background:#e3edf4;color:#1e3a4c;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;margin:0 4px 2px 2px;vertical-align:middle;border:1px solid #c6d7e4}
+      #nnBody .nn-ans{margin-top:6px;padding:6px 10px;background:#faf7f0;border-left:3.5px solid #b89b67;font-size:13.5px;border-radius:4px;color:#1e293b}
+    `;
+    document.head.appendChild(st);
+  }
+
   function init() {
     if (!$('notesPage')) return;
+    injectDualViewStyles();
 
     $('nnSelClass')?.addEventListener('change', populateSubjectSelect);
     $('nnSelSubject')?.addEventListener('change', populateChapterSelect);
