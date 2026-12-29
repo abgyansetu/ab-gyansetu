@@ -1,4 +1,4 @@
-/* Detailed New NCERT Class 5 Maths Mela Lesson Plan & TLM Database (Ch. 1–15)
+/* Detailed New NCERT Class 5 Maths Mela (Ch. 1–15) + English Santoor (Ch. 1–10) Lesson Plan & TLM Database
  * Realigned 100% to Official NCERT Maths Mela (0533, Reprint 2026-27) Table of Contents.
  * Used by scripts/lesson-plan.js for instant, chapter-specific Official KVS Lesson Plans
  * with embedded DIY TLM making/usage instructions, Homework & Competency-Based Questions.
@@ -648,6 +648,436 @@ window.AB_LP_DATA = {
       "Why do we cross the 5th tally mark diagonally across the previous 4?",
       "If 1 icon stands for 10 cars, how would you draw 25 cars on a pictograph?",
       "A bar graph shows higher bars for Rainy Days in July than May. What conclusion can you safely draw?"
+    ]
+  },
+  "5|English|1": {
+    "periods": "4 Periods",
+    "concepts": [
+      "Expressive poem recitation and understanding humour in Papa's Spectacles",
+      "Easy Hindi meaning bridge and rhyming words (everywhere-pair, chair-where, said-head)",
+      "Prepositions of place (in, on, under, near, behind) & is/are rule with spectacles",
+      "Turning the poem into a short past-tense story (5 easy sentences)"
+    ],
+    "lo": [
+      "Recites humorous poems with rhythm, actions, and clear voice (C-1.1).",
+      "Uses in, on, under, near, behind correctly and spells target words (C-2.1, C-3.1).",
+      "Rewrites the poem as 5 easy past-tense sentences using prepositions (C-4.1)."
+    ],
+    "ped": [
+      "Role-play hook: one child wears a cardboard spectacles headband while class recites and points to search spots.",
+      "Preposition Box & Cube live game + Printable Preposition Flashcards pair matching.",
+      "3-minute Correct vs Fix Me spelling pocket sort + 4-panel story strip past-tense writing."
+    ],
+    "intg": "Art & Craft (cardboard spectacles headband), Drama (role-play), Hindi Bridge (oral meaning match).",
+    "ass": "Oral recitation fluency, flashcard sorting, slip test on in/on/under/is/are, 5-sentence story check.",
+    "res": "Physical: NCERT Santoor Ch. 1, Cardboard headband, Preposition box, Spelling pockets, Printable Sheets 1 & 2 | Digital: AB GyanSetu Ch. 1 Notes.",
+    "skills": "Communication, Confidence, Observation, Care for elders' things.",
+    "ext": "Say 5 simple English sentences about where things are kept in your room (in, on, under, near, behind).",
+    "tlm": {
+      "name": "Paper Spectacles Headband + Preposition Box + Printable Flashcards",
+      "cost": "₹0–₹10",
+      "time": "10 mins",
+      "materials": "Old cardboard, shoebox, yellow cube, 2 envelopes, printed A4 cut-out cards.",
+      "make": "Cut a paper spectacles headband; cover a shoebox with paper and write PREPOSITIONS; print & cut IN/ON/UNDER/NEAR flashcards and 4-panel story strip.",
+      "use": "Move the cube around the box while kids hold up the right flashcard and speak one full sentence. Use the 4-panel strip to write the poem as a past-tense story.",
+      "game": "Where Are Papa's Glasses? — one child hides paper glasses; classmates guess aloud using in/on/under/near."
+    },
+    "homework": [
+      "Write 5 easy sentences about your room using in, on, under, near, behind.",
+      "Learn spellings: spectacles, pocket, searched, worried, newspaper.",
+      "Fill in with is/are: My spectacles ___ on the bed. A pair of scissors ___ near the book."
+    ],
+    "cbq": [
+      "Fix the 3 mistakes: 'Yesterday Papa search his glasses and say it is lost.'",
+      "Why is the poem 'Papa's Spectacles' funny? Answer in 2 simple sentences.",
+      "Write 2 past-tense sentences for the end of the poem."
+    ]
+  },
+  "5|English|2": {
+    "periods": "5 Periods",
+    "concepts": [
+      "Reading comprehension of Gopi's hockey ball story (honesty & friendship)",
+      "Irregular & regular past tense verbs (go-went, fly-flew, catch-caught, laugh-laughed)",
+      "Action words for sports (dribble, pass, hit, shoot, catch) & Hindi bridge",
+      "Road safety habits & safe vs unsafe actions"
+    ],
+    "lo": [
+      "Reads a narrative story with expression and explains the theme of honesty (C-1.1).",
+      "Matches and uses present and past tense verb forms accurately (C-3.1).",
+      "Sequences story events and writes a short personal response (C-4.1)."
+    ],
+    "ped": [
+      "Hook with a toy scooter on a curved road mat to preview the surprise ending.",
+      "Past Tense Verb Match card race in pairs (go-went, fly-flew, catch-caught).",
+      "Safe vs Unsafe pocket sorting + 4-panel story sequencing strip writing."
+    ],
+    "intg": "Physical Education (hockey words & teamwork), Value Education (honesty, road safety), Art (road mat).",
+    "ass": "Oral Q&A on Gopi's honesty, verb matching card check, 4-panel story sequence writing.",
+    "res": "Physical: NCERT Santoor Ch. 2, Toy cardboard scooter & road mat, Verb cards, Safe/Unsafe pockets | Digital: AB GyanSetu Ch. 2 Notes.",
+    "skills": "Honesty, Teamwork, Road Safety Awareness, Humour.",
+    "ext": "Tell the class about one thing you found and returned honestly to its owner.",
+    "tlm": {
+      "name": "Scooter & Road Mat + Past Tense Verb Match + Safe/Unsafe Pockets",
+      "cost": "₹0–₹15",
+      "time": "12 mins",
+      "materials": "Cardboard, chart paper, scissors, glue, printed A4 verb & safety cards.",
+      "make": "Draw a curved road mat with STOP/TURN/SLOW signs and a cardboard scooter. Prepare two envelopes labelled SAFE and UNSAFE plus printable verb match cards.",
+      "use": "Act out Jay's hit sending the ball into the scooter basket; sort road habits into SAFE/UNSAFE; match present-to-past verbs aloud.",
+      "game": "Past Tense Relay — call a present verb ('catch!'); teams race to hold up 'caught!' and make a sentence."
+    },
+    "homework": [
+      "Write past tense forms of: go, hear, find, run, hit, fly, catch, laugh.",
+      "List 3 safe road rules and 2 unsafe things to avoid while playing.",
+      "Write 3 simple sentences on what you would do if you found a lost pencil box."
+    ],
+    "cbq": [
+      "Why did Gopi take the hockey ball to the playground instead of keeping it at home?",
+      "Fill in with past tense: Jay ____ (hit) the ball and it ____ (fly) into the scooter basket.",
+      "If you were Gopi, how would you feel when the scooter drove away with the ball?"
+    ]
+  },
+  "5|English|3": {
+    "periods": "4 Periods",
+    "concepts": [
+      "Recitation & imagery of 'The Rainbow' (boats, ships, clouds, bridges in sky)",
+      "Rhyming word pairs (seas-trees, sky-by, sail-rail, bridges-rivers)",
+      "Degrees of comparison (big-bigger-biggest, pretty-prettier-prettiest, bright-brighter-brightest)",
+      "Comparing man-made things (boats, ships, bridges) with nature (clouds, rainbow)"
+    ],
+    "lo": [
+      "Recites nature poems with clear rhythm and identifies rhyming words (C-1.1).",
+      "Forms and uses positive, comparative, and superlative adjectives accurately (C-3.1).",
+      "Writes 4–5 simple descriptive sentences about a rainbow (C-4.1)."
+    ],
+    "ped": [
+      "Display handmade paper-plate VIBGYOR rainbow with hanging word tags (sky, clouds, bridge, river).",
+      "Degrees of Comparison picture-card ladder (big → bigger → biggest) with classroom objects.",
+      "Pair activity matching rhyming strips and reciting with paper boat & cloud stick props."
+    ],
+    "intg": "Art (paper-plate VIBGYOR rainbow craft), Science/TWAU (how rainbows form after rain), Music (rhythm).",
+    "ass": "Oral recitation, rhyming pair match, degrees of comparison fill-in-blanks, short paragraph.",
+    "res": "Physical: NCERT Santoor Ch. 3, Paper-plate rainbow, boat & cloud stick props, printable comparison cards | Digital: AB GyanSetu Ch. 3 Notes.",
+    "skills": "Observation of nature, Aesthetic appreciation, Creativity, Vocabulary.",
+    "ext": "Draw a rainbow in your notebook, label all 7 VIBGYOR colours, and write 3 describing words.",
+    "tlm": {
+      "name": "VIBGYOR Paper-Plate Rainbow + Degrees of Comparison Cards",
+      "cost": "₹5–₹15",
+      "time": "15 mins",
+      "materials": "Half paper plate, cotton wool, crayons, thread, cardboard sticks, printable cards.",
+      "make": "Colour 7 rainbow bands on a half paper plate, glue cotton clouds, hang 4 word tags (sky, clouds, bridge, river). Cut out Degrees of Comparison and rhyming strips.",
+      "use": "Hold up the paper boat and cloud props while reciting. Arrange adjective cards in sets of 3 (pretty → prettier → prettiest).",
+      "game": "Rainbow Ladder — teacher says 'bright!'; students quickly call out 'brighter, brightest!' and point to a bright object."
+    },
+    "homework": [
+      "Write the 7 colours of the rainbow in order (VIBGYOR).",
+      "Complete the ladder: tall-____-____, small-____-____, happy-____-____.",
+      "Write 4 easy sentences describing a rainy day rainbow."
+    ],
+    "cbq": [
+      "According to the poem, what sails across the sky? What is prettier than ships?",
+      "Choose the right word: The rainbow is ____ (pretty / prettier / prettiest) than a paper boat.",
+      "Why does the poet call the rainbow a 'bridge across the sky'?"
+    ]
+  },
+  "5|English|4": {
+    "periods": "5 Periods",
+    "concepts": [
+      "Story comprehension: merchant, golden cage, wild parrots, clever escape",
+      "Character traits (wise, clever, kind, free, sad) & Hindi word bridge",
+      "Present Perfect Tense (has/have + past participle) & collective nouns (a flight of parrots)",
+      "Dialogue speaking & imagining what happens after freedom"
+    ],
+    "lo": [
+      "Reads a folk-style story and identifies the central value of freedom over comfort (C-1.1).",
+      "Uses Present Perfect sentences (has/have + V3) and collective nouns correctly (C-3.1).",
+      "Writes short dialogues and a 5-sentence continuation story (C-4.1)."
+    ],
+    "ped": [
+      "Storytelling with green cardboard parrot stick puppet & golden cage cut-out.",
+      "Dialogue Bubble role-play in pairs (merchant, caged parrot, forest parrot).",
+      "4-panel sequence strip activity (cage → message → trick → freedom) + character trait card sort."
+    ],
+    "intg": "Value Education (empathy & freedom for animals), Art (parrot stick puppet), EVS (birds & sanctuaries).",
+    "ass": "Role-play dialogue check, Present Perfect fill-in-blanks, 4-panel sequencing & creative ending.",
+    "res": "Physical: NCERT Santoor Ch. 4, Parrot stick puppet, Golden cage cutout, Printable Dialogue Bubbles | Digital: AB GyanSetu Ch. 4 Notes.",
+    "skills": "Empathy, Clever Thinking, Speaking Confidence, Compassion for birds.",
+    "ext": "Keep a small bowl of clean water outside your home for birds in summer and write 2 lines about it.",
+    "tlm": {
+      "name": "Parrot Stick Puppet & Golden Cage + Printable Dialogue Bubbles",
+      "cost": "₹0–₹10",
+      "time": "12 mins",
+      "materials": "Green & yellow chart paper, ice-cream stick, glue, scissors, printable cards.",
+      "make": "Cut a green parrot on an ice-cream stick and a yellow cardboard cage with a small door. Print & cut Character Trait cards and Dialogue Bubbles.",
+      "use": "Use the puppet to act out the escape trick. Students hold trait cards (WISE, CLEVER, FREE) to describe characters and speak lines from the bubbles.",
+      "game": "Who Said It? — read a dialogue bubble aloud; teams guess Merchant, Caged Parrot, or Wild Parrot."
+    },
+    "homework": [
+      "Write meanings & make sentences: merchant, tender, distressed, windowsill.",
+      "Fill in with has/have: The parrot ____ flown away. The birds ____ built nests.",
+      "Write 4 sentences: 'What did the free parrot do on its first day in the forest?'"
+    ],
+    "cbq": [
+      "Why was the parrot unhappy even though it lived in a golden cage with tasty fruits?",
+      "Who was wiser — the wild parrot or the caged parrot? Give one simple reason.",
+      "How is smart thinking better than physical strength in this story?"
+    ]
+  },
+  "5|English|5": {
+    "periods": "4 Periods",
+    "concepts": [
+      "Poem recitation of 'The Frog' (ponds, tadpole, webbed feet, catching food with tongue, snakes)",
+      "Action verbs (hop, swim, jump, croak, splash) & describing words (green, wet, tiny, noisy, happy)",
+      "Joining words: and, but, because",
+      "Rhyming pairs (rain-drain, cheer-clear, loud-proud, high-sky) & tongue twisters"
+    ],
+    "lo": [
+      "Recites the poem with actions and recalls key facts about a frog's life (C-1.1).",
+      "Uses joining words (and, but, because) accurately to join simple ideas (C-3.1).",
+      "Writes a short message or 4–5 lines from a frog's point of view (C-4.1)."
+    ],
+    "ped": [
+      "Recite aloud with jumps & croaks using an origami frog and lily-pad word mats (POND, HOP, SPLASH, RAIN).",
+      "Action Verb flashcard game ('Frog says hop / croak / swim') + describing word sorting.",
+      "Build longer sentences using printed 'and / but / because' joining strips."
+    ],
+    "intg": "Science/EVS (amphibians, tadpoles, camouflage, webbed feet), Physical Education (hopping action), Art (origami frog).",
+    "ass": "Action recitation, tongue twister speed try, joining words worksheet, short frog message writing.",
+    "res": "Physical: NCERT Santoor Ch. 5, Origami frog, Lily-pad mats, Action & adjective cards | Digital: AB GyanSetu Ch. 5 Notes.",
+    "skills": "Active listening, Nature curiosity, Clear speaking (tongue twisters), Observation.",
+    "ext": "Listen for frogs during rain and write 2 differences between a frog and a fish.",
+    "tlm": {
+      "name": "Origami Frog & Lily-Pad Word Mats + Action & Joining Word Cards",
+      "cost": "₹0–₹5",
+      "time": "10 mins",
+      "materials": "Green square paper, chart paper circles (lily pads), sketch pens, printable cards.",
+      "make": "Fold 1–2 paper origami frogs. Cut 4 lily-pad circles labelled POND, HOP, SPLASH, RAIN. Print Action Verbs, Adjectives, and Rhyming puzzle strips.",
+      "use": "Jump the origami frog onto a lily pad and ask students to make an action sentence or join two facts using 'and / but / because'.",
+      "game": "Frog Says! — follow actions only when preceded by 'Frog says'; then say 1 tongue twister fast!"
+    },
+    "homework": [
+      "Write 3 rhyming pairs from the poem: rain-____, loud-____, high-____.",
+      "Join using and / but / because: (a) Frogs swim well ___ they have webbed feet. (b) It lives on land ___ in water.",
+      "Write a 4-line note pretending you are Hopper the frog."
+    ],
+    "cbq": [
+      "How does the frog's green colour help it stay safe from snakes?",
+      "How are a frog's webbed feet similar to flippers used by divers?",
+      "Why can a frog live both on land and in water, unlike a fish?"
+    ]
+  },
+  "5|English|6": {
+    "periods": "5 Periods",
+    "concepts": [
+      "Reading comprehension: unique rooftop water tanks of rural Punjab & 'A Day without Water'",
+      "Contractions / short forms (isn't, doesn't, can't, couldn't, there's, that's)",
+      "Exclamatory sentences (!) vs Question sentences (?)",
+      "Water conservation slogans & poster writing"
+    ],
+    "lo": [
+      "Reads informational text and explains why water tanks and water saving matter (C-1.1).",
+      "Identifies and writes common contractions and uses '!' vs '?' punctuation accurately (C-3.1).",
+      "Creates a simple water-saving pledge and short slogan poster (C-4.1)."
+    ],
+    "ped": [
+      "Hook with a cardboard Water Tank model with blue drop cut-outs (SAVE, STORE, CLEAN, REUSE).",
+      "Sort picture habits into SAVE WATER / WASTE WATER envelopes.",
+      "Exclamation (!) vs Question (?) sentence card sorting + Water-Saver Pledge card activity."
+    ],
+    "intg": "EVS/TWAU (water conservation, rainwater harvesting), Geography (Punjab on India map), Art (slogan poster).",
+    "ass": "Short Q&A, contraction conversion slip, '!' vs '?' card check, Water-Saver Pledge completion.",
+    "res": "Physical: NCERT Santoor Ch. 6, Cardboard water tank model, Save/Waste pockets, Printable pledge card | Digital: AB GyanSetu Ch. 6 Notes.",
+    "skills": "Environmental Responsibility, Civic Sense, Clear Punctuation, Creativity.",
+    "ext": "Check for any dripping tap at home and share 2 ways your family saves water daily.",
+    "tlm": {
+      "name": "Cardboard Water Tank Model + Save/Waste Pockets + Pledge Card",
+      "cost": "₹0–₹10",
+      "time": "12 mins",
+      "materials": "Cardboard tube/box, blue paper drops, 2 envelopes, printable sentence & pledge cards.",
+      "make": "Shape a simple water tank from cardboard with 4 blue drops (SAVE, STORE, CLEAN, REUSE). Make Save/Waste Water envelopes and cut out '!' and '?' sentence strips.",
+      "use": "Sort daily water habits into the pockets; hold up '?' or '!' cards when teacher reads a sentence aloud; sign the cut-out pledge card.",
+      "game": "Fix the Tap Punctuation — teams hold up '!' or '?' within 3 seconds for each sentence read aloud."
+    },
+    "homework": [
+      "Write full forms of: isn't, can't, couldn't, don't, there's, won't.",
+      "Put ! or ?: (a) What a huge tank___ (b) Where is Punjab located___",
+      "Write 2 short slogans to save water (e.g., 'Save Every Drop!')."
+    ],
+    "cbq": [
+      "How do the shapes of rooftop water tanks in Punjab tell us about the house owners?",
+      "What happened in Suma's house the morning there was no water in the tap?",
+      "If you designed a water tank for your school, what shape would it be and why?"
+    ]
+  },
+  "5|English|7": {
+    "periods": "4 Periods",
+    "concepts": [
+      "Understanding traditional Indian outdoor game 'Gilli Danda' and teamwork",
+      "Opposites / Antonyms (win-lose, fast-slow, happy-sad, up-down, old-new)",
+      "Comparing traditional outdoor games with modern video/mobile games",
+      "Writing clear, step-by-step game rules in sequence (First, Next, Then, Finally)"
+    ],
+    "lo": [
+      "Reads and discusses rules and fun of traditional outdoor games (C-1.1).",
+      "Matches common antonyms and uses sequencing words accurately (C-2.1, C-3.1).",
+      "Writes a short 4-step 'How to Play' guide for a favourite game (C-4.1)."
+    ],
+    "ped": [
+      "Demonstrate safely using a lightweight cardboard/paper Gilli & Danda model on a green mat.",
+      "Sort game cards into Traditional (Gilli Danda, Kabaddi, Kho-Kho) vs Modern (Video Game).",
+      "Opposites card match + 4-box Rules Sequence strip writing activity."
+    ],
+    "intg": "Physical Education (traditional Indian games), Social Studies (cultural heritage), Health (outdoor play).",
+    "ass": "Antonym matching, Traditional vs Modern sort, 4-step game rules writing check.",
+    "res": "Physical: NCERT Santoor Ch. 7, Safe paper Gilli-Danda model, Game sort cards, Printable sequence strip | Digital: AB GyanSetu Ch. 7 Notes.",
+    "skills": "Sportsmanship, Health awareness, Cultural pride, Clear step writing.",
+    "ext": "Ask your parents or grandparents about 1 game they played in childhood and tell the class.",
+    "tlm": {
+      "name": "Safe Paper Gilli-Danda Model + Traditional/Modern Cards + Antonyms",
+      "cost": "₹0–₹5",
+      "time": "10 mins",
+      "materials": "Paper towel roll (danda), rolled paper cone (gilli), green mat, printable cards.",
+      "make": "Make a safe, lightweight cardboard danda and gilli. Print Traditional vs Modern game cards, Opposites flashcards, and the 4-box Rules & Sequence strip.",
+      "use": "Show the 4 steps of playing safely; sort games into Traditional vs Modern; match opposite word pairs aloud.",
+      "game": "Opposite Snap! — teacher says 'win!'; students snap back 'lose!' and use both words in a sentence."
+    },
+    "homework": [
+      "Write opposites of: win, fast, happy, up, hard, old.",
+      "Name 3 traditional Indian outdoor games and 2 indoor games.",
+      "Write 4 short steps explaining how to play your favourite game."
+    ],
+    "cbq": [
+      "Why is playing outdoor games like Gilli Danda or Kabaddi good for our health?",
+      "Write one difference between playing with friends outdoors and playing alone on a mobile.",
+      "Why do we need clear rules in any game?"
+    ]
+  },
+  "5|English|8": {
+    "periods": "5 Periods",
+    "concepts": [
+      "Official Santoor story: hardworking farmer, cunning neighbour, the well vs water trick, wise Panchayat judgment",
+      "Values vocabulary (fair, honest, wise, truth, just) & '-less' suffix words (useless, careless, hopeless, fearless)",
+      "Prepositions in context (to, by, with, under, after, for, in)",
+      "Cause & Effect matching + informal thank-you letter/note"
+    ],
+    "lo": [
+      "Understands the moral of fairness, wisdom, and honesty in community decisions (C-1.1).",
+      "Uses prepositions and '-less' suffix adjectives correctly in sentences (C-3.1).",
+      "Identifies Cause & Effect and writes a short 5-sentence thank-you note (C-4.1)."
+    ],
+    "ped": [
+      "Storytelling under a paper Banyan Tree cutout with a mini cardboard Village Well model.",
+      "Dialogue Role-Play bubbles ('I sold only the well!', 'Not the water!', 'Take your water out now!').",
+      "2-piece Cause & Effect puzzle match + '-less' word building on the blackboard."
+    ],
+    "intg": "Social Studies/Civics (Gram Panchayat & village justice), Value Education (honesty & fairness), Art (well model).",
+    "ass": "Oral comprehension, dialogue delivery, preposition fill-in-blanks, short thank-you note.",
+    "res": "Physical: NCERT Santoor Ch. 8, Paper banyan tree & cardboard well, Values & Dialogue cards | Digital: AB GyanSetu Ch. 8 Notes.",
+    "skills": "Fairness, Justice, Problem-Solving, Honesty, Critical Thinking.",
+    "ext": "If two friends fight over one toy or paint box, suggest a fair way to solve it.",
+    "tlm": {
+      "name": "Banyan Tree & Village Well Model + Values & Cause-Effect Cards",
+      "cost": "₹0–₹10",
+      "time": "15 mins",
+      "materials": "Brown/green chart paper, cardboard ring & tiny bucket for well, printable bubbles & cards.",
+      "make": "Cut a paper banyan tree and make a small cardboard well with thread & bucket. Cut out FAIR/HONEST/WISE cards, Dialogue Bubbles, and Cause & Effect puzzle pieces.",
+      "use": "Set up a mini classroom Panchayat under the banyan tree. Two students read the dialogue bubbles while the class acts as wise Panchayat members.",
+      "game": "Be the Judge! — read a small classroom problem; groups pick the fairest solution using Values cards."
+    },
+    "homework": [
+      "Make simple sentences with: honest, fearless, careless, useless.",
+      "Fill in with prepositions (to, under, for, with): (a) The Panchayat met ___ the banyan tree. (b) He was punished ___ cheating.",
+      "Write 4 lines: 'Why did the Panchayat's decision make the farmer happy?'"
+    ],
+    "cbq": [
+      "How did the cunning neighbour try to cheat the hardworking farmer?",
+      "Explain why the village chief's judgment ('remove your water immediately') was so clever and fair.",
+      "What lesson do you learn from the neighbour losing the case and paying a fine?"
+    ]
+  },
+  "5|English|9": {
+    "periods": "4 Periods",
+    "concepts": [
+      "Rabindranath Tagore's poem 'Vocation': hawker (10 am), gardener (4 pm), watchman (night)",
+      "Time of day (morning, afternoon, evening/night) & community helpers with tools",
+      "Grammar pattern for wishes: 'I wish I were...'",
+      "Understanding dignity of labour ('Work is Worship')"
+    ],
+    "lo": [
+      "Recites the poem with expression and connects each worker to time of day and tool (C-1.1).",
+      "Uses 'I wish I were...' correctly to express wishes (C-3.1).",
+      "Writes 4–5 simple sentences about a job they admire and why (C-4.1)."
+    ],
+    "ped": [
+      "Display 3 handmade props: bangle tray (hawker), paper spade (gardener), paper lantern (watchman).",
+      "Time-of-Day flashcard match (Morning / Afternoon / Night) + Worker-to-Tool card matching.",
+      "Speaking circle: every child shares one sentence starting with 'I wish I were...'."
+    ],
+    "intg": "Social Studies/EVS (community helpers & dignity of labour), Art (mini lantern & spade props), Music.",
+    "ass": "Worker-tool match, 'I wish I were...' sentence check, oral reflection on hard work.",
+    "res": "Physical: NCERT Santoor Ch. 9, Mini bangle tray, cardboard spade & lantern, Printable match cards | Digital: AB GyanSetu Ch. 9 Notes.",
+    "skills": "Respect for all workers, Empathy, Observation, Dreaming with purpose.",
+    "ext": "Thank one community helper (watchman, gardener, sweeper, postman) and note what tool they use.",
+    "tlm": {
+      "name": "Hawker Tray, Spade & Lantern Props + Worker-Tool Match Cards",
+      "cost": "₹0–₹10",
+      "time": "12 mins",
+      "materials": "Small box & bangles, cardboard spade, black/yellow paper lantern, printable cards.",
+      "make": "Assemble 3 tiny desk props (HAWKER, GARDENER, WATCHMAN). Print Morning/Afternoon/Night cards and Worker-to-Tool matching cards.",
+      "use": "As the class recites each stanza, hold up the matching prop and time card. Then match workers to their tools in pairs.",
+      "game": "Guess My Job! — act out digging, swinging a lantern, or selling bangles silently; class guesses in English!"
+    },
+    "homework": [
+      "Match worker to tool: Hawker → ___, Gardener → ___, Watchman → ___ (lantern / bangles / spade).",
+      "Write 3 wishes starting with 'I wish I were...'.",
+      "Write 4 simple sentences about the job you want to do when you grow up."
+    ],
+    "cbq": [
+      "Why does the child wish to be a hawker, gardener, and watchman?",
+      "The child sees only the fun part of each job. Write one hard part of being a watchman.",
+      "What does the unit title 'Work is Worship' mean in simple words?"
+    ]
+  },
+  "5|English|10": {
+    "periods": "5 Periods",
+    "concepts": [
+      "Appreciating traditional Indian craft of glass bangles & teamwork of artisans",
+      "Material vocabulary (glass, wood, cloth, metal) & descriptive colour words",
+      "Singular to Plural rules (bangle→bangles, box→boxes, city→cities, leaf→leaves)",
+      "Sequencing a process: how glass bangles are made (4 simple steps)"
+    ],
+    "lo": [
+      "Reads informational/narrative text about artisans and explains the steps of bangle making (C-1.1).",
+      "Applies singular-plural spelling rules (-s, -es, -ies, -ves) accurately (C-2.1, C-3.1).",
+      "Writes a short 4-step process description in simple sentences (C-4.1)."
+    ],
+    "ped": [
+      "Show colourful paper-strip bangle rings on a wooden/cardboard stand with colour tags (Red, Green, Blue, Gold).",
+      "Material Sorting card game (Glass, Wood, Cloth, Metal) with classroom objects.",
+      "Singular → Plural card flips + 4-panel 'How Bangles Are Made' sequence strip writing."
+    ],
+    "intg": "Art & Craft (paper bangle rings), EVS/Social Studies (Indian crafts & materials), Maths (counting & colour patterns).",
+    "ass": "Singular-Plural slip test, Material sorting accuracy, 4-step process writing check.",
+    "res": "Physical: NCERT Santoor Ch. 10, Paper bangle stand, Material sort & Singular-Plural cards | Digital: AB GyanSetu Ch. 10 Notes.",
+    "skills": "Respect for artisans, Observation, Classification, Spelling accuracy.",
+    "ext": "Find 1 object each made of glass, wood, cloth, and metal at home and write their plural forms.",
+    "tlm": {
+      "name": "Paper Bangle Stand + Material Sorting + Singular-Plural Cards",
+      "cost": "₹0–₹10",
+      "time": "12 mins",
+      "materials": "Coloured paper strips, glue, cardboard roll stand, printable cards & sequence strip.",
+      "make": "Glue red, green, blue, and gold paper strips into rings on a small stand. Print Material Sorting cards, Singular-Plural cards, and 4-panel bangle-making strip.",
+      "use": "Sort object pictures under Glass/Wood/Cloth/Metal. Flip Singular-Plural cards to drill -s/-es/-ies/-ves. Order the 4 bangle-making boxes.",
+      "game": "Plural Pop! — teacher holds up '1 city' or '1 leaf'; teams race to spell 'cities' or 'leaves' aloud!"
+    },
+    "homework": [
+      "Write plurals of: bangle, box, city, leaf, glass, story, knife, brush.",
+      "Write 2 things made of each material: Glass, Wood, Cloth, Metal.",
+      "Write the 4 steps of making glass bangles in simple sentences."
+    ],
+    "cbq": [
+      "Why do we add -ves to 'leaf' → 'leaves' instead of just -s?",
+      "Name two qualities that bangle-makers need while working near hot fire.",
+      "Why is it important to support and buy handmade goods from local artisans?"
     ]
   }
 };
