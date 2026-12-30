@@ -115,27 +115,32 @@
 
   function injectPaperSetterLink() {
     if (document.getElementById('gs-auto-ps-link')) return;
-    // Find Teacher's Corner category card on Home page
-    const els = Array.from(document.querySelectorAll('div, section, article, a, button'));
-    for (const el of els) {
-      if (el.children.length > 0 && el.textContent && el.textContent.includes("Teacher's Corner") && el.textContent.includes("Open Lesson Plan")) {
-        // Pick the smallest card container holding both strings
-        const isContainer = Array.from(el.children).some(ch => ch.textContent && ch.textContent.includes("Open Lesson Plan"));
-        if (isContainer && el.textContent.length < 260) {
-          const link = document.createElement('a');
-          link.id = 'gs-auto-ps-link';
-          link.href = 'paper-setter.html';
-          link.className = 'gs-ps-btn';
-          link.textContent = '📝 Open Paper Setter →';
-          link.addEventListener('click', (e) => e.stopPropagation());
-          el.appendChild(link);
-          break;
+    // Bulletproof: find the exact "Open Lesson Plan" link/span at ANY nesting depth
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
+    let node;
+    while ((node = walker.nextNode())) {
+      const txt = (node.nodeValue || '').trim();
+      if (txt.includes('Open Lesson Plan')) {
+        let host = node.parentElement;
+        if (!host) continue;
+        // Walk up slightly if inside a tiny span inside an <a> or <button>
+        if (host.tagName === 'SPAN' && host.parentElement && (host.parentElement.tagName === 'A' || host.parentElement.tagName === 'BUTTON')) {
+          host = host.parentElement;
         }
+        const btn = document.createElement('a');
+        btn.id = 'gs-auto-ps-link';
+        btn.href = 'paper-setter.html';
+        btn.className = 'gs-ps-btn';
+        btn.textContent = '📝 Open Paper Setter →';
+        btn.addEventListener('click', (e) => { e.stopPropagation(); });
+        host.insertAdjacentElement('afterend', btn);
+        return;
       }
     }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', injectPaperSetterLink);
   else injectPaperSetterLink();
-  setTimeout(injectPaperSetterLink, 800);
+  setTimeout(injectPaperSetterLink, 600);
+  setTimeout(injectPaperSetterLink, 1800);
 
 })();
