@@ -84,8 +84,18 @@
   .teacher-copy h3{margin:0 0 8px;font-size:14.5px;color:#0f2942;text-align:center}
   .p-bp th{background:#e2e8f0;border:1px solid #64748b;padding:5px;font-size:11.5px}
   .p-bp td{border:1px solid #64748b;padding:5px;font-size:11.5px}
+  
+  .q-act-btn{display:inline-flex;align-items:center;gap:2px;font-size:10px;font-weight:700;padding:1px 6px;border-radius:999px;border:1px solid #cbd5e1;background:#f8fafc;color:#1e293b;cursor:pointer;margin-left:3px;font-family:'Plus Jakarta Sans',sans-serif;vertical-align:middle}
+  .q-act-btn:hover{background:#e2e8f0}
+  .q-act-del{border-color:#fecaca;background:#fef2f2;color:#b91c1c}
+  .q-act-del:hover{background:#fee2e2}
+  .rep-box{margin-top:6px;padding:8px;border:1px solid #c7d2fe;background:#eef2ff;border-radius:8px;font-family:'Plus Jakarta Sans',sans-serif;font-size:11px}
+  .rep-box textarea,.rep-box input{width:100%;box-sizing:border-box;border:1px solid #cbd5e1;border-radius:6px;padding:5px 7px;font-size:11.5px;font-family:inherit;margin-top:4px;background:#fff}
+  .rep-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:5px;align-items:center}
+  .rep-row input.sm{width:76px;margin-top:0}
+
   @media print{
-    .top-bar,.panel,.edit-hint,.gate-overlay,.img-btn,.rm-img,#gyanu-fab,#gyanu-panel{display:none!important}
+    .top-bar,.panel,.edit-hint,.gate-overlay,.img-btn,.rm-img,.q-act-btn,.rep-box,#gyanu-fab,#gyanu-panel{display:none!important}
     body{background:#fff}
     .wrap{margin:0;padding:0;max-width:100%}
     .sheet{box-shadow:none;padding:8px}
@@ -170,7 +180,7 @@
       <button class="btn btn-amber" onclick="buildPaper(true)">🔀 Shuffle Questions</button>
       <button class="btn btn-purple" onclick="document.getElementById('customBox').classList.toggle('open')">➕ Add Custom / Hard Q</button>
       <button class="btn btn-navy" onclick="window.print()">🖨️ Print / PDF</button>
-      <button class="btn btn-teal" onclick="downloadRTF()">📄 Download Word (.rtf)</button>
+      <button class="btn btn-teal" onclick="downloadDOCX()">📄 Download Word (.docx)</button>
       <button class="btn btn-out" onclick="document.getElementById('teacherCopy').classList.toggle('show')">👁️ Answer Key</button>
       <label class="chk-inline"><input type="checkbox" id="tagChk" checked onchange="document.getElementById('paperSheet').classList.toggle('hide-tags',!this.checked)"> Competency Pills</label>
       <label class="chk-inline"><input type="checkbox" id="logoChk" checked onchange="syncLogos()"> Logos</label>
@@ -418,7 +428,24 @@ function renderOnly() {
     bodyHtml += `<table class="p-q" style="margin-top:0">${g.items.map(z => {
       const k = 'q_' + z.num;
       const im = imgMap[k] ? `<div class="q-img-wrap"><img src="${imgMap[k]}"><button class="rm-img" onclick="removeImg('${k}')">✕</button></div>` : '';
-      return `<tr><td class="qno">${qp}${z.num}.</td><td contenteditable="true">${z.q} <span class="comp-pill">C-${z.c}</span> <button class="img-btn" contenteditable="false" onclick="triggerImg('${k}')">📷 + Image</button>${im}${'<div class="line"></div>'.repeat(z.m===1?1:(z.m===2?2:3))}</td><td class="qmk">${z.m}</td></tr>`;
+      const qIdx = z.num - 1;
+      const repHtml = (activeRepIdx === qIdx) ? `<div class="rep-box" contenteditable="false">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap">
+          <b style="color:#312e81">Replace ${qp}${z.num}</b>
+          <button class="q-act-btn" style="background:#fef3c7;border-color:#f59e0b;color:#92400e" onclick="swapFromBank(${qIdx})">🎲 Auto-Pick Another Q</button>
+        </div>
+        <textarea id="repQ" rows="2" placeholder="Type new question here...">${String(z.q||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}</textarea>
+        <div class="rep-row">
+          <input id="repA" placeholder="Answer key note" value="${String(z.a||'').replace(/"/g,'&quot;')}" style="flex:1;margin-top:0">
+          <input id="repC" class="sm" placeholder="e.g. 2.1" value="${z.c}">
+          <input id="repM" class="sm" type="number" min="1" max="10" value="${z.m}">
+        </div>
+        <div class="rep-row">
+          <button class="btn btn-navy" style="padding:4px 10px;font-size:11px" onclick="saveReplace(${qIdx})">Save Replace</button>
+          <button class="btn btn-out" style="padding:4px 10px;font-size:11px" onclick="cancelReplace()">Cancel</button>
+        </div>
+      </div>` : '';
+      return `<tr><td class="qno">${qp}${z.num}.</td><td contenteditable="true">${z.q} <span class="comp-pill">C-${z.c}</span> <button class="img-btn" contenteditable="false" onclick="triggerImg('${k}')">📷 + Image</button><button class="q-act-btn" contenteditable="false" onclick="openReplace(${qIdx})">🔄 Replace</button><button class="q-act-btn q-act-del" contenteditable="false" title="Delete question" onclick="deleteQ(${qIdx})">🗑️</button>${repHtml}${im}${'<div class="line"></div>'.repeat(z.m===1?1:(z.m===2?2:3))}</td><td class="qmk">${z.m}</td></tr>`;
     }).join('')}</table>`;
   });
   document.getElementById('paperBody').innerHTML = bodyHtml;
@@ -426,64 +453,327 @@ function renderOnly() {
   document.getElementById('bpTbl').innerHTML = `<tr><th>Q</th><th>Section</th><th>Marks</th><th>CG</th><th>Competency</th></tr>` + currentQs.map((x,i)=>`<tr><td align="center">${i+1}</td><td align="center">${x.sec}</td><td align="center">${x.m}</td><td align="center">CG-${x.cg}</td><td>C-${x.c}</td></tr>`).join('');
 }
 
-// TRUE NON-CORRUPT RTF EXPORT (Opens cleanly in Android Docs, MS Word & LibreOffice)
-function downloadRTF() {
-  const esc = (s) => String(s || '')
-    .replace(/\\/g, '\\\\')
-    .replace(/\{/g, '\\{')
-    .replace(/\}/g, '\\}')
-    .replace(/\r?\n/g, '\\par ')
-    .replace(/[^\x00-\x7F]/g, (c) => {
-      const code = c.charCodeAt(0);
-      return '\\u' + (code > 32767 ? code - 65536 : code) + '?';
-    });
+let activeRepIdx = -1;
+function openReplace(idx) { activeRepIdx = (activeRepIdx === idx ? -1 : idx); renderOnly(); }
+function cancelReplace() { activeRepIdx = -1; renderOnly(); }
+function saveReplace(idx) {
+  const q = document.getElementById('repQ').value.trim();
+  const a = document.getElementById('repA').value.trim() || 'Teacher evaluated.';
+  const c = (document.getElementById('repC').value.trim() || '1.1').replace(/^C-/i,'');
+  const m = Math.max(1, parseInt(document.getElementById('repM').value, 10) || 1);
+  if (!q) return;
+  currentQs[idx] = { ...currentQs[idx], q, a, c, cg: c.split('.')[0], m };
+  activeRepIdx = -1;
+  renderOnly();
+}
+function swapFromBank(idx) {
+  const subj = document.getElementById('selSubj').value;
+  const cur = currentQs[idx];
+  const pool = (BANK[subj][cur.m] || BANK[subj][2] || BANK[subj][1] || []).filter(item => item[0] !== cur.q);
+  if (!pool.length) return;
+  const used = new Set(currentQs.map(z => z.q));
+  const fresh = pool.filter(item => !used.has(item[0]));
+  const pickList = fresh.length ? fresh : pool;
+  const [nq, na] = pickList[Math.floor(Math.random() * pickList.length)];
+  currentQs[idx] = { ...cur, q: nq, a: na };
+  activeRepIdx = -1;
+  renderOnly();
+}
+function deleteQ(idx) {
+  if (currentQs.length <= 1) return;
+  if (!confirm('Remove this question from the paper?')) return;
+  currentQs.splice(idx, 1);
+  activeRepIdx = -1;
+  renderOnly();
+}
+
+// =========================================================================
+// TRUE NATIVE MICROSOFT WORD (.docx) GENERATOR — ZERO EXTERNAL DEPENDENCIES
+// Embeds real KVS & PM SHRI logos, bordered header/student/CG-Competency
+// grid tables, section bands, question table, answer lines, & Answer Key.
+// =========================================================================
+function _crc32(u8) {
+  let c = 0xFFFFFFFF;
+  for (let i = 0; i < u8.length; i++) {
+    c ^= u8[i];
+    for (let k = 0; k < 8; k++) c = (c >>> 1) ^ (0xEDB88320 & (-(c & 1)));
+  }
+  return (c ^ 0xFFFFFFFF) >>> 0;
+}
+function _zipStore(entries) {
+  const enc = new TextEncoder();
+  const parts = [], central = [];
+  let offset = 0;
+  for (const e of entries) {
+    const nameB = enc.encode(e.name);
+    const dataB = (e.data instanceof Uint8Array) ? e.data : enc.encode(e.data);
+    const crc = _crc32(dataB);
+    const lh = new Uint8Array(30 + nameB.length);
+    const ldv = new DataView(lh.buffer);
+    ldv.setUint32(0, 0x04034b50, true);
+    ldv.setUint16(4, 20, true);
+    ldv.setUint16(6, 0, true);
+    ldv.setUint16(8, 0, true);
+    ldv.setUint16(10, 0, true);
+    ldv.setUint16(12, 0x21, true);
+    ldv.setUint32(14, crc, true);
+    ldv.setUint32(18, dataB.length, true);
+    ldv.setUint32(22, dataB.length, true);
+    ldv.setUint16(26, nameB.length, true);
+    ldv.setUint16(28, 0, true);
+    lh.set(nameB, 30);
+    parts.push(lh, dataB);
+
+    const ch = new Uint8Array(46 + nameB.length);
+    const cdv = new DataView(ch.buffer);
+    cdv.setUint32(0, 0x02014b50, true);
+    cdv.setUint16(4, 20, true);
+    cdv.setUint16(6, 20, true);
+    cdv.setUint16(8, 0, true);
+    cdv.setUint16(10, 0, true);
+    cdv.setUint16(12, 0, true);
+    cdv.setUint16(14, 0x21, true);
+    cdv.setUint32(16, crc, true);
+    cdv.setUint32(20, dataB.length, true);
+    cdv.setUint32(24, dataB.length, true);
+    cdv.setUint16(28, nameB.length, true);
+    cdv.setUint16(30, 0, true);
+    cdv.setUint16(32, 0, true);
+    cdv.setUint16(34, 0, true);
+    cdv.setUint16(36, 0, true);
+    cdv.setUint32(38, 0, true);
+    cdv.setUint32(42, offset, true);
+    ch.set(nameB, 46);
+    central.push(ch);
+    offset += lh.length + dataB.length;
+  }
+  const cSize = central.reduce((s, a) => s + a.length, 0);
+  const eocd = new Uint8Array(22);
+  const edv = new DataView(eocd.buffer);
+  edv.setUint32(0, 0x06054b50, true);
+  edv.setUint16(4, 0, true);
+  edv.setUint16(6, 0, true);
+  edv.setUint16(8, entries.length, true);
+  edv.setUint16(10, entries.length, true);
+  edv.setUint32(12, cSize, true);
+  edv.setUint32(16, offset, true);
+  edv.setUint16(20, 0, true);
+  const out = new Uint8Array(offset + cSize + eocd.length);
+  let pos = 0;
+  for (const a of parts) { out.set(a, pos); pos += a.length; }
+  for (const a of central) { out.set(a, pos); pos += a.length; }
+  out.set(eocd, pos);
+  return out;
+}
+function _dataUrlToU8(dataUrl) {
+  const b64 = (dataUrl || '').split(',')[1] || '';
+  const bin = atob(b64);
+  const u8 = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) u8[i] = bin.charCodeAt(i);
+  return u8;
+}
+function _xe(s) {
+  return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+function _wP(text, opts) {
+  const o = opts || {};
+  const jc = o.jc || 'left';
+  const b = o.b ? '<w:b/><w:bCs/>' : '';
+  const sz = o.sz || 19; // half-points (19 = 9.5pt)
+  const color = o.color ? `<w:color w:val="${o.color}"/>` : '';
+  const sa = o.sa != null ? o.sa : 30;
+  const sb = o.sb != null ? o.sb : 0;
+  return `<w:p><w:pPr><w:jc w:val="${jc}"/><w:spacing w:before="${sb}" w:after="${sa}"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:cs="Nirmala UI"/>${b}${color}<w:sz w:val="${sz}"/><w:szCs w:val="${sz}"/></w:rPr><w:t xml:space="preserve">${_xe(text)}</w:t></w:r></w:p>`;
+}
+function _wImgRun(rId, cx, cy, idNum) {
+  return `<w:p><w:pPr><w:jc w:val="center"/><w:spacing w:before="0" w:after="0"/></w:pPr><w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="${cx}" cy="${cy}"/><wp:docPr id="${idNum}" name="Logo${idNum}"/><a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:nvPicPr><pic:cNvPr id="${idNum}" name="Logo${idNum}"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="${rId}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>`;
+}
+function _tblBorders(val, sz, color) {
+  const b = `<w:top w:val="${val}" w:sz="${sz}" w:space="0" w:color="${color}"/><w:left w:val="${val}" w:sz="${sz}" w:space="0" w:color="${color}"/><w:bottom w:val="${val}" w:sz="${sz}" w:space="0" w:color="${color}"/><w:right w:val="${val}" w:sz="${sz}" w:space="0" w:color="${color}"/><w:insideH w:val="${val}" w:sz="${sz}" w:space="0" w:color="${color}"/><w:insideV w:val="${val}" w:sz="${sz}" w:space="0" w:color="${color}"/>`;
+  return `<w:tblBorders>${b}</w:tblBorders>`;
+}
+function _tc(inner, w, opts) {
+  const o = opts || {};
+  const span = o.span ? `<w:gridSpan w:val="${o.span}"/>` : '';
+  const vmerge = o.vmerge ? `<w:vMerge w:val="${o.vmerge}"/>` : (o.vmergeCont ? '<w:vMerge/>' : '');
+  const shd = o.fill ? `<w:shd w:val="clear" w:color="auto" w:fill="${o.fill}"/>` : '';
+  const va = o.va ? `<w:vAlign w:val="${o.va}"/>` : '<w:vAlign w:val="center"/>';
+  const mar = '<w:tcMar><w:top w:w="45" w:type="dxa"/><w:left w:w="75" w:type="dxa"/><w:bottom w:w="45" w:type="dxa"/><w:right w:w="75" w:type="dxa"/></w:tcMar>';
+  return `<w:tc><w:tcPr><w:tcW w:w="${w}" w:type="dxa"/>${span}${vmerge}${shd}${va}${mar}</w:tcPr>${inner}</w:tc>`;
+}
+
+function downloadDOCX() {
+  const subj = document.getElementById('selSubj').value;
   const school = document.getElementById('dSchool').textContent.trim();
   const exam = document.getElementById('dExam').textContent.trim();
-  const subj = document.getElementById('dSubj').textContent.trim();
-  const cls = document.getElementById('dCls').textContent.trim();
-  const time = document.getElementById('dTime').textContent.trim();
-  const max = document.getElementById('dMax').textContent.trim();
-  const compEl = document.getElementById('tagChk');
-  const showComp = compEl ? compEl.checked : true;
-  const qp = (document.getElementById('selSubj').value === 'hindi') ? 'प्र.' : 'Q';
+  const dSubj = document.getElementById('dSubj').textContent.trim();
+  const dCls = document.getElementById('dCls').textContent.trim();
+  const dTime = document.getElementById('dTime').textContent.trim();
+  const dMax = document.getElementById('dMax').textContent.trim();
+  const maxM = currentQs.reduce((s,z)=>s+z.m, 0);
+  const showComp = document.getElementById('tagChk') ? document.getElementById('tagChk').checked : true;
+  const showLogos = document.getElementById('logoChk') ? document.getElementById('logoChk').checked : true;
+  const qp = (subj === 'hindi') ? 'प्र.' : 'Q';
 
-  let rtf = '{\\rtf1\\ansi\\ansicpg1252\\deff0\\uc1{\\fonttbl{\\f0\\froman\\fcharset0 Georgia;}}\\f0\\fs22 ';
-  rtf += '\\pard\\qc\\b ' + esc(school) + '\\b0\\par ';
-  rtf += '\\b ' + esc(exam) + '\\b0\\par ';
-  rtf += esc(subj + '   |   ' + cls) + '\\par ';
-  rtf += esc(time + '   |   ' + max) + '\\par\\par ';
-  rtf += '\\pard\\ql ';
-  rtf += 'NAME: ___________________________   ROLL NO.: ___________   DATE: ___/___/2026\\par ';
-  rtf += 'SECTION: ___________   INVIGILATOR SIGN: ________________   EXAMINER SIGN: ________________\\par\\par ';
-
-  if (typeof activePassage !== 'undefined' && activePassage) {
-    rtf += '\\b ' + esc(activePassage.title) + '\\b0\\par ';
-    rtf += esc(activePassage.text) + '\\par\\par ';
+  const mediaEntries = [];
+  const relsExtra = [];
+  let hasKvs = false, hasPm = false;
+  const kvsEl = document.getElementById('logoLeft');
+  const pmEl = document.getElementById('logoRight');
+  if (showLogos && kvsEl && kvsEl.src && kvsEl.src.startsWith('data:image/')) {
+    mediaEntries.push({ name: 'word/media/kvs.jpg', data: _dataUrlToU8(kvsEl.src) });
+    relsExtra.push('<Relationship Id="rIdKvs" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/kvs.jpg"/>');
+    hasKvs = true;
+  }
+  if (showLogos && pmEl && pmEl.src && pmEl.src.startsWith('data:image/')) {
+    mediaEntries.push({ name: 'word/media/pmshri.jpg', data: _dataUrlToU8(pmEl.src) });
+    relsExtra.push('<Relationship Id="rIdPm" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/pmshri.jpg"/>');
+    hasPm = true;
   }
 
-  let lastSec = '';
-  currentQs.forEach((x, i) => {
-    if (x.sec && x.sec !== lastSec) {
-      lastSec = x.sec;
-      rtf += '\\b ' + esc('SECTION ' + x.sec) + '\\b0\\par ';
+  // Total printable A4 width with 0.5in margins = 10466 dxa
+  const W = 10466;
+  let body = '';
+
+  // 1. Header Table (KVS logo | School/Exam | PM SHRI logo)
+  const logoSz = 620000; // ~0.68 in
+  const hdrLeft = hasKvs ? _wImgRun('rIdKvs', logoSz, logoSz, 1) : _wP('', {sa:0});
+  const hdrMid = _wP(school, {b:true, jc:'center', sz:22, sa:15})
+    + _wP(exam, {b:true, jc:'center', sz:19, sa:15})
+    + _wP(`${dSubj}    |    ${dCls}`, {b:true, jc:'center', sz:18, sa:10})
+    + _wP(`${dTime}    |    ${dMax}`, {b:true, jc:'center', sz:18, sa:0});
+  const hdrRight = hasPm ? _wImgRun('rIdPm', logoSz, logoSz, 2) : _wP('', {sa:0});
+  body += `<w:tbl><w:tblPr><w:tblW w:w="${W}" w:type="dxa"/>${_tblBorders('none',0,'FFFFFF')}</w:tblPr><w:tr>`
+    + _tc(hdrLeft, 1200) + _tc(hdrMid, W - 2400) + _tc(hdrRight, 1200) + `</w:tr></w:tbl>`;
+
+  // Horizontal rule line paragraph
+  body += `<w:p><w:pPr><w:pBdr><w:bottom w:val="single" w:sz="12" w:space="2" w:color="111827"/></w:pBdr><w:spacing w:before="0" w:after="70"/></w:pPr></w:p>`;
+
+  // 2. Student Details Table
+  body += `<w:tbl><w:tblPr><w:tblW w:w="${W}" w:type="dxa"/>${_tblBorders('single',4,'334155')}</w:tblPr>`
+    + `<w:tr>${_tc(_wP('NAME: ______________________________________', {b:true,sz:17,sa:0}), Math.round(W*0.62))}${_tc(_wP('ROLL NO.: _________________', {b:true,sz:17,sa:0}), Math.round(W*0.38))}</w:tr>`
+    + `<w:tr>${_tc(_wP('SECTION: _________________', {b:true,sz:17,sa:0}), Math.round(W*0.62))}${_tc(_wP('DATE: ______ / ______ / 2026', {b:true,sz:17,sa:0}), Math.round(W*0.38))}</w:tr>`
+    + `<w:tr>${_tc(_wP('INVIGILATOR SIGN: _________________________', {b:true,sz:17,sa:0}), Math.round(W*0.62))}${_tc(_wP('EXAMINER SIGN: ____________', {b:true,sz:17,sa:0}), Math.round(W*0.38))}</w:tr>`
+    + `</w:tbl>` + _wP('', {sa:45, sz:8});
+
+  // 3. CG / Competency Grid Table
+  const n = currentQs.length;
+  const lblW = 1060, totW = 640;
+  const colW = Math.max(260, Math.floor((W - lblW - totW) / Math.max(1, n)));
+  const rQ = _tc(_wP('Q. No.', {b:true,jc:'left',sz:14,sa:0}), lblW, {fill:'EEF2F7'})
+    + currentQs.map((_,i) => _tc(_wP(String(i+1), {b:true,jc:'center',sz:13,sa:0}), colW, {fill:'EEF2F7'})).join('')
+    + _tc(_wP('Total', {b:true,jc:'center',sz:14,sa:0}), totW, {fill:'EEF2F7'});
+  const rCG = _tc(_wP('CG', {b:true,sz:13,sa:0}), lblW)
+    + currentQs.map(x => _tc(_wP(x.cg, {jc:'center',sz:13,sa:0}), colW)).join('')
+    + _tc(_wP(String(maxM), {b:true,jc:'center',sz:15,sa:0}), totW, {vmerge:'restart'});
+  const rC = _tc(_wP('Comp.', {b:true,sz:13,sa:0}), lblW)
+    + currentQs.map(x => _tc(_wP(x.c, {jc:'center',sz:12,sa:0}), colW)).join('')
+    + _tc(_wP('', {sa:0}), totW, {vmergeCont:true});
+  const rM = _tc(_wP('Marks', {b:true,sz:13,sa:0}), lblW)
+    + currentQs.map(x => _tc(_wP(String(x.m), {jc:'center',sz:13,sa:0}), colW)).join('')
+    + _tc(_wP('', {sa:0}), totW, {vmergeCont:true});
+  const rO = _tc(_wP('Obt.', {b:true,sz:13,sa:0}), lblW)
+    + currentQs.map(() => _tc(_wP(' ', {jc:'center',sz:13,sa:0}), colW)).join('')
+    + _tc(_wP('', {sa:0}), totW, {vmergeCont:true});
+  body += `<w:tbl><w:tblPr><w:tblW w:w="${W}" w:type="dxa"/>${_tblBorders('single',4,'334155')}</w:tblPr><w:tr>${rQ}</w:tr><w:tr>${rCG}</w:tr><w:tr>${rC}</w:tr><w:tr>${rM}</w:tr><w:tr>${rO}</w:tr></w:tbl>`;
+
+  body += _wP(`Total Marks Obtained: ________ / ${maxM}`, {b:true, sz:17, sb:55, sa:30});
+  body += _wP('General Instructions:', {b:true, sz:17, sa:10});
+  body += _wP(`• This question paper has ${currentQs.length} questions. All questions are compulsory.`, {sz:16, sa:10});
+  body += _wP('• Marks are given against each question. Write neat and clear answers.', {sz:16, sa:60});
+
+  // 4. Grouped Question Table (with Unseen Passage shaded box inside Sec A)
+  const groups = [];
+  currentQs.forEach((x, idx) => {
+    let g = groups.find(z => z.sec === x.sec);
+    if (!g) { g = { sec: x.sec, m: x.m, items: [] }; groups.push(g); }
+    g.items.push({ ...x, num: idx + 1 });
+  });
+  const qNoW = 780, qMkW = 680, qTxW = W - qNoW - qMkW;
+
+  groups.forEach((g, gi) => {
+    const tot = g.items.reduce((s,z)=>s+z.m, 0);
+    const lbl = g.m===1 ? 'Very Short Answer' : (g.m===2 ? 'Short Answer' : 'Long Answer');
+    if (gi === 0 && typeof activePassage !== 'undefined' && activePassage) {
+      body += `<w:tbl><w:tblPr><w:tblW w:w="${W}" w:type="dxa"/>${_tblBorders('single',6,'64748B')}</w:tblPr><w:tr>`
+        + _tc(_wP(activePassage.title, {b:true, sz:17, color:'1E3A8A', sa:20}) + _wP(activePassage.text, {sz:17, sa:0}), W, {fill:'F8FAFC'})
+        + `</w:tr></w:tbl>` + _wP('', {sa:35, sz:6});
     }
-    const compTag = showComp && x.c ? '  [C-' + esc(x.c) + ']' : '';
-    rtf += '\\b ' + esc(qp + (i + 1) + '.') + '\\b0  ' + esc(x.q) + compTag + '   (' + x.m + ' M)\\par ';
-    rtf += '......................................................................................\\par\\par ';
+    let rows = `<w:tr>${_tc(_wP(`SECTION ${g.sec} – ${lbl} (${tot} marks)`, {b:true, jc:'center', sz:17, sa:0}), W, {span:3, fill:'EDF2F7'})}</w:tr>`;
+    g.items.forEach(z => {
+      const compTxt = (showComp && z.c) ? `  [C-${z.c}]` : '';
+      const dots = '................................................................................................................';
+      const lines = (z.m === 1 ? 1 : (z.m === 2 ? 2 : 3));
+      let cellInner = `<w:p><w:pPr><w:spacing w:before="15" w:after="25"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:cs="Nirmala UI"/><w:sz w:val="19"/><w:szCs w:val="19"/></w:rPr><w:t xml:space="preserve">${_xe(z.q)}</w:t></w:r>`
+        + (compTxt ? `<w:r><w:rPr><w:rFonts w:ascii="Georgia" w:hAnsi="Georgia"/><w:b/><w:color w:val="075985"/><w:sz w:val="14"/><w:szCs w:val="14"/></w:rPr><w:t xml:space="preserve">${_xe(compTxt)}</w:t></w:r>` : '')
+        + `</w:p>`;
+      for (let li = 0; li < lines; li++) {
+        cellInner += _wP(dots, {sz:13, color:'94A3B8', sa:12});
+      }
+      rows += `<w:tr>${_tc(_wP(`${qp}${z.num}.`, {b:true, sz:18, sa:0}), qNoW, {va:'top'})}${_tc(cellInner, qTxW, {va:'top'})}${_tc(_wP(String(z.m), {b:true, jc:'center', sz:18, sa:0}), qMkW, {va:'top'})}</w:tr>`;
+    });
+    body += `<w:tbl><w:tblPr><w:tblW w:w="${W}" w:type="dxa"/>${_tblBorders('single',4,'334155')}</w:tblPr>${rows}</w:tbl>` + _wP('', {sa:35, sz:6});
   });
 
-  rtf += '\\pard\\qc\\b * ALL THE BEST *\\b0\\par }';
+  body += _wP('* ALL THE BEST *', {b:true, jc:'center', sz:19, sb:60, sa:40});
 
-  const blob = new Blob([rtf], { type: 'application/rtf;charset=utf-8' });
+  // Page 2: Teacher Copy (Answer Key + Blueprint Mapping)
+  body += `<w:p><w:r><w:br w:type="page"/></w:r></w:p>`;
+  body += _wP('Answer Key / Marking Scheme (Teacher Copy)', {b:true, sz:20, color:'0B3B66', sa:40});
+  currentQs.forEach((x,i) => {
+    body += _wP(`${qp}${i+1}. ${x.a}`, {sz:17, sa:15});
+  });
+  body += _wP('Blueprint – Question-wise Competency Mapping', {b:true, sz:19, color:'0B3B66', sb:80, sa:30});
+  let bpRows = `<w:tr>${_tc(_wP('Q', {b:true,jc:'center',sz:16,sa:0}),1200,{fill:'EDF2F7'})}${_tc(_wP('Section', {b:true,jc:'center',sz:16,sa:0}),1800,{fill:'EDF2F7'})}${_tc(_wP('Marks', {b:true,jc:'center',sz:16,sa:0}),1800,{fill:'EDF2F7'})}${_tc(_wP('CG', {b:true,jc:'center',sz:16,sa:0}),2200,{fill:'EDF2F7'})}${_tc(_wP('Competency', {b:true,jc:'center',sz:16,sa:0}),W-7000,{fill:'EDF2F7'})}</w:tr>`;
+  currentQs.forEach((x,i) => {
+    bpRows += `<w:tr>${_tc(_wP(String(i+1), {jc:'center',sz:16,sa:0}),1200)}${_tc(_wP(x.sec, {jc:'center',sz:16,sa:0}),1800)}${_tc(_wP(String(x.m), {jc:'center',sz:16,sa:0}),1800)}${_tc(_wP('CG-'+x.cg, {jc:'center',sz:16,sa:0}),2200)}${_tc(_wP('C-'+x.c, {jc:'center',sz:16,sa:0}),W-7000)}</w:tr>`;
+  });
+  body += `<w:tbl><w:tblPr><w:tblW w:w="${W}" w:type="dxa"/>${_tblBorders('single',4,'334155')}</w:tblPr>${bpRows}</w:tbl>`;
+
+  const docXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing">
+  <w:body>
+    ${body}
+    <w:sectPr>
+      <w:pgSz w:w="11906" w:h="16838"/>
+      <w:pgMar w:top="620" w:right="720" w:bottom="620" w:left="720" w:header="300" w:footer="300"/>
+    </w:sectPr>
+  </w:body>
+</w:document>`;
+
+  const contentTypes = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
+  <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
+  <Default Extension="xml" ContentType="application/xml"/>
+  <Default Extension="jpg" ContentType="image/jpeg"/>
+  <Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>
+</Types>`;
+
+  const rootRels = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>
+</Relationships>`;
+
+  const docRels = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  ${relsExtra.join('\n  ')}
+</Relationships>`;
+
+  const entries = [
+    { name: '[Content_Types].xml', data: contentTypes },
+    { name: '_rels/.rels', data: rootRels },
+    { name: 'word/_rels/document.xml.rels', data: docRels },
+    { name: 'word/document.xml', data: docXml },
+    ...mediaEntries
+  ];
+  const zipBytes = _zipStore(entries);
+  const blob = new Blob([zipBytes], { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = 'AB-GyanSetu-' + document.getElementById('selSubj').value + '-' + document.getElementById('selExam').value + '.rtf';
+  a.download = `AB-GyanSetu-${subj}-${document.getElementById('selExam').value}.docx`;
   document.body.appendChild(a);
   a.click();
-  setTimeout(() => {
-    URL.revokeObjectURL(a.href);
-    a.remove();
-  }, 500);
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 600);
 }
 
 buildPaper(false);
