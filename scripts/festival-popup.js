@@ -1,5 +1,5 @@
 /* AB GyanSetu — Lightweight Auto-Date Festival Wish Pop-up (Zero Dependencies)
- * Usage: Add <script src="festival-popup.js" defer></script> before </body> in index.html
+ * Usage: Put in scripts/festival-popup.js and add <script src="scripts/festival-popup.js?v=20261230" defer></script> in index.html
  * Instant Preview: Open any page with ?fest=newyear | ?fest=republic | ?fest=holi | ?fest=diwali | ?fest=teachers | ?fest=children
  */
 (function () {
@@ -11,7 +11,7 @@
   var FESTIVALS = [
     {
       id: 'newyear',
-      match: function (y, m, d) { return (y === 2026 && m === 12 && d === 31) || (m === 1 && d <= 2); },
+      match: function (y, m, d) { return (y === 2026 && m === 12 && d >= 30) || (m === 1 && d <= 2); },
       badge: 'AB GyanSetu · New Year',
       emoji: '🎉',
       title: function (y, m) { return 'Happy New Year ' + (m === 12 ? y + 1 : y) + '!'; },
