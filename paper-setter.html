@@ -323,7 +323,7 @@ function syncLogos() { const ok = document.getElementById('logoChk').checked; do
 function addCustomQ() {
   const t = document.getElementById('cqText').value.trim();
   const m = Math.max(1, parseInt(document.getElementById('cqMarks').value) || 2);
-  const c = (document.getElementById('cqComp').value.trim() || 'C-3.1').replace(/^C-/i,'');
+  const c = (document.getElementById('tagChk').value.trim() || 'C-3.1').replace(/^C-/i,'');
   if (!t) return;
   customQs.push({ sec:'C', m, cg:c.split('.')[0], c, q:t, a:'Teacher verified custom answer.' });
   document.getElementById('cqText').value = '';
@@ -428,29 +428,62 @@ function renderOnly() {
 
 // TRUE NON-CORRUPT RTF EXPORT (Opens cleanly in Android Docs, MS Word & LibreOffice)
 function downloadRTF() {
-  const esc = (s) => (s || '').replace(/\\/g,'\\\\').replace(/{/g,'\{').replace(/}/g,'\}').replace(/[^\x00-\x7F]/g, c => '\u' + c.charCodeAt(0) + '?');
-  const school = document.getElementById('dSchool').textContent;
-  const exam = document.getElementById('dExam').textContent;
-  const subj = document.getElementById('dSubj').textContent;
-  const cls = document.getElementById('dCls').textContent;
-  const time = document.getElementById('dTime').textContent;
-  const max = document.getElementById('dMax').textContent;
-  let rtf = '{\rtf1\ansi\ansicpg1252\deff0 {\fonttbl{\f0 Georgia;}}\f0\fs22\qc\b ' + esc(school) + '\par ' + esc(exam) + '\par ' + esc(subj + '   |   ' + cls) + '\par ' + esc(time + '   |   ' + max) + '\b0\par\par\ql ';
-  rtf += 'NAME: _________________________   ROLL NO.: _________   DATE: ___/___/2026\par ';
-  rtf += 'INVIGILATOR SIGN: _______________   EXAMINER SIGN: _______________\par\par ';
-  if (activePassage) {
-    rtf += '\b ' + esc(activePassage.title) + '\b0\par ' + esc(activePassage.text) + '\par\par ';
+  const esc = (s) => String(s || '')
+    .replace(/\\/g, '\\\\')
+    .replace(/\{/g, '\\{')
+    .replace(/\}/g, '\\}')
+    .replace(/\r?\n/g, '\\par ')
+    .replace(/[^\x00-\x7F]/g, (c) => {
+      const code = c.charCodeAt(0);
+      return '\\u' + (code > 32767 ? code - 65536 : code) + '?';
+    });
+  const school = document.getElementById('dSchool').textContent.trim();
+  const exam = document.getElementById('dExam').textContent.trim();
+  const subj = document.getElementById('dSubj').textContent.trim();
+  const cls = document.getElementById('dCls').textContent.trim();
+  const time = document.getElementById('dTime').textContent.trim();
+  const max = document.getElementById('dMax').textContent.trim();
+  const compEl = document.getElementById('tagChk');
+  const showComp = compEl ? compEl.checked : true;
+  const qp = (document.getElementById('selSubj').value === 'hindi') ? 'प्र.' : 'Q';
+
+  let rtf = '{\\rtf1\\ansi\\ansicpg1252\\deff0\\uc1{\\fonttbl{\\f0\\froman\\fcharset0 Georgia;}}\\f0\\fs22 ';
+  rtf += '\\pard\\qc\\b ' + esc(school) + '\\b0\\par ';
+  rtf += '\\b ' + esc(exam) + '\\b0\\par ';
+  rtf += esc(subj + '   |   ' + cls) + '\\par ';
+  rtf += esc(time + '   |   ' + max) + '\\par\\par ';
+  rtf += '\\pard\\ql ';
+  rtf += 'NAME: ___________________________   ROLL NO.: ___________   DATE: ___/___/2026\\par ';
+  rtf += 'SECTION: ___________   INVIGILATOR SIGN: ________________   EXAMINER SIGN: ________________\\par\\par ';
+
+  if (typeof activePassage !== 'undefined' && activePassage) {
+    rtf += '\\b ' + esc(activePassage.title) + '\\b0\\par ';
+    rtf += esc(activePassage.text) + '\\par\\par ';
   }
-  currentQs.forEach((x,i) => {
-    rtf += '\b Q' + (i+1) + '.\b0  ' + esc(x.q) + '  [C-' + esc(x.c) + ']   (' + x.m + ' M)\par ';
-    rtf += '......................................................................................\par\par ';
+
+  let lastSec = '';
+  currentQs.forEach((x, i) => {
+    if (x.sec && x.sec !== lastSec) {
+      lastSec = x.sec;
+      rtf += '\\b ' + esc('SECTION ' + x.sec) + '\\b0\\par ';
+    }
+    const compTag = showComp && x.c ? '  [C-' + esc(x.c) + ']' : '';
+    rtf += '\\b ' + esc(qp + (i + 1) + '.') + '\\b0  ' + esc(x.q) + compTag + '   (' + x.m + ' M)\\par ';
+    rtf += '......................................................................................\\par\\par ';
   });
-  rtf += '\qc\b * ALL THE BEST *\b0 }';
-  const blob = new Blob([rtf], { type: 'application/rtf' });
+
+  rtf += '\\pard\\qc\\b * ALL THE BEST *\\b0\\par }';
+
+  const blob = new Blob([rtf], { type: 'application/rtf;charset=utf-8' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = `AB-GyanSetu-${document.getElementById('selSubj').value}-${document.getElementById('selExam').value}.rtf`;
+  a.download = 'AB-GyanSetu-' + document.getElementById('selSubj').value + '-' + document.getElementById('selExam').value + '.rtf';
+  document.body.appendChild(a);
   a.click();
+  setTimeout(() => {
+    URL.revokeObjectURL(a.href);
+    a.remove();
+  }, 500);
 }
 
 buildPaper(false);
