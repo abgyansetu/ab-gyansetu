@@ -3,9 +3,11 @@
 
   const style = document.createElement('style');
   style.textContent = `
-    #gyanu-fab{position:fixed;right:16px;bottom:16px;z-index:9990;background:linear-gradient(135deg,#f59e0b,#ea580c);color:#fff;border:2px solid #fff;border-radius:999px;padding:10px 16px;font:700 13.5px/1 'Segoe UI',Arial,sans-serif;box-shadow:0 6px 20px rgba(234,88,12,.45);cursor:pointer;display:flex;align-items:center;gap:6px;transition:transform .15s}
-    #gyanu-fab:hover{transform:translateY(-2px)}
-    #gyanu-panel{position:fixed;right:16px;bottom:68px;width:320px;max-width:calc(100vw - 32px);background:#fff;border-radius:14px;box-shadow:0 14px 36px rgba(15,23,42,.24);border:1px solid #cbd5e1;z-index:9991;display:none;overflow:hidden;font-family:'Segoe UI',Arial,sans-serif}
+    #gyanu-fab{position:fixed;right:0;top:54%;transform:translateY(-50%);z-index:9990;background:linear-gradient(135deg,#f59e0b,#ea580c);color:#fff;border:2px solid #fff;border-right:none;border-radius:999px 0 0 999px;padding:10px 13px 10px 15px;font:800 13px/1 'Segoe UI',Arial,sans-serif;box-shadow:-4px 6px 18px rgba(234,88,12,.45);cursor:pointer;display:flex;align-items:center;gap:6px;transition:padding-right .15s}
+    #gyanu-fab:hover{padding-right:18px}
+    .gs-ps-btn{display:inline-flex;align-items:center;gap:5px;margin-top:7px;background:linear-gradient(135deg,#0f2942,#1e4b75);color:#fff!important;text-decoration:none!important;font:700 12px/1 'Segoe UI',Arial,sans-serif;padding:7px 12px;border-radius:999px;box-shadow:0 2px 8px rgba(15,41,66,.2)}
+    
+    #gyanu-panel{position:fixed;right:12px;top:54%;transform:translateY(-50%);width:320px;max-width:calc(100vw - 32px);background:#fff;border-radius:14px;box-shadow:0 14px 36px rgba(15,23,42,.24);border:1px solid #cbd5e1;z-index:9991;display:none;overflow:hidden;font-family:'Segoe UI',Arial,sans-serif}
     #gyanu-panel.open{display:block}
     .gy-head{background:linear-gradient(135deg,#0f2942,#1e4b75);color:#fff;padding:10px 13px;display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:13.5px}
     .gy-close{cursor:pointer;font-size:16px;line-height:1;opacity:.9;padding:0 4px}
@@ -110,4 +112,30 @@
   panel.querySelectorAll('.gy-chip').forEach((c) => {
     c.addEventListener('click', () => handleSend(c.getAttribute('data-q')));
   });
+
+  function injectPaperSetterLink() {
+    if (document.getElementById('gs-auto-ps-link')) return;
+    // Find Teacher's Corner category card on Home page
+    const els = Array.from(document.querySelectorAll('div, section, article, a, button'));
+    for (const el of els) {
+      if (el.children.length > 0 && el.textContent && el.textContent.includes("Teacher's Corner") && el.textContent.includes("Open Lesson Plan")) {
+        // Pick the smallest card container holding both strings
+        const isContainer = Array.from(el.children).some(ch => ch.textContent && ch.textContent.includes("Open Lesson Plan"));
+        if (isContainer && el.textContent.length < 260) {
+          const link = document.createElement('a');
+          link.id = 'gs-auto-ps-link';
+          link.href = 'paper-setter.html';
+          link.className = 'gs-ps-btn';
+          link.textContent = '📝 Open Paper Setter →';
+          link.addEventListener('click', (e) => e.stopPropagation());
+          el.appendChild(link);
+          break;
+        }
+      }
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', injectPaperSetterLink);
+  else injectPaperSetterLink();
+  setTimeout(injectPaperSetterLink, 800);
+
 })();
