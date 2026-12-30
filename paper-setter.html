@@ -13,9 +13,9 @@
   .brand span{color:#fbbf24}
   .home-btn{background:rgba(255,255,255,.16);color:#fff;padding:6px 12px;border-radius:8px;text-decoration:none;font-size:12.5px;font-weight:700}
 
-  /* Zero-Data Responsibility Gate */
+  /* Zero-Data Responsible Use Notice (Professional English) */
   .gate-overlay{position:fixed;inset:0;background:rgba(15,23,42,.68);z-index:9980;display:flex;align-items:center;justify-content:center;padding:16px}
-  .gate-card{background:#fff;max-width:460px;width:100%;border-radius:14px;padding:20px;box-shadow:0 18px 48px rgba(0,0,0,.3);border-top:5px solid #f59e0b}
+  .gate-card{background:#fff;max-width:470px;width:100%;border-radius:14px;padding:20px;box-shadow:0 18px 48px rgba(0,0,0,.3);border-top:5px solid #f59e0b}
   .gate-card h2{margin:0 0 8px;font-size:18px;color:#0f2942}
   .gate-card ul{margin:8px 0 12px 18px;padding:0;font-size:13px;line-height:1.55;color:#334155}
   .gate-chk{display:flex;gap:8px;align-items:flex-start;font-size:12.8px;background:#fffbeb;border:1px solid #fcd34d;padding:10px;border-radius:8px;margin-bottom:12px;cursor:pointer}
@@ -26,7 +26,7 @@
   .panel{background:#fff;border-radius:12px;padding:15px;margin-bottom:14px;border:1px solid #e2e8f0;box-shadow:0 1px 4px rgba(0,0,0,.05)}
   .panel h1{margin:0 0 4px;font-size:19px;color:#0f2942}
   .sub{font-size:12.5px;color:#64748b;margin:0 0 12px}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:10px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
   .fg label{display:block;font-size:11px;font-weight:700;color:#475569;text-transform:uppercase;margin-bottom:4px}
   .fg input,.fg select{width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:8px;font-size:13px;background:#fff}
   .kvs-note{margin-top:11px;background:#fffdf5;border:1px dashed #b45309;border-radius:9px;padding:9px 12px;font-size:12.2px;color:#78350f;line-height:1.5}
@@ -37,6 +37,7 @@
   .btn-teal{background:#0f766e;color:#fff}
   .btn-out{background:#fff;color:#0f2942;border:1.5px solid #0f2942}
   .chk-inline{font-size:12.3px;display:inline-flex;align-items:center;gap:5px;color:#334155;cursor:pointer}
+  .edit-hint{font-size:11.5px;color:#475569;background:#eff6ff;border:1px solid #bfdbfe;padding:6px 10px;border-radius:7px;margin-bottom:8px}
 
   /* Official Paper Sheet */
   .sheet{background:#fff;padding:22px 24px;border-radius:6px;box-shadow:0 3px 16px rgba(0,0,0,.09);font-family:Georgia,'Times New Roman',serif;color:#000;position:relative;overflow:hidden}
@@ -56,18 +57,19 @@
   .tot-line{font-size:12.5px;font-weight:700;margin:7px 0 4px}
   .instr{font-size:12px;margin:4px 0 10px}
   .instr ul{margin:3px 0 0 18px;padding:0}
+  .passage-box{border:1.5px solid #0f2942;background:#f8fafc;padding:10px 13px;margin:8px 0 10px;font-size:13px;line-height:1.6}
+  .passage-lbl{font-family:'Segoe UI',Arial,sans-serif;font-weight:800;font-size:11px;color:#0f2942;text-transform:uppercase;margin-bottom:4px}
   .p-q th{background:#f3f4f6;border:1px solid #000;padding:6px;font-size:12.5px;text-align:center}
-  .p-q td{border:1px solid #000;padding:8px 9px;vertical-align:top;font-size:13px}
-  .qno{width:48px;font-weight:700;text-align:center}
+  .p-q td{border:1px solid #000;padding:7px 9px;vertical-align:top;font-size:13px}
+  .qno{width:52px;font-weight:700;text-align:center}
   .qmk{width:40px;font-weight:700;text-align:center}
-  .line{border-bottom:1px dashed #666;height:21px;margin-top:2px}
+  .line{border-bottom:1px dashed #666;height:20px;margin-top:2px}
   .end-mark{text-align:center;font-weight:700;letter-spacing:1px;margin:14px 0 4px;font-size:13px}
   .teacher-copy{display:none;border-top:2px dashed #475569;margin-top:20px;padding-top:14px;font-family:'Segoe UI',Arial,sans-serif}
   .teacher-copy.show{display:block}
   .teacher-copy h3{margin:0 0 8px;font-size:14.5px;color:#0f2942;text-align:center}
   .p-bp th{background:#e2e8f0;border:1px solid #64748b;padding:5px;font-size:11.5px}
   .p-bp td{border:1px solid #64748b;padding:5px;font-size:11.5px}
-  .edit-hint{font-size:11.5px;color:#475569;background:#eff6ff;border:1px solid #bfdbfe;padding:6px 10px;border-radius:7px;margin-bottom:8px}
   @media print{
     .top-bar,.panel,.edit-hint,.gate-overlay,#gyanu-fab,#gyanu-panel{display:none!important}
     body{background:#fff}
@@ -110,18 +112,18 @@
     <div class="grid">
       <div class="fg">
         <label>School / Shift Name</label>
-        <input type="text" id="schoolName" value="PM SHRI KENDRIYA VIDYALAYA (2ND SHIFT)" oninput="syncMeta()">
+        <input type="text" id="schoolName" value="PM SHRI KENDRIYA VIDYALAYA BURDWAN" oninput="syncMeta()">
       </div>
       <div class="fg">
         <label>Class</label>
-        <select id="selClass" onchange="buildPaper()">
+        <select id="selClass" onchange="buildPaper(false)">
           <option value="4">Class IV (4)</option>
           <option value="5">Class V (5)</option>
         </select>
       </div>
       <div class="fg">
         <label>Subject</label>
-        <select id="selSubj" onchange="buildPaper()">
+        <select id="selSubj" onchange="buildPaper(false)">
           <option value="maths">Mathematics (Maths Mela)</option>
           <option value="english">English (Santoor)</option>
           <option value="hindi">Hindi (Veena)</option>
@@ -130,11 +132,19 @@
       </div>
       <div class="fg">
         <label>Examination</label>
-        <select id="selExam" onchange="buildPaper()">
+        <select id="selExam" onchange="buildPaper(false)">
           <option value="pt1">Periodic Test – 1 (30 Marks · 1 Hr)</option>
           <option value="hy">Half Yearly Exam (40 Marks · 1½ Hr)</option>
           <option value="pt2">Periodic Test – 2 (30 Marks · 1 Hr)</option>
           <option value="se">Session Ending Exam (40 Marks · 1½ Hr)</option>
+        </select>
+      </div>
+      <div class="fg">
+        <label>Difficulty Level</label>
+        <select id="selDiff" onchange="buildPaper(true)">
+          <option value="balanced">Balanced (30 / 50 / 20)</option>
+          <option value="easy">Easy (50 / 40 / 10)</option>
+          <option value="hard">Hard (20 / 40 / 40)</option>
         </select>
       </div>
     </div>
@@ -149,14 +159,14 @@
     </div>
   </div>
 
-  <div class="edit-hint">💡 <b>Tip:</b> Click any heading, question, or line inside the paper below to edit it directly. Please review all items carefully before printing.</div>
+  <div class="edit-hint">💡 <b>Tip:</b> Click any heading, passage, question, or line inside the paper below to edit it directly. Please review all items carefully before printing.</div>
 
   <div class="sheet" id="paperSheet" contenteditable="true">
     <div class="wm-layer"></div>
     <div class="p-hdr">
       <img src="data:image/jpeg;base64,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" class="p-logo" id="logoLeft" alt="KVS Logo">
       <div class="p-mid">
-        <div class="p-school" id="dSchool">PM SHRI KENDRIYA VIDYALAYA (2ND SHIFT)</div>
+        <div class="p-school" id="dSchool">PM SHRI KENDRIYA VIDYALAYA BURDWAN</div>
         <div class="p-exam" id="dExam">PERIODIC TEST – 1 (2026-27)</div>
         <div class="p-meta"><span id="dSubj">SUBJECT: MATHEMATICS</span><span id="dCls">CLASS: IV</span></div>
         <div class="p-meta"><span id="dTime">TIME: 1 Hr</span><span id="dMax">MAX. MARKS: 30</span></div>
@@ -174,7 +184,7 @@
     <div class="tot-line" id="totLine">Total Marks Obtained: ________ / 30</div>
     <div class="instr"><b>General Instructions:</b><ul id="instrUl"></ul></div>
 
-    <table class="p-q" id="qTbl"></table>
+    <div id="paperBody"></div>
     <div class="end-mark">* ALL THE BEST *</div>
 
     <div class="teacher-copy" id="teacherCopy">
@@ -187,7 +197,7 @@
 </div>
 
 <script>
-// Exact KVS 2026-27 Official Blueprint Definitions (from uploaded PDF)
+// Exact KVS 2026-27 Official Blueprint Definitions
 const BLUEPRINTS = {
   english: {
     label: "SUBJECT: ENGLISH",
@@ -213,6 +223,58 @@ const BLUEPRINTS = {
     pt2: { secs: [["A",1,10,["1.1","1.1","1.4","1.4","2.2","2.2","4.1","4.1","4.3","5.1"]],["B",2,6,["1.1","1.4","2.2","4.1","4.3","5.1"]],["C",4,2,["5.1","5.2"]]] },
     se:  { secs: [["A",1,10,["1.2","1.2","2.1","2.1","3.1","3.1","4.2","4.2","4.5","4.5"]],["B",2,9,["1.2","2.1","2.1","3.1","4.2","4.5","4.5","4.6","5.3"]],["C",4,3,["1.2","3.1","5.3"]]] }
   }
+};
+
+// Natural Unseen Reading Passages (automatically rotated for English & Hindi — no manual toggle needed)
+const PASSAGES = {
+  english: [
+    {
+      title: "Read the passage carefully and answer Q1–Q5",
+      text: "Every morning, Aarav walked past a small banyan tree near his school gate. One hot summer afternoon, he saw two thirsty sparrows resting on its low branch. He filled an earthen bowl with cool water and placed it gently under the shady roots. Soon, more birds began visiting the bowl every day, and Aarav's friends started refilling it together during recess.",
+      qs: [
+        ["Where did Aarav see the two thirsty sparrows?","On the low branch of the banyan tree near his school gate."],
+        ["What did Aarav fill with cool water?","An earthen bowl."],
+        ["Find a word from the passage meaning 'care and goodness toward others'.","kindness / gently"],
+        ["Why did Aarav place the bowl under the shady roots instead of in direct sun?","To keep the water cool and shelter the birds from heat."],
+        ["What lesson do Aarav and his friends teach us?","To care for birds kindly and work together."]
+      ]
+    },
+    {
+      title: "Read the passage carefully and answer Q1–Q5",
+      text: "Meera loves visiting her grandmother's village during the winter holidays. Behind the house is a sunny kitchen garden filled with spinach, carrots, and marigold flowers. Every morning, Meera waters the tiny saplings with a small green can. Her grandmother says home-grown vegetables taste sweeter because they are grown with patience and care.",
+      qs: [
+        ["When does Meera visit her grandmother's village?","During the winter holidays."],
+        ["Name any two things growing in the kitchen garden.","Spinach, carrots, marigold flowers."],
+        ["Find the opposite of 'huge' from the passage.","tiny / small"],
+        ["Why does Meera use a small green can to water the saplings?","Because it is easy to carry and gentle on young plants."],
+        ["Why do home-grown vegetables taste sweeter according to grandmother?","Because they are grown with patience and care."]
+      ]
+    }
+  ],
+  hindi: [
+    {
+      title: "निम्नलिखित अपठित गद्यांश को पढ़कर प्रश्न 1–5 के उत्तर दीजिए",
+      text: "दादी के घर के पीछे एक छोटा-सा हरा-भरा बगीचा था। उसमें तुलसी, गेंदा और नीम के पौधे लगे थे। हर सुबह कबीर दादी के साथ पौधों में पानी देता था। एक दिन उसने देखा कि सूखी पत्तियाँ मिट्टी पर बिखरी हुई थीं। दादी ने समझाया कि सूखी पत्तियाँ कूड़ा नहीं हैं — वे मिट्टी में मिलकर प्राकृतिक खाद बनती हैं और पौधों को ताक़त देती हैं।",
+      qs: [
+        ["दादी के बगीचे में कौन-से पौधे लगे थे?","तुलसी, गेंदा और नीम।"],
+        ["कबीर हर सुबह किसके साथ पौधों में पानी देता था?","अपनी दादी के साथ।"],
+        ["सूखी पत्तियाँ मिट्टी में मिलकर क्या बनती हैं?","प्राकृतिक खाद।"],
+        ["गद्यांश से 'ताक़त' शब्द का समानार्थी लिखिए।","शक्ति / ऊर्जा।"],
+        ["हमें सूखी पत्तियों को जलाना क्यों नहीं चाहिए?","क्योंकि वे प्राकृतिक खाद बनती हैं और जलाने से प्रदूषण होता है।"]
+      ]
+    },
+    {
+      title: "निम्नलिखित अपठित गद्यांश को पढ़कर प्रश्न 1–5 के उत्तर दीजिए",
+      text: "बरसात के मौसम में चारों ओर हरियाली छा जाती है। नन्ही गौरैया बारिश की बूंदों से बचने के लिए छज्जे के नीचे बने अपने घोंसले में बैठ जाती है। बच्चे कागज़ की नावें बनाकर आँगन में जमा पानी में तैराते हैं। बारिश के पानी को बाल्टी या टैंक में सहेजकर हम गर्मियों में पौधों को सींचने के काम ला सकते हैं।",
+      qs: [
+        ["बरसात के मौसम में चारों ओर क्या छा जाती है?","हरियाली।"],
+        ["नन्ही गौरैया बारिश से बचने कहाँ बैठती है?","छज्जे के नीचे बने अपने घोंसले में।"],
+        ["बच्चे बारिश के पानी में क्या तैराते हैं?","कागज़ की नावें।"],
+        ["गद्यांश में आए 'इकट्ठा करना' का एक शब्द लिखिए।","सहेजना / जमा करना।"],
+        ["बारिश के पानी को सहेजना क्यों ज़रूरी है?","ताकि गर्मियों में पौधों व अन्य कामों में उपयोग हो सके।"]
+      ]
+    }
+  ]
 };
 
 const BANK = {
@@ -260,18 +322,18 @@ const BANK = {
   },
   english: {
     1: [
-      ["Read: 'The sparrow built a warm nest.' Who built the nest?","The sparrow"],
-      ["Write the opposite of 'warm'.","Cold / cool"],
-      ["Write a rhyming word for 'nest'.","Best / rest / test"],
-      ["Pick the noun: 'The happy boy laughed.'","boy"],
-      ["Split into syllables: 'hap-py' → how many syllables?","2"],
-      ["Blend the sounds: /b/ + /a/ + /t/ = ?","bat"],
-      ["Circle the silent letter in 'write'.","w"],
+      ["How many syllables are there in 'afternoon'?","3 (af-ter-noon)"],
+      ["Circle the silent letter in 'know'.","k"],
+      ["Blend the sounds: /k/ + /i/ + /n/ + /d/ = ?","kind"],
+      ["Write a rhyming word for 'gate'.","late / plate / date"],
       ["Write the plural of 'mango'.","mangoes"],
       ["Write the past tense of 'go'.","went"],
       ["Give the synonym of 'tiny'.","small / little"],
       ["Pick the adjective: 'She wore a bright dress.'","bright"],
-      ["Add a suffix (-ful / -less): 'care + ___ = full of care'","careful"]
+      ["Add a suffix (-ful / -less): 'care + ___ = full of care'","careful"],
+      ["Write two words starting with the blend 'gr-'.","green, grow"],
+      ["Split into syllables: 'hap-py' → how many syllables?","2"],
+      ["Write the opposite of 'warm'.","cold / cool"]
     ],
     2: [
       ["Punctuate: 'where is my red bag'","Where is my red bag?"],
@@ -293,23 +355,21 @@ const BANK = {
   },
   hindi: {
     1: [
-      ["पौष्टिक भोजन हमें क्या देता है?","ताकत और ऊर्जा"],
-      ["खाना खाने से पहले हमें क्या करना चाहिए?","साबुन से हाथ धोने चाहिए"],
-      ["'स्वच्छ' शब्द का अर्थ लिखिए।","साफ़-सुथरा"],
-      ["जंक फूड ज़्यादा खाने से क्या होता है?","शरीर कमज़ोर होता है"],
-      ["'रोटी' का बहुवचन लिखिए।","रोटियाँ"],
-      ["विलोम शब्द लिखिए: 'स्वस्थ' × ___","अस्वस्थ / बीमार"],
-      ["सही वर्तनी चुनिए: 'संतुलित / संतूलित'","संतुलित"],
-      ["लिंग बदलिए: 'बच्चा' → ___","बच्ची"],
-      ["संज्ञा पहचानिए: 'मीना फल खाती है।'","मीना, फल"],
-      ["समान तुक वाला शब्द लिखिए: 'पानी' — ___","रानी / कहानी"],
+      ["वचन बदलिए: 'पत्ती' → ___","पत्तियाँ"],
+      ["विलोम शब्द लिखिए: 'सुबह' × ___","शाम"],
+      ["संज्ञा पहचानिए: 'कबीर बगीचे में पानी देता है।'","कबीर, बगीचा, पानी"],
+      ["सही वर्तनी चुनिए: 'प्रकृतिक / प्राकृतिक'","प्राकृतिक"],
+      ["लिंग बदलिए: 'दादी' → ___","दादा"],
       ["'ऊर्जा' शब्द का वाक्य में प्रयोग करें।","भोजन से ऊर्जा मिलती है।"],
       ["दो हरी सब्ज़ियों के नाम लिखिए।","पालक, मटर"],
       ["दो मौसमी फलों के नाम लिखिए।","आम, अमरूद"],
       ["दाल और दूध से शरीर को क्या मिलता है?","प्रोटीन / ताकत"],
       ["भोजन कैसे चबाकर खाना चाहिए?","धीरे-धीरे और अच्छी तरह"],
       ["'दिन' का विलोम लिखिए।","रात"],
-      ["'खुश' का समानार्थी शब्द लिखिए।","प्रसन्न"]
+      ["'खुश' का समानार्थी शब्द लिखिए।","प्रसन्न"],
+      ["समान तुक वाला शब्द लिखिए: 'पानी' — ___","रानी / कहानी"],
+      ["'रोटी' का बहुवचन लिखिए।","रोटियाँ"],
+      ["विशेषण चुनिए: 'नन्ही गौरैया बैठी है।'","नन्ही"]
     ],
     2: [
       ["हमें संतुलित आहार क्यों लेना चाहिए?","स्वस्थ शरीर और तेज़ दिमाग के लिए।"],
@@ -365,6 +425,7 @@ const BANK = {
   }
 };
 
+let activePassage = null;
 function shuffle(arr) {
   const a = arr.slice();
   for (let i = a.length - 1; i > 0; i--) {
@@ -373,7 +434,6 @@ function shuffle(arr) {
   }
   return a;
 }
-
 function syncMeta() {
   document.getElementById('dSchool').textContent = document.getElementById('schoolName').value;
 }
@@ -387,6 +447,7 @@ function buildPaper(doShuffle) {
   const cls = document.getElementById('selClass').value;
   const subj = document.getElementById('selSubj').value;
   const exam = document.getElementById('selExam').value;
+  const diff = document.getElementById('selDiff').value;
   const isPT = (exam === 'pt1' || exam === 'pt2');
   const examTitles = {
     pt1: subj === 'hindi' ? 'आवधिक परीक्षा – 1 (2026-27)' : 'PERIODIC TEST – 1 (2026-27)',
@@ -396,6 +457,7 @@ function buildPaper(doShuffle) {
   };
   const maxM = isPT ? 30 : 40;
   const timeTxt = isPT ? (subj === 'hindi' ? 'समय: 1 घंटा' : 'TIME: 1 Hr') : (subj === 'hindi' ? 'समय: 1½ घंटे' : 'TIME: 1½ Hrs');
+  const diffLabel = { balanced: 'Balanced (30% Easy / 50% Avg / 20% HOTS)', easy: 'Easy (50% Easy / 40% Avg / 10% HOTS)', hard: 'Hard (20% Easy / 40% Avg / 40% HOTS)' }[diff];
 
   document.getElementById('dExam').textContent = examTitles[exam];
   document.getElementById('dSubj').textContent = BLUEPRINTS[subj].label;
@@ -404,18 +466,32 @@ function buildPaper(doShuffle) {
   document.getElementById('dMax').textContent = (subj === 'hindi' ? 'पूर्णांक: ' : 'MAX. MARKS: ') + maxM;
   document.getElementById('totLine').textContent = `Total Marks Obtained: ________ / ${maxM}`;
 
+  // Decide unseen passage naturally for English & Hindi (first load includes passage; Shuffle mixes cleanly)
+  activePassage = null;
+  if (PASSAGES[subj]) {
+    const pList = PASSAGES[subj];
+    const includePassage = doShuffle ? (Math.random() < 0.7) : true;
+    if (includePassage) activePassage = pList[Math.floor(Math.random() * pList.length)];
+  }
+
   const bp = BLUEPRINTS[subj][exam] || BLUEPRINTS[subj][isPT ? 'pt' : 'te'];
   const qs = [];
-  bp.secs.forEach(([sec, m, cnt, comps]) => {
+  bp.secs.forEach(([sec, m, cnt, comps], sIdx) => {
     const pool = doShuffle ? shuffle(BANK[subj][m]) : BANK[subj][m];
+    let pCursor = 0;
     for (let i = 0; i < cnt; i++) {
-      const [q, a] = pool[i % pool.length];
+      let q, a;
+      if (sIdx === 0 && activePassage && i < activePassage.qs.length) {
+        [q, a] = activePassage.qs[i];
+      } else {
+        [q, a] = pool[pCursor % pool.length];
+        pCursor++;
+      }
       const comp = comps[i];
       qs.push({ sec, m, cg: comp.split('.')[0], c: comp, q, a });
     }
   });
 
-  // Score grid (exact KVS competency box)
   const qH = qs.map((_, i) => `<th>${i+1}</th>`).join('');
   const cgH = qs.map(x => `<td>${x.cg}</td>`).join('');
   const cH = qs.map(x => `<td>${x.c}</td>`).join('');
@@ -430,36 +506,104 @@ function buildPaper(doShuffle) {
       <tr><td class="lbl">Marks Obt.</td>${oH}</tr>
     </table>`;
 
-  document.getElementById('kvsNote').innerHTML = `<b>📋 KVS 2026–27 Blueprint Active:</b> ${qs.length} Questions · ${maxM} Marks · At least <b>50% CCT</b> (Creative &amp; Critical Thinking) questions recommended. <b>Internal Assessment (outside this paper):</b> MDP 20 · SEA 5 · Notebook 5 · Oral/Communication 20 · PT (reduced) 10.`;
+  document.getElementById('kvsNote').innerHTML = `<b>📋 KVS 2026–27 Blueprint Active:</b> ${qs.length} Questions · ${maxM} Marks · Difficulty: <b>${diffLabel}</b> · At least <b>50% CCT</b> questions recommended. <b>Internal Assessment:</b> MDP 20 · SEA 5 · Notebook 5 · Oral/Comm 20 · PT (reduced) 10.`;
 
   document.getElementById('instrUl').innerHTML = `
     <li>This question paper has <b>${qs.length} questions</b>. All questions are compulsory.</li>
     <li>Marks are given against each question. At least 50% questions are CCT-based.</li>
     <li>Write neat and clear answers.</li>`;
 
-  let qHtml = '';
-  let lastSec = '';
+  // Render Section A (with optional natural Unseen Passage box) + B + C
+  const groups = [];
   qs.forEach((x, idx) => {
-    if (x.sec !== lastSec) {
-      lastSec = x.sec;
-      const sc = qs.filter(z => z.sec === lastSec);
-      const tot = sc.reduce((s, z) => s + z.m, 0);
-      const lbl = x.m === 1 ? 'Very Short Answer' : (x.m === 2 ? 'Short Answer' : 'Long Answer');
-      qHtml += `<tr><th colspan="3">SECTION ${lastSec} – ${lbl} (${x.m} × ${sc.length} = ${tot} marks)</th></tr>`;
-    }
-    const lines = x.m === 1 ? 1 : (x.m === 2 ? 2 : 4);
-    qHtml += `<tr><td class="qno">Q${idx+1}.</td><td>${x.q}${'<div class="line"></div>'.repeat(lines)}</td><td class="qmk">${x.m}</td></tr>`;
+    let g = groups.find(z => z.sec === x.sec);
+    if (!g) { g = { sec: x.sec, m: x.m, items: [] }; groups.push(g); }
+    g.items.push({ ...x, num: idx + 1 });
   });
-  document.getElementById('qTbl').innerHTML = qHtml;
 
-  document.getElementById('ansKey').innerHTML = qs.map((x, i) => `<div style="font-size:12px;margin:3px 0"><b>Q${i+1}.</b> ${x.a}</div>`).join('');
+  let bodyHtml = '';
+  groups.forEach((g, gi) => {
+    const tot = g.items.reduce((s, z) => s + z.m, 0);
+    const lbl = g.m === 1 ? 'Very Short Answer' : (g.m === 2 ? 'Short Answer' : 'Long Answer');
+    const qPrefix = subj === 'hindi' ? 'प्र.' : 'Q';
+    bodyHtml += `<table class="p-q" style="margin-top:${gi===0?'0':'6px'}"><tr><th colspan="3">SECTION ${g.sec} – ${lbl} (${g.m} × ${g.items.length} = ${tot} marks)</th></tr></table>`;
+    if (gi === 0 && activePassage) {
+      bodyHtml += `<div class="passage-box"><div class="passage-lbl">📖 ${activePassage.title}</div><div>${activePassage.text}</div></div>`;
+    }
+    bodyHtml += `<table class="p-q" style="margin-top:0">${g.items.map(z => `<tr><td class="qno">${qPrefix}${z.num}.</td><td>${z.q}${'<div class="line"></div>'.repeat(z.m===1?1:(z.m===2?2:4))}</td><td class="qmk">${z.m}</td></tr>`).join('')}</table>`;
+  });
+  document.getElementById('paperBody').innerHTML = bodyHtml;
+
+  document.getElementById('ansKey').innerHTML = qs.map((x, i) => `<div style="font-size:12px;margin:3px 0"><b>${subj==='hindi'?'प्र.':'Q'}${i+1}.</b> ${x.a}</div>`).join('');
   document.getElementById('bpTbl').innerHTML = `<tr><th>Q</th><th>Section</th><th>Marks</th><th>CG</th><th>Competency</th></tr>` +
     qs.map((x, i) => `<tr><td align="center">${i+1}</td><td align="center">${x.sec}</td><td align="center">${x.m}</td><td align="center">CG-${x.cg}</td><td>C-${x.c}</td></tr>`).join('');
 }
 
 function downloadWord() {
-  const html = '<html><head><meta charset="utf-8"><style>table{border-collapse:collapse;width:100%}td,th{border:1px solid #000;padding:4px}</style></head><body>' + document.getElementById('paperSheet').innerHTML + '</body></html>';
-  const blob = new Blob([html], { type: 'application/msword' });
+  const school = document.getElementById('dSchool').textContent;
+  const exam = document.getElementById('dExam').textContent;
+  const subj = document.getElementById('dSubj').textContent;
+  const cls = document.getElementById('dCls').textContent;
+  const time = document.getElementById('dTime').textContent;
+  const max = document.getElementById('dMax').textContent;
+  const showLogos = document.getElementById('logoChk').checked;
+  const kvsSrc = document.getElementById('logoLeft').src;
+  const pmSrc = document.getElementById('logoRight').src;
+  const totLine = document.getElementById('totLine').textContent;
+  const instrHtml = document.getElementById('instrUl').innerHTML;
+  const scoreTable = document.getElementById('scoreWrap').innerHTML;
+  const bodyContent = document.getElementById('paperBody').innerHTML;
+  const tcVisible = document.getElementById('teacherCopy').classList.contains('show');
+  const tcHtml = tcVisible ? `<br clear="all" style="page-break-before:always"/>` + document.getElementById('teacherCopy').innerHTML : '';
+
+  const leftCell = showLogos ? `<td width="15%" align="center" style="border:none;vertical-align:middle;"><img src="${kvsSrc}" width="64" height="64" style="width:64px;height:64px;"/></td>` : `<td width="15%" style="border:none;"></td>`;
+  const rightCell = showLogos ? `<td width="15%" align="center" style="border:none;vertical-align:middle;"><img src="${pmSrc}" width="64" height="64" style="width:64px;height:64px;"/></td>` : `<td width="15%" style="border:none;"></td>`;
+
+  const docHtml = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">
+<head><meta charset="utf-8">
+<style>
+  @page { size: A4 portrait; margin: 12mm 10mm; }
+  body { font-family: Georgia, 'Times New Roman', serif; color: #000; font-size: 10.5pt; }
+  table { border-collapse: collapse; width: 100%; }
+  .hdr td { border: none; padding: 2px; }
+  .info td { border: 1px solid #000; padding: 4px 6px; font-weight: bold; font-size: 9.5pt; }
+  .p-score th, .p-score td { border: 1px solid #000; padding: 2px 1px; text-align: center; font-size: 7.5pt; }
+  .passage-box { border: 1.5px solid #0f2942; background: #f8fafc; padding: 8px 10px; margin: 6px 0; font-size: 10pt; }
+  .passage-lbl { font-weight: bold; font-size: 9pt; color: #0f2942; margin-bottom: 3px; }
+  .p-q th { background: #f3f4f6; border: 1px solid #000; padding: 5px; font-size: 10pt; text-align: center; }
+  .p-q td { border: 1px solid #000; padding: 6px 7px; vertical-align: top; font-size: 10pt; }
+  .qno { width: 8%; text-align: center; font-weight: bold; }
+  .qmk { width: 8%; text-align: center; font-weight: bold; }
+  .line { border-bottom: 1px dashed #666; height: 15px; }
+  .p-bp th, .p-bp td { border: 1px solid #444; padding: 4px; font-size: 9pt; }
+</style></head>
+<body>
+  <table class="hdr" width="100%" style="border-bottom:2px solid #000;margin-bottom:6px;">
+    <tr>
+      ${leftCell}
+      <td width="70%" align="center" style="border:none;vertical-align:middle;line-height:1.35;">
+        <div style="font-size:13pt;font-weight:bold;">${school}</div>
+        <div style="font-size:11pt;font-weight:bold;">${exam}</div>
+        <div style="font-size:9.5pt;font-weight:bold;margin-top:2px;">${subj} &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ${cls}</div>
+        <div style="font-size:9.5pt;font-weight:bold;">${time} &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ${max}</div>
+      </td>
+      ${rightCell}
+    </tr>
+  </table>
+  <table class="info" width="100%" border="1" cellspacing="0" cellpadding="4">
+    <tr><td width="58%">NAME: ___________________________</td><td width="42%">ROLL NO.: _____________</td></tr>
+    <tr><td>SECTION: ___________</td><td>DATE: ____ / ____ / 2026</td></tr>
+    <tr><td>INVIGILATOR SIGN: _______________</td><td>EXAMINER SIGN: _______________</td></tr>
+  </table>
+  <div style="margin-top:6px;">${scoreTable}</div>
+  <div style="font-weight:bold;font-size:10pt;margin:6px 0 3px;">${totLine}</div>
+  <div style="font-size:9.5pt;margin-bottom:8px;"><b>General Instructions:</b><ul style="margin:2px 0 0 18px;">${instrHtml}</ul></div>
+  ${bodyContent}
+  <p align="center" style="font-weight:bold;margin-top:12px;">* ALL THE BEST *</p>
+  ${tcHtml}
+</body></html>`;
+
+  const blob = new Blob(['\ufeff', docHtml], { type: 'application/msword' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
   a.download = `AB-GyanSetu-${document.getElementById('selSubj').value}-${document.getElementById('selExam').value}.doc`;
