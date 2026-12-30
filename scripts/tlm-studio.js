@@ -639,10 +639,8 @@
     }
     const imgEl = $('tlmVisualImg');
     const absSrc = (imgEl && imgEl.src) ? imgEl.src : new URL(rawSrc, location.href).href;
-    const isLandscape = imgEl && imgEl.naturalWidth > 0 && imgEl.naturalHeight > 0
-      ? (imgEl.naturalWidth >= imgEl.naturalHeight * 1.1)
-      : false;
-    const pageOrient = isLandscape ? 'landscape' : 'portrait';
+    const isLandscape = true;
+    const pageOrient = 'landscape';
     const win = window.open('', '_blank', 'width=1024,height=760');
     if (!win) {
       alert('Please allow pop-ups to print the full A4 poster.');
@@ -650,24 +648,26 @@
     }
     win.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>${esc(t.chapter_title)} — Full A4 TLM Poster</title>
     <style>
-      @page{size:A4 ${pageOrient};margin:6mm}
+      @page{size:A4 ${pageOrient};margin:3mm}
       *{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
       html,body{margin:0;padding:0;height:100%;background:#fff;color:#0f172a;font-family:Arial,sans-serif}
-      .poster-wrap{display:flex;flex-direction:column;height:100vh;width:100%;border:2px solid #0f172a;border-radius:8px;padding:6px 10px}
-      .poster-bar{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:700;border-bottom:1.5px solid #cbd5e1;padding-bottom:4px;margin-bottom:6px;flex-shrink:0}
-      .poster-body{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
-      .poster-body img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block}
-      .poster-foot{display:flex;justify-content:space-between;font-size:11px;color:#334155;border-top:1px solid #e2e8f0;padding-top:4px;margin-top:6px;flex-shrink:0}
-      .poster-actions{display:flex;gap:8px;justify-content:center;padding:8px;background:#f1f5f9;border-bottom:1px solid #cbd5e1}
-      .poster-actions button{background:#0f172a;color:#fff;border:none;border-radius:6px;padding:8px 16px;font-weight:700;cursor:pointer;font-size:13px}
+      .poster-wrap{display:flex;flex-direction:column;height:100vh;width:100%;border:1.5px solid #0f172a;border-radius:4px;padding:3px 5px}
+      .poster-bar{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:700;border-bottom:1px solid #cbd5e1;padding-bottom:3px;margin-bottom:3px;flex-shrink:0}
+      .poster-body{flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center;overflow:hidden}
+      .poster-body img{width:100%;height:100%;object-fit:contain;display:block}
+      body.fill-cover .poster-body img{object-fit:cover}
+      .poster-foot{display:flex;justify-content:space-between;font-size:10.5px;color:#334155;border-top:1px solid #e2e8f0;padding-top:3px;margin-top:3px;flex-shrink:0}
+      .poster-actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:8px;background:#f1f5f9;border-bottom:1px solid #cbd5e1}
+      .poster-actions button{background:#0f172a;color:#fff;border:none;border-radius:6px;padding:8px 14px;font-weight:700;cursor:pointer;font-size:13px}
       .poster-actions button.alt{background:#fff;color:#0f172a;border:1px solid #94a3b8}
       @media print{
         .poster-actions{display:none!important}
-        .poster-wrap{height:${isLandscape ? '196mm' : '283mm'};border:1.5px solid #0f172a}
+        .poster-wrap{height:${isLandscape ? '202mm' : '289mm'};border:1.5px solid #0f172a}
       }
     </style></head><body>
     <div class="poster-actions">
       <button type="button" onclick="window.print()">🖨 Print Full A4 (${pageOrient})</button>
+      <button type="button" class="alt" onclick="document.body.classList.toggle('fill-cover');this.textContent=document.body.classList.contains('fill-cover')?'↔ Fit Full Image':'⛶ Edge-to-Edge Crop'">⛶ Edge-to-Edge Crop</button>
       <button type="button" class="alt" onclick="window.close()">✕ Close</button>
     </div>
     <div class="poster-wrap">
