@@ -491,7 +491,7 @@
             <span class="tlm-tag">Class ${esc(t.class_no)} · ${esc(t.subject)}${t.book_name ? ' (' + esc(t.book_name) + ')' : ''}</span>
             <h2>Ch. ${esc(t.chapter_no)}: ${esc(t.chapter_title)}</h2>
           </div>
-          <button id="tlmPrintSheetBtn" type="button" class="nn-btn gold">🖨 Print A4 Cut-Out Sheet</button>
+          <button id="tlmPrintSheetBtn" type="button" class="nn-btn gold">🖨 Print Full-Size A4 Sheet</button>
         </div>
 
         ${(() => {
@@ -499,12 +499,18 @@
           if (!imgSrc) return '';
           return `
         <div class="tlm-sec-card" id="tlmVisualCard">
-          <div class="tlm-sec-top"><h3>🖼 Visual Guide — How It Looks When Made</h3><span class="tlm-pill green">Step-by-Step Idea</span></div>
+          <div class="tlm-sec-top">
+            <h3>🖼 Visual Guide — Full A4 Poster</h3>
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+              <button id="tlmPrintImgBtn" type="button" class="nn-btn gold" style="padding:7px 12px;font-size:13px;">🖨 Print Full A4 Image</button>
+              <span class="tlm-pill green">Step-by-Step Idea</span>
+            </div>
+          </div>
           <div style="background:#ffffff;border:1px solid #cbd5e1;border-radius:10px;padding:10px;text-align:center;">
             <a href="${esc(imgSrc)}" target="_blank" rel="noopener" title="Tap to open full-size image">
-              <img src="${esc(imgSrc)}" alt="DIY TLM Visual Guide for ${esc(t.chapter_title)}" style="width:100%;max-width:760px;height:auto;border-radius:8px;display:block;margin:0 auto;" onerror="this.closest('#tlmVisualCard').style.display='none';">
+              <img id="tlmVisualImg" src="${esc(imgSrc)}" alt="DIY TLM Visual Guide for ${esc(t.chapter_title)}" style="width:100%;max-width:100%;height:auto;border-radius:8px;display:block;margin:0 auto;" onerror="this.closest('#tlmVisualCard').style.display='none';">
             </a>
-            <div style="font-size:12px;color:#475569;margin-top:6px;">Tap the image to zoom in or save for reference while crafting this TLM.</div>
+            <div style="font-size:12px;color:#475569;margin-top:6px;">Tap the image to zoom/save, or press <b>Print Full A4 Image</b> to print a classroom-size poster.</div>
           </div>
         </div>`;
         })()}
@@ -574,6 +580,7 @@
       `;
       out.hidden = false;
       $('tlmPrintSheetBtn')?.addEventListener('click', printSheet);
+      $('tlmPrintImgBtn')?.addEventListener('click', printImagePoster);
       const lt = LIVE_TOOLS[`${t.class_no}|${t.subject}|${t.chapter_no}`];
       if (lt && $('tlmLiveCard')) {
         let fi = 0, si = 0, ok = 0, tot = 0;
@@ -619,6 +626,74 @@
     if ($('tlmPrintTopBtn')) $('tlmPrintTopBtn').hidden = false;
   }
 
+  function printImagePoster() {
+    if (!currentTlm) {
+      showTlm();
+      if (!currentTlm) return;
+    }
+    const t = currentTlm;
+    const rawSrc = t.image_url || TLM_IMAGE_MAP[`${t.class_no}|${t.subject}|${t.chapter_no}`] || '';
+    if (!rawSrc) {
+      alert('No visual guide image is available for this chapter.');
+      return;
+    }
+    const imgEl = $('tlmVisualImg');
+    const absSrc = (imgEl && imgEl.src) ? imgEl.src : new URL(rawSrc, location.href).href;
+    const isLandscape = imgEl && imgEl.naturalWidth > 0 && imgEl.naturalHeight > 0
+      ? (imgEl.naturalWidth >= imgEl.naturalHeight * 1.1)
+      : false;
+    const pageOrient = isLandscape ? 'landscape' : 'portrait';
+    const win = window.open('', '_blank', 'width=1024,height=760');
+    if (!win) {
+      alert('Please allow pop-ups to print the full A4 poster.');
+      return;
+    }
+    win.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>${esc(t.chapter_title)} — Full A4 TLM Poster</title>
+    <style>
+      @page{size:A4 ${pageOrient};margin:6mm}
+      *{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+      html,body{margin:0;padding:0;height:100%;background:#fff;color:#0f172a;font-family:Arial,sans-serif}
+      .poster-wrap{display:flex;flex-direction:column;height:100vh;width:100%;border:2px solid #0f172a;border-radius:8px;padding:6px 10px}
+      .poster-bar{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:700;border-bottom:1.5px solid #cbd5e1;padding-bottom:4px;margin-bottom:6px;flex-shrink:0}
+      .poster-body{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+      .poster-body img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block}
+      .poster-foot{display:flex;justify-content:space-between;font-size:11px;color:#334155;border-top:1px solid #e2e8f0;padding-top:4px;margin-top:6px;flex-shrink:0}
+      .poster-actions{display:flex;gap:8px;justify-content:center;padding:8px;background:#f1f5f9;border-bottom:1px solid #cbd5e1}
+      .poster-actions button{background:#0f172a;color:#fff;border:none;border-radius:6px;padding:8px 16px;font-weight:700;cursor:pointer;font-size:13px}
+      .poster-actions button.alt{background:#fff;color:#0f172a;border:1px solid #94a3b8}
+      @media print{
+        .poster-actions{display:none!important}
+        .poster-wrap{height:${isLandscape ? '196mm' : '283mm'};border:1.5px solid #0f172a}
+      }
+    </style></head><body>
+    <div class="poster-actions">
+      <button type="button" onclick="window.print()">🖨 Print Full A4 (${pageOrient})</button>
+      <button type="button" class="alt" onclick="window.close()">✕ Close</button>
+    </div>
+    <div class="poster-wrap">
+      <div class="poster-bar">
+        <span>AB GYANSETU · Class ${esc(t.class_no)} ${esc(t.subject)} Ch. ${esc(t.chapter_no)}: ${esc(t.chapter_title)}</span>
+        <span>${esc(t.diy_title || t.printable_title)}</span>
+      </div>
+      <div class="poster-body">
+        <img id="pImg" src="${esc(absSrc)}" alt="${esc(t.chapter_title)} TLM Poster">
+      </div>
+      <div class="poster-foot">
+        <span><b>Classroom Visual Poster</b> · Print on A4 (${pageOrient}) for wall/board display</span>
+        <span>Prepared by ABHISHEK PRAJAPATI</span>
+      </div>
+    </div>
+    <script>
+      const im = document.getElementById('pImg');
+      const go = () => setTimeout(() => window.print(), 300);
+      if (im && im.complete) go();
+      else if (im) { im.onload = go; im.onerror = go; }
+      else go();
+    </script>
+    </body></html>`);
+    win.document.close();
+  }
+
   function printSheet() {
     if (!currentTlm) {
       showTlm();
@@ -632,24 +707,29 @@
     }
     win.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>${esc(t.printable_title)}</title>
     <style>
-      @page{size:A4 portrait;margin:10mm}
-      *{box-sizing:border-box}
-      body{font-family:Arial,sans-serif;margin:0;color:#0f172a;background:#fff}
-      .tlm-sheet{border:2px dashed #1e293b;border-radius:10px;padding:16px}
-      .tlm-sheet-bar{display:flex;justify-content:space-between;font-size:12px;border-bottom:1px solid #cbd5e1;padding-bottom:8px;margin-bottom:12px}
-      .tlm-sheet-foot{display:flex;justify-content:space-between;font-size:11px;color:#334155;margin-top:12px;border-top:1px solid #e2e8f0;padding-top:8px}
-      .tlm-strip-row{display:flex;width:100%;margin-bottom:10px;border:1.5px dashed #1e293b;border-radius:6px;overflow:hidden}
-      .tlm-strip-cell{flex:1;text-align:center;padding:16px 4px;font-weight:800;font-size:15px;border-right:1.5px dashed #1e293b}
+      @page{size:A4 portrait;margin:8mm}
+      *{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+      html,body{margin:0;padding:0;font-family:Arial,sans-serif;color:#0f172a;background:#fff}
+      .tlm-sheet{display:flex;flex-direction:column;justify-content:space-between;min-height:278mm;border:2.5px dashed #0f172a;border-radius:10px;padding:14px 16px}
+      .tlm-sheet-bar{display:flex;justify-content:space-between;align-items:center;font-size:13.5px;border-bottom:2px solid #cbd5e1;padding-bottom:8px;margin-bottom:14px;flex-shrink:0}
+      .tlm-sheet-body{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0}
+      .tlm-sheet-foot{display:flex;justify-content:space-between;font-size:12px;color:#334155;margin-top:14px;border-top:1.5px solid #e2e8f0;padding-top:8px;flex-shrink:0}
+      .tlm-strip-row{display:flex;width:100%;margin-bottom:14px;border:2.5px dashed #0f172a;border-radius:8px;overflow:hidden;flex:1;align-items:stretch}
+      .tlm-strip-cell{flex:1;display:flex;align-items:center;justify-content:center;text-align:center;padding:26px 8px;font-weight:800;font-size:21px;border-right:2.5px dashed #0f172a}
       .tlm-strip-cell:last-child{border-right:none}
-      .tlm-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-      .tlm-card{border:2px dashed #1e293b;border-radius:8px;padding:18px 12px;text-align:center;page-break-inside:avoid}
-      .tlm-card b{display:block;font-size:20px;margin-bottom:4px}
-      .tlm-card span{font-size:12.5px;color:#334155}
+      .tlm-grid-2{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:14px;flex:1;align-items:stretch}
+      .tlm-card{display:flex;flex-direction:column;align-items:center;justify-content:center;border:2.5px dashed #0f172a;border-radius:12px;padding:28px 18px;text-align:center;page-break-inside:avoid;break-inside:avoid}
+      .tlm-card b{display:block;font-size:30px;line-height:1.2;margin-bottom:10px}
+      .tlm-card span{font-size:16.5px;line-height:1.35;color:#1e293b;font-weight:600}
+      /* Auto-upscale legacy Hindi/inline single-box printable blocks to full A4 classroom poster */
+      .tlm-sheet-body > div[style*="border"]{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:36px 28px!important;border-width:3px!important;border-radius:14px!important;background:#f8fafc}
+      .tlm-sheet-body h4{font-size:32px!important;margin:0 0 22px!important;color:#0f172a!important;line-height:1.25!important}
+      .tlm-sheet-body p{font-size:25px!important;line-height:1.75!important;margin:0!important;font-weight:700!important;color:#1e293b!important}
       .c-blue{background:#dbeafe}.c-green{background:#dcfce7}.c-amber{background:#fef3c7}.c-rose{background:#ffe4e6}.c-violet{background:#ede9fe}.c-orange{background:#ffedd5}.c-slate{background:#f1f5f9}
     </style></head><body>
     <div class="tlm-sheet">
       <div class="tlm-sheet-bar"><strong>AB GYANSETU · ${esc(t.printable_title)} (Class ${esc(t.class_no)} ${esc(t.subject)} Ch. ${esc(t.chapter_no)})</strong><span>✂ Cut along dashed lines</span></div>
-      ${t.printable_html || ''}
+      <div class="tlm-sheet-body">${t.printable_html || ''}</div>
       <div class="tlm-sheet-foot"><span><b>Classroom Tip:</b> ${esc(t.printable_tip || '')}</span><span>Prepared by ABHISHEK PRAJAPATI</span></div>
     </div>
     <script>window.onload=()=>setTimeout(()=>window.print(),250);</script>
