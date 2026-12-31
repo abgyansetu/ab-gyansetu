@@ -1193,7 +1193,7 @@
       .hg-qa-ans{margin-top:7px;padding:8px 10px;background:#ecfdf5;border-left:4px solid #16a34a;border-radius:6px;color:#14532d;font-weight:600}
       .hg-btn-dark{background:#0f2947;color:#fff;border:0;border-radius:999px;padding:8px 15px;font-weight:700;cursor:pointer;font-size:12.5px}
       .hg-btn-print{background:#b45309;color:#fff;border:0;border-radius:999px;padding:9px 16px;font-weight:800;cursor:pointer;font-size:13px}
-      .hg-ws{border:2px solid #0f2947;border-radius:10px;padding:16px;background:#fff;font-size:13.5px;line-height:1.65;margin-top:10px}
+      .hg-ws{position:relative;overflow:hidden;border:2px solid #0f2947;border-radius:10px;padding:16px;background:#fff;font-size:13.5px;line-height:1.65;margin-top:10px}.hg-ws::before{content:"AB GyanSetu";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-30deg);font-size:clamp(34px,7vw,54px);font-weight:900;letter-spacing:3px;color:rgba(15,41,71,.055);white-space:nowrap;pointer-events:none;z-index:0}.hg-ws>*{position:relative;z-index:1}
       .hg-ws-top{text-align:center;border-bottom:2px solid #0f2947;padding-bottom:7px;margin-bottom:10px}
       .hg-ws-top h3{margin:0;color:#0f2947;font-size:17px}
       .hg-ws-meta{display:grid;grid-template-columns:2fr 1fr 1fr;gap:8px;border:1px solid #64748b;padding:7px 10px;border-radius:6px;margin-bottom:10px;font-size:12px}
@@ -1212,23 +1212,43 @@
     const secHtml = topic.ws.sections.map(s => `
       <div class="sec"><h4>${s.head}</h4><ol>${s.items.map(i => `<li>${i}</li>`).join('')}</ol></div>
     `).join('');
+    const wmText = 'AB GyanSetu  •  Prepared by ABHISHEK PRAJAPATI  •  ';
+    const wmLine = wmText.repeat(6);
     w.document.write(`<!doctype html><html lang="hi"><head><meta charset="utf-8"><title>${topic.ws.title}</title>
     <style>
-      @page{size:A4 portrait;margin:10mm}
+      @page{size:A4 portrait;margin:6mm}
       *{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-      body{font-family:"Noto Sans Devanagari",Arial,sans-serif;margin:0;color:#0f172a;font-size:13.5px;line-height:1.65}
-      .sheet{border:2px solid #0f2947;border-radius:10px;padding:18px;min-height:272mm;display:flex;flex-direction:column;justify-content:space-between}
-      .top{text-align:center;border-bottom:2px solid #0f2947;padding-bottom:8px;margin-bottom:12px}
-      .top h2{margin:0;font-size:20px;color:#0f2947}.top p{margin:3px 0 0;font-size:12.5px}
-      .meta{display:flex;justify-content:space-between;border:1px solid #475569;padding:8px 12px;border-radius:6px;margin-bottom:14px;font-size:13px}
-      .sec{margin-bottom:14px}.sec h4{margin:0 0 6px;font-size:14px;color:#7c2d12;background:#fef3c7;padding:4px 10px;border-radius:4px;display:inline-block}
-      ol{margin:4px 0 0;padding-left:22px}li{margin-bottom:6px}
-      .foot{display:flex;justify-content:space-between;border-top:1px solid #cbd5e1;padding-top:8px;font-size:11.5px;color:#334155}
+      html,body{margin:0;padding:0;background:#fff;font-family:"Noto Sans Devanagari",Arial,sans-serif;color:#0f172a;font-size:11.8px;line-height:1.45}
+      /* Fixed 4-sided branded watermark frame repeated on every printed page */
+      .wm-frame{position:fixed;inset:0;pointer-events:none;z-index:0;border:2px solid #0f2947;border-radius:8px;overflow:hidden}
+      .wm-frame::after{content:"";position:absolute;inset:4.8mm;border:1px dashed #d97706;border-radius:5px}
+      .wm-edge{position:absolute;font-size:6.8px;font-weight:800;letter-spacing:.9px;color:rgba(15,41,71,.36);white-space:nowrap;text-transform:uppercase}
+      .wm-top{top:1.1mm;left:6mm;right:6mm;text-align:center;overflow:hidden}
+      .wm-bot{bottom:1.1mm;left:6mm;right:6mm;text-align:center;overflow:hidden}
+      .wm-left{left:2.4mm;top:50%;transform:translate(-50%,-50%) rotate(-90deg);transform-origin:center;width:270mm;text-align:center;overflow:hidden}
+      .wm-right{right:2.4mm;top:50%;transform:translate(50%,-50%) rotate(90deg);transform-origin:center;width:270mm;text-align:center;overflow:hidden}
+      /* Sheet content sits safely inside the watermark frame */
+      .sheet{position:relative;z-index:1;padding:9mm 10mm 8.5mm;min-height:282mm;display:flex;flex-direction:column;justify-content:space-between}
+      .top{text-align:center;border-bottom:2px solid #0f2947;padding-bottom:5px;margin-bottom:8px}
+      .top h2{margin:0;font-size:18px;color:#0f2947}
+      .top p{margin:2px 0 0;font-size:11.5px;color:#334155}
+      .meta{display:flex;justify-content:space-between;gap:8px;border:1px solid #475569;padding:5px 10px;border-radius:5px;margin-bottom:10px;font-size:11.5px;background:#fff}
+      .sec{margin-bottom:9px;break-inside:avoid;page-break-inside:avoid}
+      .sec h4{margin:0 0 3px;font-size:12px;color:#7c2d12;background:#fef3c7;padding:2.5px 9px;border-radius:4px;display:inline-block;border-left:3px solid #d97706}
+      ol{margin:2px 0 0;padding-left:20px}
+      li{margin-bottom:3.2px}
+      .foot{display:flex;justify-content:space-between;border-top:1px solid #cbd5e1;padding-top:5px;margin-top:6px;font-size:10.5px;color:#334155;font-weight:700}
     </style></head><body>
+    <div class="wm-frame" aria-hidden="true">
+      <div class="wm-edge wm-top">${wmLine}</div>
+      <div class="wm-edge wm-bot">${wmLine}</div>
+      <div class="wm-edge wm-left">${wmLine}</div>
+      <div class="wm-edge wm-right">${wmLine}</div>
+    </div>
     <div class="sheet">
       <div>
         <div class="top"><h2>AB GyanSetu · हिंदी व्याकरण कार्यपत्रक</h2><p>कक्षा ${cls} · विषय: ${topic.ws.title} &nbsp;|&nbsp; कुल अंक: ${topic.ws.marks}</p></div>
-        <div class="meta"><span><b>नाम:</b> _______________________</span><span><b>अनुक्रमांक:</b> ______</span><span><b>दिनांक:</b> __________</span></div>
+        <div class="meta"><span><b>नाम:</b> _____________________</span><span><b>अनुक्रमांक:</b> ______</span><span><b>दिनांक:</b> __________</span></div>
         ${secHtml}
       </div>
       <div class="foot"><span>AB GyanSetu · अभ्यास कार्यपत्रक</span><span>Prepared by ABHISHEK PRAJAPATI</span></div>
