@@ -253,15 +253,54 @@
         btn.id = 'gs-auto-ps-link';
         btn.href = 'paper-setter.html';
         btn.className = 'gs-ps-btn';
-        btn.textContent = '📝 Open Paper Setter →';
+        btn.textContent = '📝 KVS Paper Studio →';
         btn.addEventListener('click', (e) => { e.stopPropagation(); });
         host.insertAdjacentElement('afterend', btn);
         return;
       }
     }
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', injectPaperSetterLink);
-  else injectPaperSetterLink();
-  setTimeout(injectPaperSetterLink, 600);
-  setTimeout(injectPaperSetterLink, 1800);
+
+  function injectTopPaperStudioStrip() {
+    if (!document.getElementById('gs-ps-strip-style')) {
+      const st = document.createElement('style');
+      st.id = 'gs-ps-strip-style';
+      st.textContent = `
+        .gs-ps-strip{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 14px;background:linear-gradient(90deg,#0b2e59,#0f5288);color:#fff;border-bottom:2px solid #f5c34a;text-decoration:none;font-family:inherit;line-height:1.25}
+        .gs-ps-strip:hover{filter:brightness(1.06)}
+        .gs-ps-strip-left{display:flex;align-items:center;gap:8px;min-width:0}
+        .gs-ps-strip-new{background:#f5c34a;color:#082f59;font-size:9px;font-weight:900;padding:2px 6px;border-radius:4px;letter-spacing:.4px;flex-shrink:0}
+        .gs-ps-strip-copy{display:flex;flex-direction:column;min-width:0}
+        .gs-ps-strip-copy b{font-size:13px;font-weight:800;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+        .gs-ps-strip-copy small{font-size:10.5px;color:#dbeafe;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+        .gs-ps-strip-btn{background:#f5c34a;color:#082f59;font-size:11.5px;font-weight:900;padding:5px 12px;border-radius:999px;white-space:nowrap;flex-shrink:0}
+        @media(max-width:620px){
+          .gs-ps-strip{padding:6px 11px;gap:8px}
+          .gs-ps-strip-copy b{font-size:12px}
+          .gs-ps-strip-copy small{font-size:9.5px}
+          .gs-ps-strip-btn{font-size:10.5px;padding:4px 10px}
+          .ab-v2-category .ab-v2-card-copy b{padding-right:42px}
+        }
+      `;
+      document.head.appendChild(st);
+    }
+    if (document.getElementById('gs-kvs-ps-strip')) return;
+    const nav = document.querySelector('nav.hub-nav.ab-main-nav') || document.querySelector('nav.hub-nav');
+    if (!nav) return;
+    const strip = document.createElement('a');
+    strip.id = 'gs-kvs-ps-strip';
+    strip.className = 'gs-ps-strip';
+    strip.href = 'paper-setter.html';
+    strip.innerHTML = '<span class="gs-ps-strip-left"><span class="gs-ps-strip-new">NEW</span><span class="gs-ps-strip-copy"><b>📝 KVS Paper Studio</b><small>PT-1, PT-2 &amp; SEE Papers + Blueprint (.docx)</small></span></span><span class="gs-ps-strip-btn">Open →</span>';
+    nav.insertAdjacentElement('afterend', strip);
+  }
+
+  function runInjectors() {
+    injectPaperSetterLink();
+    injectTopPaperStudioStrip();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', runInjectors);
+  else runInjectors();
+  setTimeout(runInjectors, 600);
+  setTimeout(runInjectors, 1800);
 })();
