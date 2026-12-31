@@ -699,6 +699,8 @@
       .hg-lang-bar{display:flex;gap:8px;background:#fff;padding:6px;border-radius:14px;border:1.5px solid #cbd5e1;margin:0 0 16px;box-shadow:0 4px 12px rgba(11,46,89,.06)}
       .hg-lang-btn{flex:1;border:0;border-radius:10px;padding:11px 12px;font-size:14px;font-weight:800;cursor:pointer;background:transparent;color:#334155;transition:.18s}
       .hg-lang-btn.active{background:linear-gradient(90deg,#08325c,#0d5b96);color:#fff;box-shadow:0 4px 12px rgba(8,50,92,.2)}
+      #hgBtnHi.active{background:linear-gradient(90deg,#b45309,#d97706)!important;color:#fff!important;box-shadow:0 4px 12px rgba(180,83,9,.28)!important}
+      .hg-eng-hidden{display:none!important}
       #hgRoot{font-family:"Noto Sans Devanagari","Segoe UI",Roboto,Arial,sans-serif;color:#122b44}
       .hg-hero{background:linear-gradient(125deg,#7c2d12 0%,#b45309 55%,#d97706 100%);color:#fff;border-radius:20px;padding:22px 20px;margin-bottom:16px;box-shadow:0 12px 24px rgba(124,45,18,.2);border-bottom:4px solid #fcd34d}
       .hg-kicker{font-size:11px;letter-spacing:1.4px;font-weight:800;color:#fef08a;margin-bottom:4px}
@@ -975,12 +977,12 @@
     const btnHi = document.getElementById('hgBtnHi');
     btnEn.addEventListener('click', () => {
       btnEn.classList.add('active'); btnHi.classList.remove('active');
-      engEls.forEach(el => { el.hidden = false; });
+      engEls.forEach(el => { el.hidden = false; el.classList.remove('hg-eng-hidden'); });
       root.hidden = true;
     });
     btnHi.addEventListener('click', () => {
       btnHi.classList.add('active'); btnEn.classList.remove('active');
-      engEls.forEach(el => { el.hidden = true; });
+      engEls.forEach(el => { el.hidden = true; el.classList.add('hg-eng-hidden'); });
       root.hidden = false;
       render();
     });
