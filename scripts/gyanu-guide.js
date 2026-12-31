@@ -261,43 +261,36 @@
     }
   }
 
-  function injectTopPaperStudioStrip() {
-    if (!document.getElementById('gs-ps-strip-style')) {
+  function injectTeachersCornerTab() {
+    if (!document.getElementById('gs-tc-ps-style')) {
       const st = document.createElement('style');
-      st.id = 'gs-ps-strip-style';
+      st.id = 'gs-tc-ps-style';
       st.textContent = `
-        .gs-ps-strip{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 14px;background:linear-gradient(90deg,#0b2e59,#0f5288);color:#fff;border-bottom:2px solid #f5c34a;text-decoration:none;font-family:inherit;line-height:1.25}
-        .gs-ps-strip:hover{filter:brightness(1.06)}
-        .gs-ps-strip-left{display:flex;align-items:center;gap:8px;min-width:0}
-        .gs-ps-strip-new{background:#f5c34a;color:#082f59;font-size:9px;font-weight:900;padding:2px 6px;border-radius:4px;letter-spacing:.4px;flex-shrink:0}
-        .gs-ps-strip-copy{display:flex;flex-direction:column;min-width:0}
-        .gs-ps-strip-copy b{font-size:13px;font-weight:800;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-        .gs-ps-strip-copy small{font-size:10.5px;color:#dbeafe;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-        .gs-ps-strip-btn{background:#f5c34a;color:#082f59;font-size:11.5px;font-weight:900;padding:5px 12px;border-radius:999px;white-space:nowrap;flex-shrink:0}
+        #tcSwPs.gs-ps-tab{display:flex;align-items:center;justify-content:space-between;gap:8px;text-decoration:none;background:linear-gradient(90deg,#fffbeb,#fef3c7)!important;color:#78350f!important;border:1.5px solid #f59e0b!important;font-weight:800;padding:11px 16px;border-radius:10px;cursor:pointer;transition:transform .15s,box-shadow .15s}
+        #tcSwPs.gs-ps-tab:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(245,158,11,.25)}
+        #tcSwPs .gs-ps-new-tag{background:#ea580c;color:#fff;font-size:10px;font-weight:900;padding:3px 8px;border-radius:999px;letter-spacing:.3px;white-space:nowrap}
         @media(max-width:620px){
-          .gs-ps-strip{padding:6px 11px;gap:8px}
-          .gs-ps-strip-copy b{font-size:12px}
-          .gs-ps-strip-copy small{font-size:9.5px}
-          .gs-ps-strip-btn{font-size:10.5px;padding:4px 10px}
           .ab-v2-category .ab-v2-card-copy b{padding-right:42px}
         }
       `;
       document.head.appendChild(st);
     }
-    if (document.getElementById('gs-kvs-ps-strip')) return;
-    const nav = document.querySelector('nav.hub-nav.ab-main-nav') || document.querySelector('nav.hub-nav');
-    if (!nav) return;
-    const strip = document.createElement('a');
-    strip.id = 'gs-kvs-ps-strip';
-    strip.className = 'gs-ps-strip';
-    strip.href = 'paper-setter.html';
-    strip.innerHTML = '<span class="gs-ps-strip-left"><span class="gs-ps-strip-new">NEW</span><span class="gs-ps-strip-copy"><b>📝 KVS Paper Studio</b><small>PT-1, PT-2 &amp; SEE Papers + Blueprint (.docx)</small></span></span><span class="gs-ps-strip-btn">Open →</span>';
-    nav.insertAdjacentElement('afterend', strip);
+    const oldStrip = document.getElementById('gs-kvs-ps-strip');
+    if (oldStrip) oldStrip.remove();
+    if (document.getElementById('tcSwPs')) return;
+    const switcher = document.querySelector('#lessonPlanPage .tc-switcher') || document.querySelector('.tc-switcher');
+    if (!switcher) return;
+    const tab = document.createElement('a');
+    tab.id = 'tcSwPs';
+    tab.className = 'tc-sw-btn gs-ps-tab';
+    tab.href = 'paper-setter.html';
+    tab.innerHTML = '<span>📝 KVS Paper Studio</span><span class="gs-ps-new-tag">NEW →</span>';
+    switcher.appendChild(tab);
   }
 
   function runInjectors() {
     injectPaperSetterLink();
-    injectTopPaperStudioStrip();
+    injectTeachersCornerTab();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', runInjectors);
   else runInjectors();
