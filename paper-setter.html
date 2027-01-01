@@ -135,9 +135,24 @@
   .hide-tags .comp-pill{display:none!important}
   .img-btn,.q-act-btn{font-family:'Segoe UI',Arial,sans-serif;font-size:10px;font-weight:700;background:#f8fafc;border:1px solid #cbd5e1;color:#334155;padding:1px 6px;border-radius:99px;cursor:pointer;margin-left:4px;vertical-align:middle}
   .q-act-del{border-color:#fecaca;background:#fef2f2;color:#b91c1c}
-  .q-img-wrap{margin:6px 0;position:relative;display:inline-block}
-  .q-img-wrap img{max-width:240px;max-height:160px;border:1px solid #cbd5e1;border-radius:4px;display:block}
-  .rm-img{position:absolute;top:-6px;right:-6px;background:#dc2626;color:#fff;border:none;border-radius:99px;width:18px;height:18px;font-size:11px;line-height:1;cursor:pointer}
+  .q-flex{display:block}
+  .q-flex.pos-side{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
+  .q-flex.pos-side .q-text-col{flex:1;min-width:120px}
+  .q-img-wrap{margin:6px 0;position:relative;display:block}
+  .q-flex.pos-side .q-img-wrap{margin:0;flex-shrink:0}
+  .q-img-wrap.al-left{text-align:left}
+  .q-img-wrap.al-center{text-align:center}
+  .q-img-wrap.al-right{text-align:right}
+  .q-img-wrap img{max-width:100%;height:auto;border:1px solid #cbd5e1;border-radius:4px;display:inline-block;background:#fff}
+  .rm-img{position:absolute;top:-6px;right:-6px;background:#dc2626;color:#fff;border:none;border-radius:99px;width:19px;height:19px;font-size:11px;line-height:1;cursor:pointer;z-index:2}
+  .img-ctrl{font-family:'Segoe UI',Arial,sans-serif;background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;padding:7px 9px;margin:6px 0 4px;display:flex;flex-direction:column;gap:5px}
+  .img-ctrl-row{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+  .img-ctrl-lbl{font-size:9.5px;font-weight:800;color:#475569;text-transform:uppercase;min-width:34px}
+  .ic-chip{border:1px solid #cbd5e1;background:#fff;color:#0f172a;padding:2px 7px;border-radius:6px;font-size:10px;font-weight:700;cursor:pointer}
+  .ic-chip.on{background:#0b2545;border-color:#0b2545;color:#fff}
+  .ic-chip.sk.on{background:#b45309;border-color:#b45309;color:#fff}
+  .ic-chip.del{background:#fef2f2;border-color:#fecaca;color:#b91c1c}
+  .img-ctrl input[type=range]{flex:1;min-width:75px;max-width:150px;accent-color:#133b6e}
   .line{border-bottom:1px dashed #666;height:20px;margin-top:2px}
   .end-mark{text-align:center;font-weight:700;letter-spacing:1px;margin:14px 0 4px;font-size:13px}
   .teacher-copy{display:none;border-top:2px dashed #475569;margin-top:20px;padding-top:14px;font-family:'Segoe UI',Arial,sans-serif}
@@ -173,13 +188,15 @@
     .p-meta{font-size:10.5px}
   }
 
-  /* Print Rules — No center watermark in print/PDF */
+  /* Print Rules — Always show paper on A4 (fixes blank mobile PDF) & hide all toolbars */
+  @page{size:A4;margin:8mm}
   @media print{
-    .dt-strip,.top-bar,.idle-ban,.mob-tabs,.mob-bar,.sidebar,.edit-hint,.gate-overlay,.img-btn,.rm-img,.q-act-btn,.rep-box,.wm-layer{display:none!important}
-    body{background:#fff}
-    .studio{display:block;max-width:100%}
-    .canvas-area{padding:0;background:#fff}
-    .sheet{box-shadow:none;border:0;padding:6px;max-width:100%}
+    .dt-strip,.top-bar,.idle-ban,.mob-tabs,.mob-bar,.sidebar,.edit-hint,.gate-overlay,.img-btn,.rm-img,.img-ctrl,.q-act-btn,.rep-box,.wm-layer{display:none!important}
+    html,body{background:#fff!important;margin:0;padding:0;height:auto!important;overflow:visible!important}
+    .studio{display:block!important;max-width:100%!important;padding:0!important;margin:0!important}
+    .canvas-area,.canvas-area.hide-mob{display:block!important;padding:0!important;margin:0!important;background:#fff!important;background-image:none!important}
+    .sheet{display:block!important;box-shadow:none!important;border:0!important;padding:0!important;margin:0!important;max-width:100%!important;overflow:visible!important}
+    .q-img-wrap img{border:0!important}
     .teacher-copy.show{page-break-before:always;border-top:none}
   }
 </style>
@@ -673,15 +690,134 @@ function addCustomQ() {
   buildPaper(false);
 }
 
+const imgMeta = {};
+let activeImgCtrl = '';
+function _getImgMeta(k) {
+  if (!imgMeta[k]) {
+    imgMeta[k] = { orig: imgMap[k] || '', natW: 480, natH: 300, sizePct: 40, align: 'right', side: true, mode: 'original', dark: 155 };
+  }
+  return imgMeta[k];
+}
 function triggerImg(key) { pickKey = key; document.getElementById('imgPicker').click(); }
 document.getElementById('imgPicker').addEventListener('change', (e) => {
-  const f = e.target.files[0]; if (!f || !pickKey) return;
+  const f = e.target.files && e.target.files[0];
+  if (!f || !pickKey) return;
+  const targetKey = pickKey;
   const r = new FileReader();
-  r.onload = () => { imgMap[pickKey] = r.result; renderOnly(); };
+  r.onload = () => {
+    const im = new Image();
+    im.onload = () => {
+      const maxDim = 900;
+      let w = im.width, h = im.height;
+      if (w > maxDim || h > maxDim) {
+        const sc = maxDim / Math.max(w, h);
+        w = Math.round(w * sc); h = Math.round(h * sc);
+      }
+      const c = document.createElement('canvas');
+      c.width = w; c.height = h;
+      c.getContext('2d').drawImage(im, 0, 0, w, h);
+      const cleanPng = c.toDataURL('image/png');
+      imgMap[targetKey] = cleanPng;
+      // Default: Question ke RIGHT side mein (Side-by-Side)
+      imgMeta[targetKey] = { orig: cleanPng, natW: w, natH: h, sizePct: 40, align: 'right', side: true, mode: 'original', dark: 155 };
+      activeImgCtrl = targetKey;
+      renderOnly();
+    };
+    im.src = r.result;
+  };
   r.readAsDataURL(f);
   e.target.value = '';
 });
-function removeImg(key) { delete imgMap[key]; renderOnly(); }
+function removeImg(key) {
+  delete imgMap[key];
+  delete imgMeta[key];
+  if (activeImgCtrl === key) activeImgCtrl = '';
+  renderOnly();
+}
+function toggleImgCtrl(key) {
+  activeImgCtrl = (activeImgCtrl === key) ? '' : key;
+  renderOnly();
+}
+function setImgSize(key, pct) {
+  const m = _getImgMeta(key);
+  m.sizePct = Math.max(18, Math.min(100, Number(pct) || 40));
+  renderOnly();
+}
+function setImgAlign(key, al) {
+  const m = _getImgMeta(key);
+  m.align = al;
+  renderOnly();
+}
+function toggleImgSide(key) {
+  const m = _getImgMeta(key);
+  m.side = !m.side;
+  if (m.side && m.sizePct > 55) m.sizePct = 42;
+  renderOnly();
+}
+function setImgMode(key, mode) {
+  const m = _getImgMeta(key);
+  m.mode = mode;
+  _processImgFilter(key);
+}
+function setImgDark(key, val) {
+  const m = _getImgMeta(key);
+  m.dark = Math.max(90, Math.min(220, Number(val) || 155));
+  _processImgFilter(key);
+}
+function _processImgFilter(key) {
+  const m = _getImgMeta(key);
+  if (!m.orig) return;
+  if (m.mode === 'original') {
+    imgMap[key] = m.orig;
+    renderOnly();
+    return;
+  }
+  const im = new Image();
+  im.onload = () => {
+    const w = im.width, h = im.height;
+    const c = document.createElement('canvas');
+    c.width = w; c.height = h;
+    const ctx = c.getContext('2d');
+    ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, w, h);
+    ctx.drawImage(im, 0, 0, w, h);
+    const imgData = ctx.getImageData(0, 0, w, h);
+    const d = imgData.data;
+    const gray = new Float32Array(w * h);
+    for (let i = 0, p = 0; i < d.length; i += 4, p++) {
+      gray[p] = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+    }
+    const dark = m.dark || 155;
+    if (m.mode === 'bw') {
+      for (let i = 0, p = 0; i < d.length; i += 4, p++) {
+        const g = gray[p];
+        const out = g < dark ? Math.max(0, (g / dark) * 90) : 255;
+        d[i] = d[i + 1] = d[i + 2] = out; d[i + 3] = 255;
+      }
+    } else {
+      const edgeGain = (dark - 60) / 70;
+      for (let y = 0; y < h; y++) {
+        for (let x = 0; x < w; x++) {
+          const idx = (y * w + x) * 4;
+          if (x === 0 || y === 0 || x === w - 1 || y === h - 1) {
+            d[idx] = d[idx + 1] = d[idx + 2] = 255; d[idx + 3] = 255; continue;
+          }
+          const tl = gray[(y - 1) * w + (x - 1)], tc = gray[(y - 1) * w + x], tr = gray[(y - 1) * w + (x + 1)];
+          const ml = gray[y * w + (x - 1)], mr = gray[y * w + (x + 1)];
+          const bl = gray[(y + 1) * w + (x - 1)], bc = gray[(y + 1) * w + x], br = gray[(y + 1) * w + (x + 1)];
+          const gx = -tl + tr - 2 * ml + 2 * mr - bl + br;
+          const gy = -tl - 2 * tc - tr + bl + 2 * bc + br;
+          const mag = Math.sqrt(gx * gx + gy * gy) * edgeGain;
+          const shade = mag > 36 ? Math.max(0, 255 - mag * 1.9) : 255;
+          d[idx] = d[idx + 1] = d[idx + 2] = shade; d[idx + 3] = 255;
+        }
+      }
+    }
+    ctx.putImageData(imgData, 0, 0);
+    imgMap[key] = c.toDataURL('image/png');
+    renderOnly();
+  };
+  im.src = m.orig;
+}
 
 function buildPaper(doShuffle) {
   const subj = document.getElementById('selSubj').value;
@@ -763,7 +899,33 @@ function renderOnly() {
     }
     bodyHtml += `<table class="p-q" style="margin-top:0">${g.items.map(z => {
       const k = 'q_' + z.num;
-      const im = imgMap[k] ? `<div class="q-img-wrap"><img src="${imgMap[k]}"><button class="rm-img" onclick="removeImg('${k}')">✕</button></div>` : '';
+      const hasIm = !!imgMap[k];
+      const imMeta = hasIm ? _getImgMeta(k) : null;
+      const slotStyle = hasIm ? (imMeta.side ? `width:${Math.min(55, imMeta.sizePct)}%;` : 'width:100%;') : '';
+      const imgStyle = hasIm ? (imMeta.side ? 'width:100%;' : `width:${imMeta.sizePct}%;`) : '';
+      const im = hasIm ? `<div class="q-img-wrap al-${imMeta.align}" style="${slotStyle}"><img src="${imgMap[k]}" style="${imgStyle}"><button class="rm-img" contenteditable="false" title="Remove image" onclick="removeImg('${k}')">✕</button></div>` : '';
+      const imgCtrlHtml = (hasIm && activeImgCtrl === k) ? `<div class="img-ctrl" contenteditable="false">
+        <div class="img-ctrl-row">
+          <span class="img-ctrl-lbl">Size</span>
+          ${[25,45,70,100].map(w => `<button type="button" class="ic-chip ${imMeta.sizePct===w?'on':''}" onclick="setImgSize('${k}',${w})">${w}%</button>`).join('')}
+          <input type="range" min="18" max="100" value="${imMeta.sizePct}" onchange="setImgSize('${k}',this.value)">
+        </div>
+        <div class="img-ctrl-row">
+          <span class="img-ctrl-lbl">Align</span>
+          <button type="button" class="ic-chip ${imMeta.align==='left'?'on':''}" onclick="setImgAlign('${k}','left')">Left</button>
+          <button type="button" class="ic-chip ${imMeta.align==='center'?'on':''}" onclick="setImgAlign('${k}','center')">Center</button>
+          <button type="button" class="ic-chip ${imMeta.align==='right'?'on':''}" onclick="setImgAlign('${k}','right')">Right</button>
+          <button type="button" class="ic-chip ${imMeta.side?'on':''}" onclick="toggleImgSide('${k}')">Side-by-Side</button>
+        </div>
+        <div class="img-ctrl-row">
+          <span class="img-ctrl-lbl">Print</span>
+          <button type="button" class="ic-chip sk ${imMeta.mode==='original'?'on':''}" onclick="setImgMode('${k}','original')">Original</button>
+          <button type="button" class="ic-chip sk ${imMeta.mode==='sketch'?'on':''}" onclick="setImgMode('${k}','sketch')">Sketch</button>
+          <button type="button" class="ic-chip sk ${imMeta.mode==='bw'?'on':''}" onclick="setImgMode('${k}','bw')">B&amp;W Chart</button>
+          <button type="button" class="ic-chip del" onclick="removeImg('${k}')">Remove</button>
+        </div>
+        ${imMeta.mode!=='original' ? `<div class="img-ctrl-row"><span class="img-ctrl-lbl">Dark</span><input type="range" min="90" max="220" value="${imMeta.dark}" onchange="setImgDark('${k}',this.value)"><span style="font-size:10px;font-weight:700;color:#475569">${imMeta.dark}</span></div>` : ''}
+      </div>` : '';
       const qIdx = z.num - 1;
       const repHtml = (activeRepIdx === qIdx) ? `<div class="rep-box" contenteditable="false">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap">
@@ -781,7 +943,12 @@ function renderOnly() {
           <button class="btn btn-out" style="padding:4px 10px;font-size:11px" onclick="cancelReplace()">Cancel</button>
         </div>
       </div>` : '';
-      return `<tr><td class="qno">${qp}${z.num}.</td><td contenteditable="true">${z.q} <span class="comp-pill">C-${z.c}</span> <button class="img-btn" contenteditable="false" onclick="triggerImg('${k}')">📷 + Image</button><button class="q-act-btn" contenteditable="false" onclick="openReplace(${qIdx})">🔄 Replace</button><button class="q-act-btn q-act-del" contenteditable="false" title="Delete question" onclick="deleteQ(${qIdx})">🗑️</button>${repHtml}${im}${'<div class="line"></div>'.repeat(z.m===1?1:(z.m===2?2:3))}</td><td class="qmk">${z.m}</td></tr>`;
+      const editImgBtn = hasIm ? `<button class="img-btn" style="background:#fef3c7;border-color:#f59e0b;color:#92400e" contenteditable="false" onclick="toggleImgCtrl('${k}')">🎨 Edit Image</button>` : '';
+      const qTextBlock = `<div class="q-text-col">${z.q} <span class="comp-pill">C-${z.c}</span> <button class="img-btn" contenteditable="false" onclick="triggerImg('${k}')">📷 ${hasIm?'Change Img':'+ Image'}</button>${editImgBtn}<button class="q-act-btn" contenteditable="false" onclick="openReplace(${qIdx})">🔄 Replace</button><button class="q-act-btn q-act-del" contenteditable="false" title="Delete question" onclick="deleteQ(${qIdx})">🗑️</button></div>`;
+      const qInner = (hasIm && imMeta.side)
+        ? `<div class="q-flex pos-side">${imMeta.align==='left' ? im + qTextBlock : qTextBlock + im}</div>`
+        : `${qTextBlock}${im}`;
+      return `<tr><td class="qno">${qp}${z.num}.</td><td contenteditable="true">${qInner}${imgCtrlHtml}${repHtml}${'<div class="line"></div>'.repeat(z.m===1?1:(z.m===2?2:3))}</td><td class="qmk">${z.m}</td></tr>`;
     }).join('')}</table>`;
   });
   document.getElementById('paperBody').innerHTML = bodyHtml;
@@ -1044,9 +1211,40 @@ function downloadDOCX() {
     g.items.forEach(z => {
       const compTxt = (showComp && z.c) ? `  [C-${z.c}]` : '';
       const lines = (z.m === 1 ? 1 : (z.m === 2 ? 2 : 3));
-      let cellInner = `<w:p><w:pPr><w:spacing w:before="8" w:after="10"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:cs="Nirmala UI"/><w:sz w:val="18"/><w:szCs w:val="18"/></w:rPr><w:t xml:space="preserve">${_xe(z.q)}</w:t></w:r>`
+      const textP = `<w:p><w:pPr><w:spacing w:before="8" w:after="10"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:cs="Nirmala UI"/><w:sz w:val="18"/><w:szCs w:val="18"/></w:rPr><w:t xml:space="preserve">${_xe(z.q)}</w:t></w:r>`
         + (compTxt ? `<w:r><w:rPr><w:rFonts w:ascii="Georgia" w:hAnsi="Georgia"/><w:b/><w:color w:val="075985"/><w:sz w:val="13"/><w:szCs w:val="13"/></w:rPr><w:t xml:space="preserve">${_xe(compTxt)}</w:t></w:r>` : '')
         + `</w:p>`;
+      const qKey = 'q_' + z.num;
+      let cellInner = textP;
+      if (imgMap[qKey] && imgMap[qKey].startsWith('data:image/')) {
+        const isPng = imgMap[qKey].startsWith('data:image/png');
+        const ext = isPng ? 'png' : 'jpg';
+        const fname = `qimg_${z.num}.${ext}`;
+        const rid = `rIdQI${z.num}`;
+        mediaEntries.push({ name: `word/media/${fname}`, data: _dataUrlToU8(imgMap[qKey]) });
+        relsExtra.push(`<Relationship Id="${rid}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/${fname}"/>`);
+        const imM = _getImgMeta(qKey);
+        const maxSideEmu = Math.round(qTxW * 635 * 0.48); // twips -> EMU
+        const maxFullEmu = Math.round(qTxW * 635 * 0.94);
+        const baseEmu = imM.side ? maxSideEmu : maxFullEmu;
+        const pct = imM.side ? (Math.min(55, imM.sizePct) / 55) : (imM.sizePct / 100);
+        const cx = Math.max(700000, Math.round(baseEmu * pct));
+        const cy = Math.round(cx * (Math.max(1, imM.natH) / Math.max(1, imM.natW)));
+        const jc = imM.align === 'left' ? 'left' : (imM.align === 'center' ? 'center' : 'right');
+        const imgRun = `<w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="${cx}" cy="${cy}"/><wp:docPr id="${100 + z.num}" name="QI${z.num}"/><a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:nvPicPr><pic:cNvPr id="${100 + z.num}" name="${fname}"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="${rid}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r>`;
+        const imgP = `<w:p><w:pPr><w:jc w:val="${jc}"/><w:spacing w:before="20" w:after="20"/></w:pPr>${imgRun}</w:p>`;
+        if (imM.side) {
+          const rW = Math.round(qTxW * (Math.min(52, Math.max(24, imM.sizePct)) / 100));
+          const lW = qTxW - rW;
+          const noBdr = `<w:tblBorders><w:top w:val="none"/><w:left w:val="none"/><w:bottom w:val="none"/><w:right w:val="none"/><w:insideH w:val="none"/><w:insideV w:val="none"/></w:tblBorders>`;
+          const cLeft = (imM.align === 'left') ? _tc(imgP, rW, {va:'top'}) : _tc(textP, lW, {va:'top'});
+          const cRight = (imM.align === 'left') ? _tc(textP, lW, {va:'top'}) : _tc(imgP, rW, {va:'top'});
+          const gCols = (imM.align === 'left') ? [rW, lW] : [lW, rW];
+          cellInner = `<w:tbl><w:tblPr><w:tblW w:w="${qTxW}" w:type="dxa"/><w:tblLayout w:type="fixed"/>${noBdr}</w:tblPr>${_tblGrid(gCols)}<w:tr>${cLeft}${cRight}</w:tr></w:tbl>`;
+        } else {
+          cellInner = textP + imgP;
+        }
+      }
       for (let li = 0; li < lines; li++) {
         cellInner += `<w:p><w:pPr><w:pBdr><w:bottom w:val="dotted" w:sz="4" w:space="1" w:color="94A3B8"/></w:pBdr><w:spacing w:before="80" w:after="16" w:line="140" w:lineRule="auto"/></w:pPr></w:p>`;
       }
@@ -1086,6 +1284,7 @@ function downloadDOCX() {
   <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
   <Default Extension="xml" ContentType="application/xml"/>
   <Default Extension="jpg" ContentType="image/jpeg"/>
+  <Default Extension="png" ContentType="image/png"/>
   <Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>
 </Types>`;
 
