@@ -456,42 +456,42 @@
     return `
       * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
       @page { size: A4 landscape; margin: 7mm 8.5mm 9.5mm 8.5mm; }
-      body { font-family: "Segoe UI", Calibri, Arial, sans-serif; color: #111111; background: #ffffff; margin: 0; font-size: 8.6pt; line-height: 1.3; }
-      .kvs-hdr { text-align: center; margin-bottom: 6px; padding-bottom: 4px; border-bottom: 1.5px solid #111111; }
+      body { font-family: "Segoe UI", Calibri, Arial, sans-serif; color: #111111; background: #ffffff; margin: 0; font-size: 9.4pt; line-height: 1.34; }
+      .kvs-hdr { text-align: center; margin-bottom: 5px; padding-bottom: 2px; border-bottom: none; }
       .kvs-org { font-size: 14pt; font-weight: 800; color: #111111; letter-spacing: .5px; text-transform: uppercase; }
       .kvs-accent-line { display: none; }
       .kvs-meta-bar { display: flex; justify-content: space-between; font-size: 8.5pt; color: #111111; margin: 4px 0 3px; }
       .kvs-tbl { width: 100%; border-collapse: collapse; table-layout: fixed; margin-bottom: 6px; }
-      .kvs-tbl th, .kvs-tbl td { border: 0.8pt solid #555555; padding: 4.5px 6px; vertical-align: top; text-align: left; word-wrap: break-word; overflow-wrap: break-word; font-size: 8.2pt; background: #ffffff; color: #111111; }
+      .kvs-tbl th, .kvs-tbl td { border: 0.6pt solid #64748b; padding: 5px 6px; vertical-align: top; text-align: left; word-wrap: break-word; overflow-wrap: break-word; font-size: 9pt; background: #ffffff; color: #111111; }
       .kvs-facts td { padding: 4px 6px; }
       .kvs-tbl .lbl { display: block; font-size: 6.8pt; font-weight: 700; text-transform: uppercase; letter-spacing: .3px; color: #333333; margin-bottom: 1.5px; }
-      .kvs-tbl .val { font-size: 8.5pt; color: #111111; line-height: 1.28; }
-      .kvs-tbl .ch-val { font-size: 9.8pt; font-weight: 700; color: #111111; }
+      .kvs-tbl .val { font-size: 9.2pt; color: #111111; line-height: 1.32; }
+      .kvs-tbl .ch-val { font-size: 10.6pt; font-weight: 700; color: #0f2947; }
       .book-sub { font-size: 7.6pt; font-weight: 600; color: #333333; }
       .src-line { font-size: 8.5pt; margin-top: 2px; color: #111111; }
-      .kvs-ol, .kvs-ul { margin: 1.5px 0 0 14px; padding: 0; font-size: 8pt; line-height: 1.28; }
+      .kvs-ol, .kvs-ul { margin: 1.5px 0 0 15px; padding: 0; font-size: 8.9pt; line-height: 1.32; }
       .kvs-ol li, .kvs-ul li { margin-bottom: 1.8px; }
-      .kvs-sec-bar { background: transparent; color: #111111; font-weight: 800; font-size: 9pt; text-transform: uppercase; letter-spacing: .35px; padding: 3px 0 2.5px; margin-top: 7px; margin-bottom: 3px; border-bottom: 1.2pt solid #111111; }
-      .kvs-content th { background: #f2f2f2; color: #111111; text-align: center; font-weight: 700; font-size: 7.8pt; padding: 5px 4px; border: 0.8pt solid #444444; vertical-align: middle; }
-      .kvs-content td { font-size: 8.5pt; line-height: 1.38; padding: 9px 7px; border: 0.8pt solid #555555; }
+      .kvs-sec-bar { background: transparent; color: #0f2947; font-weight: 800; font-size: 9.8pt; text-transform: uppercase; letter-spacing: .4px; padding: 2px 0 2px; margin-top: 9px; margin-bottom: 3px; border: none; }
+      .kvs-content th { background: #f1f5f9; color: #0f2947; text-align: center; font-weight: 700; font-size: 8.6pt; padding: 5px 4px; border: 0.6pt solid #64748b; vertical-align: middle; }
+      .kvs-content td { font-size: 9.1pt; line-height: 1.34; padding: 7px 6px; border: 0.6pt solid #64748b; }
       .zebra td { background: #ffffff; }
       .kvs-two td { background: #ffffff; padding: 6px 8px; }
-      .kvs-two .kvs-ul { font-size: 8.5pt; line-height: 1.45; }
+      .kvs-two .kvs-ul { font-size: 9.4pt; line-height: 1.42; }
       .kvs-two .kvs-ul li { margin-bottom: 4px; }
-      .kvs-rem td { padding: 7px 8px; font-size: 8.6pt; }
+      .kvs-rem td { padding: 6px 8px; font-size: 9.3pt; }
       .kvs-rem-lbl { background: #f7f7f7 !important; }
-      .kvs-sa th { background: #f2f2f2; color: #111111; font-size: 8.5pt; padding: 6.5px 9px; border: 0.8pt solid #444444; }
-      .kvs-sa td { padding: 7.5px 9px; font-size: 8.6pt; }
+      .kvs-sa th { background: #f1f5f9; color: #0f2947; font-size: 9.2pt; padding: 5.5px 9px; border: 0.6pt solid #64748b; }
+      .kvs-sa td { padding: 6px 9px; font-size: 9.3pt; }
       .kvs-tbl tr { page-break-inside: avoid; break-inside: avoid; }
-      .kvs-tlm-inline { background: transparent; border: none; border-top: 0.6pt dashed #666666; padding: 4px 0 0; margin-top: 5px; font-size: 7.9pt; line-height: 1.32; color: #111111; font-weight: 600; }
+      .kvs-tlm-inline { background: transparent; border: none; padding: 3px 0 0; margin-top: 4px; font-size: 8.8pt; line-height: 1.32; color: #111111; font-weight: 600; }
       .kvs-page-2 { display: flex; flex-direction: column; min-height: 184mm; }
       .kvs-sig-tbl { width: 100%; border: none; margin-top: auto; padding-top: 28px; }
-      .kvs-sig-tbl td { border: none; padding: 0; width: 50%; font-size: 8.8pt; color: #111111; }
+      .kvs-sig-tbl td { border: none; padding: 0; width: 50%; font-size: 9.4pt; color: #0f2947; }
       .sig-line { width: 180px; border-top: 1pt solid #111111; margin-bottom: 4px; }
       .sig-line.right { margin-left: auto; }
       .kvs-wm-footer { display: none; }
       .kvs-page-break { page-break-before: always; break-before: page; margin: 0; border: none; padding: 0; }
-      .kvs-page-wm { position: fixed; bottom: 0; left: 0; right: 0; text-align: center; font-size: 7pt; color: #444444; border-top: 0.6pt solid #999999; padding-top: 2.5px; background: #ffffff; }
+      .kvs-page-wm { position: fixed; bottom: 0; left: 0; right: 0; text-align: center; font-size: 6.8pt; color: #64748b; border-top: none; padding-top: 2px; background: #ffffff; }
       @media print { .no-print { display: none !important; } }
     `;
   }
@@ -556,7 +556,7 @@
   }
 
   function wSecBar(title) {
-    return `<w:p><w:pPr><w:pBdr><w:bottom w:val="single" w:sz="12" w:space="2" w:color="111111"/></w:pBdr><w:spacing w:before="110" w:after="55"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri"/><w:b/><w:color w:val="111111"/><w:sz w:val="18"/><w:szCs w:val="18"/></w:rPr><w:t xml:space="preserve">${xmlEsc(String(title).toUpperCase())}</w:t></w:r></w:p>`;
+    return `<w:p><w:pPr><w:spacing w:before="100" w:after="40"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri"/><w:b/><w:color w:val="0F2947"/><w:sz w:val="20"/><w:szCs w:val="20"/></w:rPr><w:t xml:space="preserve">${xmlEsc(String(title).toUpperCase())}</w:t></w:r></w:p>`;
   }
 
   async function downloadWord() {
@@ -596,18 +596,18 @@
       wTr(mHeaders.map((h, i) => wCell(wP(h, { bold: true, color: '111111', sz: 15, align: 'center', after: 0, line: 210 }), mCols[i], { fill: 'F2F2F2', padY: 60, padX: 55, vAlign: 'center' })).join('')) +
       d.rows.map((r, ri) => {
         return wTr(
-          wCell(wP(`${ri + 1}. ${r.concept}`, { color: '111111', sz: 16, after: 0, line: 245 }), mCols[0], { padY: 115, padX: 75 }) +
-          wCell(wP(r.lo, { color: '111111', sz: 16, after: 0, line: 245 }), mCols[1], { padY: 115, padX: 75 }) +
-          wCell(wP(r.ped, { color: '111111', sz: 16, after: 0, line: 245 }), mCols[2], { padY: 115, padX: 75 }) +
-          wCell(wP(r.intg, { color: '111111', sz: 16, after: 0, line: 245 }), mCols[3], { padY: 115, padX: 75 }) +
-          wCell(wP(r.ass, { color: '111111', sz: 16, after: 0, line: 245 }), mCols[4], { padY: 115, padX: 75 }) +
+          wCell(wP(`${ri + 1}. ${r.concept}`, { color: '111111', sz: 18, after: 0, line: 240 }), mCols[0], { padY: 115, padX: 75 }) +
+          wCell(wP(r.lo, { color: '111111', sz: 18, after: 0, line: 240 }), mCols[1], { padY: 115, padX: 75 }) +
+          wCell(wP(r.ped, { color: '111111', sz: 18, after: 0, line: 240 }), mCols[2], { padY: 115, padX: 75 }) +
+          wCell(wP(r.intg, { color: '111111', sz: 18, after: 0, line: 240 }), mCols[3], { padY: 115, padX: 75 }) +
+          wCell(wP(r.ass, { color: '111111', sz: 18, after: 0, line: 240 }), mCols[4], { padY: 115, padX: 75 }) +
           wCell(
-            wP(r.res, { color: '111111', sz: 16, after: r.tlmNote ? 45 : 0, line: 245 }) +
-            (r.tlmNote ? `<w:p><w:pPr><w:pBdr><w:top w:val="dashed" w:sz="4" w:space="2" w:color="666666"/></w:pBdr><w:spacing w:before="25" w:after="0" w:line="210" w:lineRule="auto"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri"/><w:b/><w:color w:val="111111"/><w:sz w:val="14"/><w:szCs w:val="14"/></w:rPr><w:t xml:space="preserve">${xmlEsc(r.tlmNote)}</w:t></w:r></w:p>` : ''),
+            wP(r.res, { color: '111111', sz: 18, after: r.tlmNote ? 50 : 0, line: 245 }) +
+            (r.tlmNote ? wP(r.tlmNote, { bold: true, color: '0F2947', sz: 17, after: 0, line: 230 }) : ''),
             mCols[5], { padY: 115, padX: 75 }
           ) +
-          wCell(wP(r.sk, { color: '111111', sz: 16, after: 0, line: 245 }), mCols[6], { padY: 115, padX: 75 }) +
-          wCell(wP(r.ext, { color: '111111', sz: 16, after: 0, line: 245 }), mCols[7], { padY: 115, padX: 75 }),
+          wCell(wP(r.sk, { color: '111111', sz: 18, after: 0, line: 240 }), mCols[6], { padY: 115, padX: 75 }) +
+          wCell(wP(r.ext, { color: '111111', sz: 18, after: 0, line: 240 }), mCols[7], { padY: 115, padX: 75 }),
           1650
         );
       }).join('');
@@ -615,10 +615,10 @@
     const pracXml = (d.homework.length || d.cbq.length) ? (
       wSecBar('Homework & Competency-Based Questions') +
       wTbl(wTr(
-        wCell(wP('HOMEWORK TASKS', { bold: true, color: '111111', sz: 14, after: 45, line: 220 }) + d.homework.map((h, i) => wP(`${i + 1}. ${h}`, { color: '111111', sz: 16, after: 55, line: 245 })).join(''), 7939, { padY: 110, padX: 110 }) +
-        wCell(wP('COMPETENCY-BASED ASSESSMENT QUESTIONS', { bold: true, color: '111111', sz: 14, after: 45, line: 220 }) + d.cbq.map((q, i) => wP(`${i + 1}. ${q}`, { color: '111111', sz: 16, after: 55, line: 245 })).join(''), 7939, { padY: 110, padX: 110 }),
-        1550
-      ), [7939, 7939], '555555') + wP('', { after: 140, line: 160 })
+        wCell(wP('HOMEWORK TASKS', { bold: true, color: '0F2947', sz: 17, after: 40, line: 220 }) + d.homework.map((h, i) => wP(`${i + 1}. ${h}`, { color: '111111', sz: 18, after: 40, line: 240 })).join(''), 7939, { padY: 85, padX: 105 }) +
+        wCell(wP('COMPETENCY-BASED ASSESSMENT QUESTIONS', { bold: true, color: '0F2947', sz: 17, after: 40, line: 220 }) + d.cbq.map((q, i) => wP(`${i + 1}. ${q}`, { color: '111111', sz: 18, after: 40, line: 240 })).join(''), 7939, { padY: 85, padX: 105 }),
+        1250
+      ), [7939, 7939], '64748B')
     ) : '';
 
     const saItems = [
@@ -632,35 +632,35 @@
     const saXml =
       wSecBar('Post Teaching Reflection') +
       wTbl(
-        wTr(wCell(wP('Remedial Teaching — No. of periods required', { bold: true, color: '111111', sz: 16, after: 0, line: 220 }), 6034, { fill: 'F7F7F7', padY: 100, padX: 100, vAlign: 'center' }) + wCell(wP('', { after: 0 }), 9844, { padY: 100, padX: 100 }), 700) +
-        wTr(wCell(wP('Concept/s requiring remedial classes', { bold: true, color: '111111', sz: 16, after: 0, line: 220 }), 6034, { fill: 'F7F7F7', padY: 100, padX: 100, vAlign: 'center' }) + wCell(wP('', { after: 0 }), 9844, { padY: 100, padX: 100 }), 950),
-        [6034, 9844], '555555'
-      ) + wP('', { after: 120, line: 160 }) +
+        wTr(wCell(wP('Remedial Teaching — No. of periods required', { bold: true, color: '0F2947', sz: 18, after: 0, line: 220 }), 6034, { fill: 'F8FAFC', padY: 75, padX: 100, vAlign: 'center' }) + wCell(wP('', { after: 0 }), 9844, { padY: 75, padX: 100 }), 480) +
+        wTr(wCell(wP('Concept/s requiring remedial classes', { bold: true, color: '0F2947', sz: 18, after: 0, line: 220 }), 6034, { fill: 'F8FAFC', padY: 75, padX: 100, vAlign: 'center' }) + wCell(wP('', { after: 0 }), 9844, { padY: 75, padX: 100 }), 680),
+        [6034, 9844], '64748B'
+      ) + wP('', { after: 70, line: 140 }) +
       wTbl(
-        wTr(wCell(wP('Self-Assessment by the Teacher', { bold: true, color: '111111', sz: 16, after: 0, line: 220 }), 9209, { fill: 'F2F2F2', padY: 95, padX: 110, vAlign: 'center' }) + wCell(wP('Response', { bold: true, color: '111111', sz: 16, after: 0, line: 220 }), 6669, { fill: 'F2F2F2', padY: 95, padX: 110, vAlign: 'center' }), 460) +
-        saItems.map(r => wTr(wCell(wP(r[0], { color: '111111', sz: 16, after: 0, line: 220 }), 9209, { padY: 95, padX: 110, vAlign: 'center' }) + wCell(wP(r[1], { color: '111111', sz: 16, after: 0, line: 220 }), 6669, { padY: 95, padX: 110, vAlign: 'center' }), 460)).join(''),
-        [9209, 6669], '555555'
+        wTr(wCell(wP('Self-Assessment by the Teacher', { bold: true, color: '0F2947', sz: 18, after: 0, line: 220 }), 9209, { fill: 'F1F5F9', padY: 65, padX: 105, vAlign: 'center' }) + wCell(wP('Response', { bold: true, color: '0F2947', sz: 18, after: 0, line: 220 }), 6669, { fill: 'F1F5F9', padY: 65, padX: 105, vAlign: 'center' }), 370) +
+        saItems.map(r => wTr(wCell(wP(r[0], { color: '111111', sz: 18, after: 0, line: 220 }), 9209, { padY: 60, padX: 105, vAlign: 'center' }) + wCell(wP(r[1], { color: '111111', sz: 18, after: 0, line: 220 }), 6669, { padY: 60, padX: 105, vAlign: 'center' }), 360)).join(''),
+        [9209, 6669], '64748B'
       );
 
     const docXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
   <w:body>
-    <w:p><w:pPr><w:jc w:val="center"/><w:pBdr><w:bottom w:val="single" w:sz="12" w:space="4" w:color="111111"/></w:pBdr><w:spacing w:before="0" w:after="70" w:line="260" w:lineRule="auto"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri"/><w:b/><w:color w:val="111111"/><w:sz w:val="28"/><w:szCs w:val="28"/></w:rPr><w:t xml:space="preserve">${xmlEsc(String(d.org).toUpperCase())}</w:t></w:r></w:p>
+    <w:p><w:pPr><w:jc w:val="center"/><w:spacing w:before="0" w:after="50" w:line="260" w:lineRule="auto"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri"/><w:b/><w:color w:val="0F2947"/><w:sz w:val="30"/><w:szCs w:val="30"/></w:rPr><w:t xml:space="preserve">${xmlEsc(String(d.org).toUpperCase())}</w:t></w:r></w:p>
     ${wP(`Fortnight / Period: ${d.date || '___________'}`, { bold: true, color: '111111', sz: 16, align: 'right', after: 45, line: 210 })}
     ${factsXml}
     ${wSecBar('Content')}
-    ${wTbl(matrixRows, mCols, '555555')}
+    ${wTbl(matrixRows, mCols, '64748B')}
     <w:p><w:r><w:br w:type="page"/></w:r></w:p>
     ${pracXml}
     ${saXml}
-    ${wP('', { after: 680, line: 200 })}
+    ${wP('', { after: 260, line: 180 })}
     <w:tbl><w:tblPr><w:tblW w:w="15878" w:type="dxa"/><w:tblBorders><w:top w:val="none"/><w:left w:val="none"/><w:bottom w:val="none"/><w:right w:val="none"/><w:insideH w:val="none"/><w:insideV w:val="none"/></w:tblBorders></w:tblPr>
       ${wTr(
         wCell(wP('___________________________', { color: '111111', sz: 16, after: 25 }) + wP('Signature of Teacher', { bold: true, color: '111111', sz: 17, after: 0 }), 7939, { padY: 0, padX: 0 }) +
         wCell(wP('___________________________', { color: '111111', sz: 16, align: 'right', after: 25 }) + wP('Signature of Principal', { bold: true, color: '111111', sz: 17, align: 'right', after: 0 }), 7939, { padY: 0, padX: 0 })
       )}
     </w:tbl>
-    <w:p><w:pPr><w:jc w:val="center"/><w:pBdr><w:top w:val="single" w:sz="4" w:space="4" w:color="999999"/></w:pBdr><w:spacing w:before="220" w:after="0" w:line="200" w:lineRule="auto"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri"/><w:color w:val="444444"/><w:sz w:val="14"/><w:szCs w:val="14"/></w:rPr><w:t xml:space="preserve">AB GYANSETU · Lesson Plan prepared by ABHISHEK PRAJAPATI  |  ${xmlEsc(SITE_URL)}</w:t></w:r></w:p>
+    <w:p><w:pPr><w:jc w:val="center"/><w:spacing w:before="140" w:after="0" w:line="180" w:lineRule="auto"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri"/><w:color w:val="64748B"/><w:sz w:val="14"/><w:szCs w:val="14"/></w:rPr><w:t xml:space="preserve">AB GYANSETU · Lesson Plan prepared by ABHISHEK PRAJAPATI  |  ${xmlEsc(SITE_URL)}</w:t></w:r></w:p>
     <w:sectPr>
       <w:pgSz w:w="16838" w:h="11906" w:orient="landscape"/>
       <w:pgMar w:top="400" w:right="480" w:bottom="420" w:left="480" w:header="200" w:footer="200"/>
