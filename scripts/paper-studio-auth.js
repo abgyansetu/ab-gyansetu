@@ -375,14 +375,12 @@
           '<button type="button" class="ab-ps-btn ab-ps-btn-amber" id="ab-btn-reg">Create Account &amp; Verify Email →</button>' +
         '</div>' +
 
-        /* 1-Time Email Verification (OTP / Link) */
+        /* 1-Time Email Confirmation Link */
         '<div id="ab-ps-otp" class="ab-ps-hidden">' +
-          '<label class="ab-ps-lbl">Enter 6-Digit Email Verification Code</label>' +
-          '<p class="ab-ps-sub" style="margin-bottom:6px">We sent a verification email to <b id="ab-otp-email"></b>. Enter the 6-digit code below — or click the confirmation link in your email, then Sign In.</p>' +
-          '<input class="ab-ps-in ab-ps-otp" type="text" id="ab-otp-code" maxlength="6" placeholder="000000">' +
-          '<button type="button" class="ab-ps-btn ab-ps-btn-amber" id="ab-btn-otp">Verify Email &amp; Unlock →</button>' +
+          '<label class="ab-ps-lbl">Confirm Your Email (1-Time Only)</label>' +
+          '<p class="ab-ps-sub" style="margin-bottom:8px">We sent a confirmation link to <b id="ab-otp-email"></b>. Open your inbox (or spam folder), tap <b>Confirm email address</b>, then tap <b>Sign In</b> below.</p>' +
+          '<button type="button" class="ab-ps-btn ab-ps-btn-amber" id="ab-btn-otp-signin">I Confirmed — Go to Sign In →</button>' +
           '<button type="button" class="ab-ps-btn ab-ps-btn-ghost" id="ab-btn-otp-resend">Resend Verification Email</button>' +
-          '<button type="button" class="ab-ps-btn ab-ps-btn-ghost" id="ab-btn-otp-back">← Back to Sign In</button>' +
         '</div>' +
 
         /* Forgot Password */
@@ -408,7 +406,8 @@
     document.getElementById('ab-ps-tab-reg').onclick = function () { setMode('reg'); };
     document.getElementById('ab-go-forgot').onclick = function () { setMode('forgot'); };
     document.getElementById('ab-btn-fg-back').onclick = function () { setMode('sign'); };
-    document.getElementById('ab-btn-otp-back').onclick = function () { setMode('sign'); };
+    var btnOtpSi = document.getElementById('ab-btn-otp-signin');
+    if (btnOtpSi) btnOtpSi.onclick = function () { setMode('sign'); };
 
     // Designation chips sync
     var desigInput = document.getElementById('ab-rg-desig');
@@ -426,7 +425,8 @@
 
     document.getElementById('ab-btn-sign').onclick = handleSignIn;
     document.getElementById('ab-btn-reg').onclick = handleRegister;
-    document.getElementById('ab-btn-otp').onclick = handleVerifyOtp;
+    var btnOtpEl = document.getElementById('ab-btn-otp');
+    if (btnOtpEl) btnOtpEl.onclick = handleVerifyOtp;
     document.getElementById('ab-btn-otp-resend').onclick = handleResend;
     document.getElementById('ab-btn-forgot').onclick = handleForgot;
   }
@@ -530,7 +530,7 @@
       } else {
         document.getElementById('ab-otp-email').textContent = email;
         setMode('otp');
-        showMsg('Verification email sent! Enter the 6-digit code or click the link in your inbox.', 'ok');
+        showMsg('Confirmation link sent! Tap Confirm email address in your inbox, then Sign In.', 'ok');
       }
     } finally {
       btn.disabled = false;
