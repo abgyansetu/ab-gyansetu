@@ -79,6 +79,7 @@
   function getSb() {
     if (cachedClient) return cachedClient;
     var candidates = [
+      window.abGrammarClient,
       window.supabaseClient,
       window.abSupabase,
       window.sb,
