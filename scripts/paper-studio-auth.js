@@ -68,7 +68,16 @@
       '.ab-ps-vbar-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}',
       '.ab-ps-vbar label{display:flex;align-items:center;gap:5px;font-size:11px;color:#064e3b;cursor:pointer}',
       '.ab-ps-logout{border:1px solid #059669;background:#fff;color:#065f46;border-radius:7px;padding:4px 10px;font-size:11px;font-weight:700;cursor:pointer}',
-      '.ab-ps-hidden{display:none!important}'
+      '.ab-ps-hidden{display:none!important}',
+      '.ab-dt-strip{background:#061a33;color:#cbd5e1;padding:4px 12px;display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:700;font-family:"Segoe UI",Roboto,Arial,sans-serif;border-bottom:1px solid rgba(255,255,255,.1);letter-spacing:.2px;z-index:9990;position:relative}',
+      '.ab-dt-strip b{color:#fde68a;font-variant-numeric:tabular-nums}',
+      '.ab-ps-vbar-sticky{position:sticky;top:0;z-index:9989;border-radius:0;margin:0;border-left:0;border-right:0;border-top:0}',
+      '.ab-ps-timer{font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;background:#d1fae5;color:#065f46;font-variant-numeric:tabular-nums}',
+      '.ab-ps-timer.warn{background:#fef3c7;color:#92400e}',
+      '.ab-ps-logout-main{border:1px solid #fca5a5;background:#fee2e2;color:#991b1b;border-radius:7px;padding:4px 11px;font-size:11.5px;font-weight:800;cursor:pointer}',
+      '.ab-ps-idle-ban{background:#fef3c7;border-bottom:1.5px solid #f59e0b;color:#78350f;padding:8px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:12px;font-weight:700;font-family:"Segoe UI",Roboto,Arial,sans-serif;position:sticky;top:40px;z-index:9988}',
+      '.ab-ps-idle-ban button{border:0;background:#b45309;color:#fff;padding:4px 10px;border-radius:7px;font-size:11.5px;font-weight:800;cursor:pointer}',
+      '@media print{.ab-dt-strip,.ab-ps-vbar,.ab-ps-idle-ban{display:none!important}}'
     ].join('\n');
     var style = document.createElement('style');
     style.id = 'ab-ps-auth-styles';
@@ -238,17 +247,23 @@
     if (!existing) {
       existing = document.createElement('div');
       existing.id = 'ab-ps-vbar';
-      existing.className = 'ab-ps-vbar';
-      host.insertBefore(existing, host.firstChild);
+      existing.className = 'ab-ps-vbar' + (isStandalonePaperPage() ? ' ab-ps-vbar-sticky' : '');
+      var strip = document.getElementById('ab-dt-strip');
+      if (isStandalonePaperPage() && strip && strip.parentNode) {
+        strip.parentNode.insertBefore(existing, strip.nextSibling);
+      } else {
+        host.insertBefore(existing, host.firstChild);
+      }
     }
     var nameEsc = escapeHtml(state.profile.full_name || 'Teacher');
     var desigEsc = escapeHtml(state.profile.designation || 'PRT');
     var checked = state.showPreparedOnStudent ? 'checked' : '';
     existing.innerHTML =
-      '<span>🔓 Verified: <b>' + nameEsc + '</b> (' + desigEsc + ')</span>' +
+      '<span>🔓 <b>' + nameEsc + '</b> (' + desigEsc + ')</span>' +
       '<div class="ab-ps-vbar-right">' +
-        '<label><input type="checkbox" id="ab-ps-chk-prep" ' + checked + '> Show "Prepared by" on student paper</label>' +
-        '<button type="button" class="ab-ps-logout" id="ab-ps-logout-btn">Lock / Logout</button>' +
+        (isStandalonePaperPage() ? '<span class="ab-ps-timer" id="ab-ps-timer">Active ' + fmtSec(idleRemaining) + '</span>' : '') +
+        '<label><input type="checkbox" id="ab-ps-chk-prep" ' + checked + '> Show "Prepared by"</label>' +
+        '<button type="button" class="ab-ps-logout-main" id="ab-ps-logout-btn">Logout</button>' +
       '</div>';
 
     var chk = document.getElementById('ab-ps-chk-prep');
@@ -709,6 +724,17 @@
   /* ---------- CLICK INTERCEPTOR FOR PAPER STUDIO LINKS/TABS ---------- */
   function attachInterceptors() {
     document.addEventListener('click', function (ev) {
+      var exitTarget = ev.target && ev.target.closest ? ev.target.closest('a') : null;
+      if (isStandalonePaperPage() && state.lockEnabled && state.profile && exitTarget && !exitTarget.closest('#ab-ps-exit-ov')) {
+        var exitHref = exitTarget.getAttribute('href') || '';
+        var exitText = (exitTarget.textContent || '').toLowerCase();
+        if (exitHref && !/^#|javascript:/i.test(exitHref) && (exitText.indexOf('back') !== -1 || /index\.html|^\/$/.test(exitHref))) {
+          ev.preventDefault();
+          ev.stopPropagation();
+          openExitReminder(exitHref);
+          return;
+        }
+      }
       if (!state.lockEnabled || state.profile) return;
       var target = ev.target && ev.target.closest ? ev.target.closest('a, button, [data-requires-teacher-auth]') : null;
       if (!target) return;
@@ -730,10 +756,126 @@
     }, true);
   }
 
+  /* ---------- LIVE DATE & TIME STRIP (IST) ---------- */
+  function mountDateTimeStrip() {
+    if (document.getElementById('ab-dt-strip')) return;
+    var bar = document.createElement('div');
+    bar.id = 'ab-dt-strip';
+    bar.className = 'ab-dt-strip';
+    bar.innerHTML = '<span>📅 <b id="ab-dt-date"></b></span><span>🕒 <b id="ab-dt-time"></b></span>';
+    if (document.body.firstChild) document.body.insertBefore(bar, document.body.firstChild);
+    else document.body.appendChild(bar);
+    function tick() {
+      var now = new Date();
+      var dEl = document.getElementById('ab-dt-date');
+      var tEl = document.getElementById('ab-dt-time');
+      if (dEl) dEl.textContent = now.toLocaleDateString('en-IN', { weekday: 'short', day: '2-digit', month: 'short', year: 'numeric' });
+      if (tEl) tEl.textContent = now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true }).toUpperCase();
+    }
+    tick();
+    setInterval(tick, 1000);
+  }
+
+  /* ---------- SMART 15-MIN IDLE AUTO-LOGOUT ---------- */
+  var IDLE_LIMIT_SEC = 15 * 60;
+  var idleRemaining = IDLE_LIMIT_SEC;
+  var idleTickHandle = null;
+
+  function fmtSec(sec) {
+    var m = Math.floor(sec / 60);
+    var r = sec % 60;
+    return (m < 10 ? '0' : '') + m + ':' + (r < 10 ? '0' : '') + r;
+  }
+
+  function resetIdleTimer() {
+    if (!state.profile || !state.lockEnabled) return;
+    idleRemaining = IDLE_LIMIT_SEC;
+    updateIdleUI();
+  }
+
+  function updateIdleUI() {
+    var t = document.getElementById('ab-ps-timer');
+    if (t) {
+      t.textContent = (idleRemaining <= 60 ? 'Idle ' : 'Active ') + fmtSec(idleRemaining);
+      t.classList.toggle('warn', idleRemaining <= 60);
+    }
+    var ban = document.getElementById('ab-ps-idle-ban');
+    if (!state.lockEnabled || !state.profile || idleRemaining > 60 || idleRemaining <= 0) {
+      if (ban) ban.remove();
+      return;
+    }
+    if (!ban) {
+      ban = document.createElement('div');
+      ban.id = 'ab-ps-idle-ban';
+      ban.className = 'ab-ps-idle-ban';
+      var vbar = document.getElementById('ab-ps-vbar');
+      if (vbar && vbar.parentNode) vbar.parentNode.insertBefore(ban, vbar.nextSibling);
+      else document.body.insertBefore(ban, document.body.firstChild);
+    }
+    ban.innerHTML = '<span>⚠️ No activity detected — auto-logging out in <b>' + idleRemaining + 's</b> for safety.</span>' +
+      '<button type="button" id="ab-ps-keep-working">Keep Working</button>';
+    var kw = document.getElementById('ab-ps-keep-working');
+    if (kw) kw.onclick = resetIdleTimer;
+  }
+
+  function startIdleWatcher() {
+    if (idleTickHandle) return;
+    ['click', 'keydown', 'input', 'touchstart', 'scroll'].forEach(function (evName) {
+      document.addEventListener(evName, function (e) {
+        if (e.target && e.target.closest && (e.target.closest('#ab-ps-idle-ban') || e.target.closest('#ab-ps-logout-btn'))) return;
+        if (state.profile && state.lockEnabled && idleRemaining > 0) {
+          if (idleRemaining > 60) idleRemaining = IDLE_LIMIT_SEC;
+        }
+      }, { passive: true });
+    });
+    idleTickHandle = setInterval(function () {
+      if (!state.lockEnabled || !state.profile) {
+        idleRemaining = IDLE_LIMIT_SEC;
+        updateIdleUI();
+        return;
+      }
+      if (!isStandalonePaperPage()) return;
+      idleRemaining = Math.max(0, idleRemaining - 1);
+      updateIdleUI();
+      if (idleRemaining === 0) {
+        logout();
+        showMsg('Session locked automatically after 15 minutes of inactivity.', 'ok');
+      }
+    }, 1000);
+  }
+
+  /* ---------- EXIT SAFETY REMINDER (on leaving Paper Studio) ---------- */
+  function openExitReminder(targetHref) {
+    var existing = document.getElementById('ab-ps-exit-ov');
+    if (existing) existing.remove();
+    var ov = document.createElement('div');
+    ov.id = 'ab-ps-exit-ov';
+    ov.className = 'ab-ps-overlay';
+    ov.innerHTML =
+      '<div class="ab-ps-card" role="dialog" aria-modal="true">' +
+        '<h2 class="ab-ps-title">Wait — you are still signed in!</h2>' +
+        '<p class="ab-ps-sub">If you are on a school or shared computer, please log out so students cannot open Paper Studio after you leave.</p>' +
+        '<button type="button" class="ab-ps-btn" style="background:#dc2626" id="ab-ex-logout">Logout &amp; Go to Website (Safe)</button>' +
+        '<button type="button" class="ab-ps-btn ab-ps-btn-ghost" id="ab-ex-stay">Stay Logged In (Auto-lock in 15 min)</button>' +
+      '</div>';
+    document.body.appendChild(ov);
+    document.getElementById('ab-ex-logout').onclick = async function () {
+      ov.remove();
+      await logout();
+      if (targetHref) window.location.href = targetHref;
+    };
+    document.getElementById('ab-ex-stay').onclick = function () {
+      ov.remove();
+      if (targetHref) window.location.href = targetHref;
+    };
+  }
+
   /* ---------- INIT ---------- */
   async function init() {
     injectStyles();
+    mountDateTimeStrip();
     attachInterceptors();
+    startIdleWatcher();
     await refreshLockStatus();
 
     // Clear session automatically if user closed tab without "Keep me signed in"
