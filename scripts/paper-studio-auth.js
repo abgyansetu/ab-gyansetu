@@ -25,6 +25,8 @@
     user: null,
     profile: null,
     pendingEmail: '',
+    resetEmail: '',
+    recoveryByLink: false,
     pendingProfile: null,
     activeMode: 'sign', // 'sign' | 'reg' | 'otp' | 'forgot'
     showPreparedOnStudent: false
@@ -389,21 +391,28 @@
           '<button type="button" class="ab-ps-btn ab-ps-btn-ghost" id="ab-btn-otp-signin">← Back to Sign In</button>' +
         '</div>' +
 
-        /* Forgot Password */
+        /* Forgot Password (Step 1: Enter Email -> Send 6-Digit OTP) */
         '<div id="ab-ps-forgot" class="ab-ps-hidden">' +
           '<label class="ab-ps-lbl">Registered Email Address</label>' +
           '<input class="ab-ps-in" type="email" id="ab-fg-email" placeholder="name@gmail.com">' +
-          '<button type="button" class="ab-ps-btn" id="ab-btn-forgot">Send Password Reset Link →</button>' +
+          '<button type="button" class="ab-ps-btn ab-ps-btn-amber" id="ab-btn-forgot">Send 6-Digit Reset OTP →</button>' +
           '<button type="button" class="ab-ps-btn ab-ps-btn-ghost" id="ab-btn-fg-back">← Back to Sign In</button>' +
         '</div>' +
 
-        /* Set New Password (opened from reset email link) */
+        /* Reset Password (Step 2: 6-Digit OTP + New Password) */
         '<div id="ab-ps-reset" class="ab-ps-hidden">' +
+          '<p class="ab-ps-sub" style="margin-bottom:6px">Enter the 6-digit reset OTP sent from <b>AB GyanSetu</b> to <b id="ab-rs-email">your email</b> and set a new password.</p>' +
+          '<div id="ab-rs-otp-wrap">' +
+            '<label class="ab-ps-lbl">6-Digit Reset OTP <span class="ab-ps-req">*</span></label>' +
+            '<input class="ab-ps-in ab-ps-otp" type="text" id="ab-rs-otp" maxlength="6" placeholder="000000" inputmode="numeric" autocomplete="one-time-code">' +
+          '</div>' +
           '<label class="ab-ps-lbl">Create New Password <span class="ab-ps-req">*</span></label>' +
           '<input class="ab-ps-in" type="password" id="ab-rs-pw1" placeholder="Minimum 6 characters" autocomplete="new-password">' +
           '<label class="ab-ps-lbl">Confirm New Password <span class="ab-ps-req">*</span></label>' +
           '<input class="ab-ps-in" type="password" id="ab-rs-pw2" placeholder="Re-enter new password" autocomplete="new-password">' +
-          '<button type="button" class="ab-ps-btn ab-ps-btn-amber" id="ab-btn-reset-save">Update Password &amp; Unlock →</button>' +
+          '<button type="button" class="ab-ps-btn ab-ps-btn-amber" id="ab-btn-reset-save">Verify OTP &amp; Update Password →</button>' +
+          '<button type="button" class="ab-ps-btn ab-ps-btn-ghost" id="ab-btn-rs-resend">Resend Reset OTP</button>' +
+          '<button type="button" class="ab-ps-btn ab-ps-btn-ghost" id="ab-btn-rs-back">← Back to Sign In</button>' +
         '</div>' +
 
         '<div id="ab-ps-msg" class="ab-ps-msg ab-ps-hidden"></div>' +
@@ -411,7 +420,13 @@
 
     document.body.appendChild(ov);
     bindGateEvents();
-    if (forcedMode) setMode(forcedMode);
+    if (forcedMode) {
+      setMode(forcedMode);
+      if (forcedMode === 'reset') {
+        var wrap = document.getElementById('ab-rs-otp-wrap');
+        if (wrap) wrap.classList.toggle('ab-ps-hidden', !!state.recoveryByLink);
+      }
+    }
   }
 
   function bindGateEvents() {
@@ -447,6 +462,10 @@
     document.getElementById('ab-btn-forgot').onclick = handleForgot;
     var btnResetSave = document.getElementById('ab-btn-reset-save');
     if (btnResetSave) btnResetSave.onclick = handleResetPassword;
+    var btnRsResend = document.getElementById('ab-btn-rs-resend');
+    if (btnRsResend) btnRsResend.onclick = handleResendResetOtp;
+    var btnRsBack = document.getElementById('ab-btn-rs-back');
+    if (btnRsBack) btnRsBack.onclick = function () { setMode('sign'); };
   }
 
   async function saveProfileRow(user, profileData, verified) {
@@ -600,14 +619,30 @@
     var btn = document.getElementById('ab-btn-forgot');
     btn.disabled = true;
     try {
-      var res = await sb.auth.resetPasswordForEmail(email, {
-        redirectTo: window.location.origin + window.location.pathname
-      });
-      if (res.error) showMsg(res.error.message || 'Could not send reset link.', 'err');
-      else showMsg('Password reset link sent from AB GyanSetu! Open your inbox (or spam folder) and click the link.', 'ok');
+      var res = await sb.auth.resetPasswordForEmail(email);
+      if (res.error) {
+        showMsg(res.error.message || 'Could not send reset OTP.', 'err');
+        return;
+      }
+      state.resetEmail = email;
+      state.recoveryByLink = false;
+      var rsMail = document.getElementById('ab-rs-email');
+      if (rsMail) rsMail.textContent = email;
+      var wrap = document.getElementById('ab-rs-otp-wrap');
+      if (wrap) wrap.classList.remove('ab-ps-hidden');
+      setMode('reset');
+      showMsg('6-digit reset OTP sent from AB GyanSetu! Check your inbox (or spam folder).', 'ok');
     } finally {
       btn.disabled = false;
     }
+  }
+
+  async function handleResendResetOtp() {
+    var sb = getSb();
+    if (!sb || !state.resetEmail) return showMsg('Please go back and enter your email first.', 'err');
+    var res = await sb.auth.resetPasswordForEmail(state.resetEmail);
+    if (res.error) showMsg(res.error.message || 'Could not resend OTP.', 'err');
+    else showMsg('New 6-digit reset OTP sent! Check your inbox (or spam folder).', 'ok');
   }
 
   async function handleResetPassword() {
@@ -615,16 +650,35 @@
     if (!sb) return showMsg('Auth service is not ready yet.', 'err');
     var p1 = document.getElementById('ab-rs-pw1').value;
     var p2 = document.getElementById('ab-rs-pw2').value;
+    var tokenEl = document.getElementById('ab-rs-otp');
+    var token = tokenEl ? tokenEl.value.replace(/\D/g, '') : '';
+
+    if (!state.recoveryByLink && token.length !== 6) {
+      return showMsg('Please enter the 6-digit reset OTP from your email.', 'err');
+    }
     if (p1.length < 6) return showMsg('Password must be at least 6 characters.', 'err');
     if (p1 !== p2) return showMsg('Passwords do not match. Please re-enter.', 'err');
+
     var btn = document.getElementById('ab-btn-reset-save');
     btn.disabled = true;
     try {
+      if (!state.recoveryByLink) {
+        var vRes = await sb.auth.verifyOtp({
+          email: state.resetEmail,
+          token: token,
+          type: 'recovery'
+        });
+        if (vRes.error) {
+          showMsg(vRes.error.message || 'Invalid or expired 6-digit OTP.', 'err');
+          return;
+        }
+      }
       var res = await sb.auth.updateUser({ password: p1 });
       if (res.error) {
-        showMsg(res.error.message || 'Could not update password. Please request a new reset link.', 'err');
+        showMsg(res.error.message || 'Could not update password. Please request a new OTP.', 'err');
         return;
       }
+      state.recoveryByLink = false;
       await loadSessionAndProfile();
       try {
         if (window.location.hash && /type=recovery/i.test(window.location.hash)) {
@@ -695,11 +749,13 @@
     if (sb && sb.auth && typeof sb.auth.onAuthStateChange === 'function') {
       sb.auth.onAuthStateChange(function (event) {
         if (event === 'PASSWORD_RECOVERY') {
+          state.recoveryByLink = true;
           openGate(null, 'reset');
         }
       });
     }
     if (isRecoveryUrl) {
+      state.recoveryByLink = true;
       openGate(null, 'reset');
     } else if (state.lockEnabled) {
       await loadSessionAndProfile();
