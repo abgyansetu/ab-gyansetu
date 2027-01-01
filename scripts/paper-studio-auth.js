@@ -151,9 +151,14 @@
     }) : null;
     try {
       if (state.profile) {
-        sessionStorage.setItem('ab_teacher_profile', JSON.stringify(window.AB_TEACHER_PROFILE));
+        var ser = JSON.stringify(window.AB_TEACHER_PROFILE);
+        sessionStorage.setItem('ab_teacher_profile', ser);
+        if (sessionStorage.getItem('ab_ps_temp_session') !== '1') {
+          localStorage.setItem('ab_teacher_profile_keep', ser);
+        }
       } else {
         sessionStorage.removeItem('ab_teacher_profile');
+        localStorage.removeItem('ab_teacher_profile_keep');
       }
     } catch (_e) {}
     try {
@@ -165,7 +170,20 @@
 
   async function loadSessionAndProfile() {
     var sb = getSb();
-    if (!sb) return null;
+    if (!sb) {
+      // Standalone paper-setter.html fallback: read verified session from index.html
+      try {
+        var cached = sessionStorage.getItem('ab_teacher_profile') || localStorage.getItem('ab_teacher_profile_keep');
+        if (cached) {
+          state.profile = JSON.parse(cached);
+          state.showPreparedOnStudent = !!state.profile.showPreparedOnStudent;
+          renderVerifiedBar();
+          autoFillFields();
+          return state.profile;
+        }
+      } catch (_e) {}
+      return null;
+    }
     try {
       var sess = await sb.auth.getSession();
       var user = sess && sess.data && sess.data.session ? sess.data.session.user : null;
@@ -717,6 +735,10 @@
     try { sessionStorage.removeItem('ab_ps_temp_session'); } catch (_e) {}
     publishProfile();
     if (isStandalonePaperPage() && state.lockEnabled) {
+      if (!getSb()) {
+        window.location.href = 'index.html';
+        return;
+      }
       openGate();
     }
   }
@@ -902,6 +924,10 @@
     } else if (state.lockEnabled) {
       await loadSessionAndProfile();
       if (isStandalonePaperPage() && !state.profile) {
+        if (!getSb()) {
+          window.location.href = 'index.html';
+          return;
+        }
         openGate();
       }
     }
