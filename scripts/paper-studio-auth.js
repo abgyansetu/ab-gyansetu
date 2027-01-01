@@ -87,8 +87,12 @@
       window.client
     ];
     for (var i = 0; i < candidates.length; i++) {
-      if (candidates[i] && candidates[i].auth && typeof candidates[i].from === 'function') {
-        cachedClient = candidates[i];
+      var cand = candidates[i];
+      if (typeof cand === 'function') {
+        try { cand = cand(); } catch (_e) { cand = null; }
+      }
+      if (cand && cand.auth && typeof cand.from === 'function') {
+        cachedClient = cand;
         return cachedClient;
       }
     }
