@@ -375,12 +375,14 @@
           '<button type="button" class="ab-ps-btn ab-ps-btn-amber" id="ab-btn-reg">Create Account &amp; Verify Email →</button>' +
         '</div>' +
 
-        /* 1-Time Email Confirmation Link */
+        /* 1-Time Email Verification (6-Digit OTP + Link) */
         '<div id="ab-ps-otp" class="ab-ps-hidden">' +
-          '<label class="ab-ps-lbl">Confirm Your Email (1-Time Only)</label>' +
-          '<p class="ab-ps-sub" style="margin-bottom:8px">We sent a confirmation link to <b id="ab-otp-email"></b>. Open your inbox (or spam folder), tap <b>Confirm email address</b>, then tap <b>Sign In</b> below.</p>' +
-          '<button type="button" class="ab-ps-btn ab-ps-btn-amber" id="ab-btn-otp-signin">I Confirmed — Go to Sign In →</button>' +
-          '<button type="button" class="ab-ps-btn ab-ps-btn-ghost" id="ab-btn-otp-resend">Resend Verification Email</button>' +
+          '<label class="ab-ps-lbl">Enter 6-Digit Email OTP (1-Time Only)</label>' +
+          '<p class="ab-ps-sub" style="margin-bottom:8px">We sent a 6-digit verification code from <b>AB GyanSetu</b> to <b id="ab-otp-email"></b>. Enter it below (or click the link in your email).</p>' +
+          '<input class="ab-ps-in ab-ps-otp" type="text" id="ab-otp-code" maxlength="6" placeholder="000000" inputmode="numeric">' +
+          '<button type="button" class="ab-ps-btn ab-ps-btn-amber" id="ab-btn-otp">Verify OTP &amp; Unlock →</button>' +
+          '<button type="button" class="ab-ps-btn ab-ps-btn-ghost" id="ab-btn-otp-resend">Resend OTP Email</button>' +
+          '<button type="button" class="ab-ps-btn ab-ps-btn-ghost" id="ab-btn-otp-signin">← Back to Sign In</button>' +
         '</div>' +
 
         /* Forgot Password */
@@ -530,7 +532,7 @@
       } else {
         document.getElementById('ab-otp-email').textContent = email;
         setMode('otp');
-        showMsg('Confirmation link sent! Tap Confirm email address in your inbox, then Sign In.', 'ok');
+        showMsg('6-digit OTP sent from AB GyanSetu! Check your inbox (or spam folder).', 'ok');
       }
     } finally {
       btn.disabled = false;
