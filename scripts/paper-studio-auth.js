@@ -151,11 +151,16 @@
     }) : null;
     try {
       if (state.profile) {
-        var ser = JSON.stringify(window.AB_TEACHER_PROFILE);
+        var isTemp = false;
+        try { isTemp = sessionStorage.getItem('ab_ps_temp_session') === '1'; } catch (_e) {}
+        var payload = Object.assign({}, window.AB_TEACHER_PROFILE, {
+          ab_ts: Date.now(),
+          ab_temp: isTemp
+        });
+        var ser = JSON.stringify(payload);
         sessionStorage.setItem('ab_teacher_profile', ser);
-        if (sessionStorage.getItem('ab_ps_temp_session') !== '1') {
-          localStorage.setItem('ab_teacher_profile_keep', ser);
-        }
+        // Always write to localStorage so target="_blank" tabs receive the verified session too!
+        localStorage.setItem('ab_teacher_profile_keep', ser);
       } else {
         sessionStorage.removeItem('ab_teacher_profile');
         localStorage.removeItem('ab_teacher_profile_keep');
@@ -175,11 +180,19 @@
       try {
         var cached = sessionStorage.getItem('ab_teacher_profile') || localStorage.getItem('ab_teacher_profile_keep');
         if (cached) {
-          state.profile = JSON.parse(cached);
-          state.showPreparedOnStudent = !!state.profile.showPreparedOnStudent;
-          renderVerifiedBar();
-          autoFillFields();
-          return state.profile;
+          var parsed = JSON.parse(cached);
+          // Temp sessions expire after 15 min of not refreshing; "Keep me signed in" stays active
+          if (parsed && (!parsed.ab_temp || !parsed.ab_ts || (Date.now() - parsed.ab_ts) < 15 * 60 * 1000)) {
+            state.profile = parsed;
+            state.showPreparedOnStudent = !!state.profile.showPreparedOnStudent;
+            sessionStorage.setItem('ab_teacher_profile', cached);
+            renderVerifiedBar();
+            autoFillFields();
+            return state.profile;
+          } else {
+            sessionStorage.removeItem('ab_teacher_profile');
+            localStorage.removeItem('ab_teacher_profile_keep');
+          }
         }
       } catch (_e) {}
       return null;
@@ -769,6 +782,7 @@
       ev.preventDefault();
       ev.stopPropagation();
       openGate(function () {
+        publishProfile();
         if (href && href !== '#' && target.tagName === 'A') {
           window.location.href = href;
         } else {
