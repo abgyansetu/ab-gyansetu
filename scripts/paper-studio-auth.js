@@ -36,7 +36,7 @@
   function injectStyles() {
     if (document.getElementById('ab-ps-auth-styles')) return;
     var css = [
-      '.ab-ps-overlay{position:fixed;inset:0;z-index:99990;background:rgba(8,31,58,.68);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:14px;font-family:"Segoe UI",Roboto,Arial,sans-serif}',
+      '.ab-ps-overlay{position:fixed;inset:0;z-index:99990;background:rgba(8,31,58,.68);display:flex;align-items:center;justify-content:center;padding:14px;font-family:"Segoe UI",Roboto,Arial,sans-serif}',
       '.ab-ps-card{width:100%;max-width:440px;max-height:92vh;overflow-y:auto;background:#fff;border:1.5px solid #dbe4ee;border-radius:16px;padding:18px;box-shadow:0 18px 46px rgba(8,31,58,.28);color:#0f2947;position:relative}',
       '.ab-ps-close{position:absolute;top:12px;right:12px;border:0;background:#f1f5f9;color:#334155;width:30px;height:30px;border-radius:50%;font-size:16px;font-weight:700;cursor:pointer}',
       '.ab-ps-badge{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:800;padding:3px 9px;border-radius:999px;background:#fef3c7;color:#92400e;border:1px solid #fcd34d;margin-bottom:8px}',
@@ -120,6 +120,17 @@
 
   /* ---------- HIDDEN BACKEND LOCK CHECK ---------- */
   async function refreshLockStatus() {
+    try {
+      var cRaw = sessionStorage.getItem('ab_ps_lock_cache');
+      if (cRaw) {
+        var cObj = JSON.parse(cRaw);
+        if (cObj && (Date.now() - cObj.ts) < 120000 && typeof cObj.val === 'boolean') {
+          state.lockEnabled = cObj.val;
+          state.lockChecked = true;
+          return state.lockEnabled;
+        }
+      }
+    } catch (_e) {}
     var sb = getSb();
     if (!sb) {
       state.lockEnabled = FALLBACK_PAPER_LOCK_ENABLED;
@@ -134,6 +145,7 @@
         .maybeSingle();
       if (!res.error && res.data && typeof res.data.value_bool === 'boolean') {
         state.lockEnabled = res.data.value_bool;
+        try { sessionStorage.setItem('ab_ps_lock_cache', JSON.stringify({ val: state.lockEnabled, ts: Date.now() })); } catch (_e) {}
       } else {
         state.lockEnabled = FALLBACK_PAPER_LOCK_ENABLED;
       }
@@ -749,7 +761,7 @@
     publishProfile();
     if (isStandalonePaperPage() && state.lockEnabled) {
       if (!getSb()) {
-        window.location.href = 'index.html';
+        showStandaloneSignInCard();
         return;
       }
       openGate();
@@ -806,10 +818,10 @@
       var dEl = document.getElementById('ab-dt-date');
       var tEl = document.getElementById('ab-dt-time');
       if (dEl) dEl.textContent = now.toLocaleDateString('en-IN', { weekday: 'short', day: '2-digit', month: 'short', year: 'numeric' });
-      if (tEl) tEl.textContent = now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true }).toUpperCase();
+      if (tEl) tEl.textContent = now.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: true }).toUpperCase();
     }
     tick();
-    setInterval(tick, 1000);
+    setInterval(tick, 30000);
   }
 
   /* ---------- SMART 15-MIN IDLE AUTO-LOGOUT ---------- */
@@ -855,29 +867,23 @@
   }
 
   function startIdleWatcher() {
-    if (idleTickHandle) return;
-    ['click', 'keydown', 'input', 'touchstart', 'scroll'].forEach(function (evName) {
+    if (idleTickHandle || !isStandalonePaperPage()) return;
+    var lastAct = Date.now();
+    ['click', 'keydown', 'touchstart'].forEach(function (evName) {
       document.addEventListener(evName, function (e) {
         if (e.target && e.target.closest && (e.target.closest('#ab-ps-idle-ban') || e.target.closest('#ab-ps-logout-btn'))) return;
-        if (state.profile && state.lockEnabled && idleRemaining > 0) {
-          if (idleRemaining > 60) idleRemaining = IDLE_LIMIT_SEC;
-        }
+        if (idleRemaining > 60) lastAct = Date.now();
       }, { passive: true });
     });
     idleTickHandle = setInterval(function () {
-      if (!state.lockEnabled || !state.profile) {
-        idleRemaining = IDLE_LIMIT_SEC;
-        updateIdleUI();
-        return;
-      }
-      if (!isStandalonePaperPage()) return;
-      idleRemaining = Math.max(0, idleRemaining - 1);
+      if (!state.lockEnabled || !state.profile) return;
+      var elapsed = Math.floor((Date.now() - lastAct) / 1000);
+      idleRemaining = Math.max(0, IDLE_LIMIT_SEC - elapsed);
       updateIdleUI();
       if (idleRemaining === 0) {
         logout();
-        showMsg('Session locked automatically after 15 minutes of inactivity.', 'ok');
       }
-    }, 1000);
+    }, 15000);
   }
 
   /* ---------- EXIT SAFETY REMINDER (on leaving Paper Studio) ---------- */
@@ -906,12 +912,42 @@
     };
   }
 
+  function showStandaloneSignInCard() {
+    if (document.getElementById('ab-ps-overlay')) return;
+    var ov = document.createElement('div');
+    ov.id = 'ab-ps-overlay';
+    ov.className = 'ab-ps-overlay';
+    ov.innerHTML =
+      '<div class="ab-ps-card" role="dialog" aria-modal="true">' +
+        '<span class="ab-ps-badge">🔒 Teachers Only</span>' +
+        '<h2 class="ab-ps-title">Sign In Required</h2>' +
+        '<p class="ab-ps-sub">Please sign in from the homepage to unlock KVS Paper Studio. Lesson Plans, TLM Studio, Notes, Grammar &amp; Worksheets stay open to everyone.</p>' +
+        '<a href="index.html" class="ab-ps-btn" style="display:block;text-align:center;text-decoration:none">Go to Homepage to Sign In →</a>' +
+      '</div>';
+    document.body.appendChild(ov);
+  }
+
   /* ---------- INIT ---------- */
   async function init() {
     injectStyles();
     mountDateTimeStrip();
     attachInterceptors();
     startIdleWatcher();
+    // Instant local restore on paper-setter.html (zero network wait, zero redirect loop)
+    if (isStandalonePaperPage()) {
+      try {
+        var instantRaw = sessionStorage.getItem('ab_teacher_profile') || localStorage.getItem('ab_teacher_profile_keep');
+        if (instantRaw) {
+          var instObj = JSON.parse(instantRaw);
+          if (instObj && instObj.email) {
+            state.profile = instObj;
+            state.showPreparedOnStudent = !!instObj.showPreparedOnStudent;
+            renderVerifiedBar();
+            autoFillFields();
+          }
+        }
+      } catch (_e) {}
+    }
     await refreshLockStatus();
 
     // Clear session automatically if user closed tab without "Keep me signed in"
@@ -939,7 +975,7 @@
       await loadSessionAndProfile();
       if (isStandalonePaperPage() && !state.profile) {
         if (!getSb()) {
-          window.location.href = 'index.html';
+          showStandaloneSignInCard();
           return;
         }
         openGate();
