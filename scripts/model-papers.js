@@ -205,9 +205,15 @@
       var txt = (el.textContent || '').trim();
       if (/activities?\s*(&|and)\s*projects?/i.test(txt) && txt.length < 180) {
         el.dataset.abMpBound = '1';
-        el.querySelectorAll('h1,h2,h3,h4,b,strong,span').forEach(function (node) {
-          if (node.children.length === 0 && /activities?\s*(&|and)\s*projects?/i.test(node.textContent || '')) {
+        el.querySelectorAll('h1,h2,h3,h4,b,strong,span,p,small,div').forEach(function (node) {
+          if (node.children.length !== 0) return;
+          var nt = node.textContent || '';
+          if (/activities?\s*(&|and)\s*projects?/i.test(nt)) {
             node.textContent = 'Model Papers';
+          } else if (/creative classroom activities|pbl ideas/i.test(nt)) {
+            node.textContent = 'Class 1–5 PT-1, Half Yearly, PT-2 & Annual papers';
+          } else if (/explore activities/i.test(nt)) {
+            node.textContent = 'Open Model Papers →';
           }
         });
         if (el.children.length === 0 && /activities?\s*(&|and)\s*projects?/i.test(txt)) {
@@ -224,8 +230,6 @@
 
   function init() {
     upgradeActivitiesSlot();
-    setTimeout(upgradeActivitiesSlot, 800);
-    setTimeout(upgradeActivitiesSlot, 2000);
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
