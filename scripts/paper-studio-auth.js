@@ -290,17 +290,19 @@
     var fReg = document.getElementById('ab-ps-reg');
     var fOtp = document.getElementById('ab-ps-otp');
     var fFor = document.getElementById('ab-ps-forgot');
+    var fReset = document.getElementById('ab-ps-reset');
     var bSign = document.getElementById('ab-ps-tab-sign');
     var bReg = document.getElementById('ab-ps-tab-reg');
 
-    [fSign, fReg, fOtp, fFor].forEach(function (el) { if (el) el.classList.add('ab-ps-hidden'); });
-    if (sw) sw.classList.toggle('ab-ps-hidden', mode === 'otp' || mode === 'forgot');
+    [fSign, fReg, fOtp, fFor, fReset].forEach(function (el) { if (el) el.classList.add('ab-ps-hidden'); });
+    if (sw) sw.classList.toggle('ab-ps-hidden', mode === 'otp' || mode === 'forgot' || mode === 'reset');
     if (bSign) bSign.classList.toggle('on', mode === 'sign');
     if (bReg) bReg.classList.toggle('on', mode === 'reg');
     if (mode === 'sign' && fSign) fSign.classList.remove('ab-ps-hidden');
     if (mode === 'reg' && fReg) fReg.classList.remove('ab-ps-hidden');
     if (mode === 'otp' && fOtp) fOtp.classList.remove('ab-ps-hidden');
     if (mode === 'forgot' && fFor) fFor.classList.remove('ab-ps-hidden');
+    if (mode === 'reset' && fReset) fReset.classList.remove('ab-ps-hidden');
   }
 
   function closeGate() {
@@ -308,14 +310,16 @@
     if (ov) ov.remove();
   }
 
-  function openGate(onSuccess) {
-    if (!state.lockEnabled) {
-      if (typeof onSuccess === 'function') onSuccess();
-      return;
-    }
-    if (state.profile) {
-      if (typeof onSuccess === 'function') onSuccess();
-      return;
+  function openGate(onSuccess, forcedMode) {
+    if (forcedMode !== 'reset') {
+      if (!state.lockEnabled) {
+        if (typeof onSuccess === 'function') onSuccess();
+        return;
+      }
+      if (state.profile) {
+        if (typeof onSuccess === 'function') onSuccess();
+        return;
+      }
     }
     injectStyles();
     onSuccessCallback = typeof onSuccess === 'function' ? onSuccess : null;
@@ -375,11 +379,11 @@
           '<button type="button" class="ab-ps-btn ab-ps-btn-amber" id="ab-btn-reg">Create Account &amp; Verify Email →</button>' +
         '</div>' +
 
-        /* 1-Time Email Verification (6-Digit OTP + Link) */
+        /* 1-Time Email Verification (Strict 6-Digit OTP + Link) */
         '<div id="ab-ps-otp" class="ab-ps-hidden">' +
           '<label class="ab-ps-lbl">Enter 6-Digit Email OTP (1-Time Only)</label>' +
           '<p class="ab-ps-sub" style="margin-bottom:8px">We sent a 6-digit verification code from <b>AB GyanSetu</b> to <b id="ab-otp-email"></b>. Enter it below (or click the link in your email).</p>' +
-          '<input class="ab-ps-in ab-ps-otp" type="text" id="ab-otp-code" maxlength="6" placeholder="000000" inputmode="numeric">' +
+          '<input class="ab-ps-in ab-ps-otp" type="text" id="ab-otp-code" maxlength="6" placeholder="000000" inputmode="numeric" autocomplete="one-time-code">' +
           '<button type="button" class="ab-ps-btn ab-ps-btn-amber" id="ab-btn-otp">Verify OTP &amp; Unlock →</button>' +
           '<button type="button" class="ab-ps-btn ab-ps-btn-ghost" id="ab-btn-otp-resend">Resend OTP Email</button>' +
           '<button type="button" class="ab-ps-btn ab-ps-btn-ghost" id="ab-btn-otp-signin">← Back to Sign In</button>' +
@@ -393,11 +397,21 @@
           '<button type="button" class="ab-ps-btn ab-ps-btn-ghost" id="ab-btn-fg-back">← Back to Sign In</button>' +
         '</div>' +
 
+        /* Set New Password (opened from reset email link) */
+        '<div id="ab-ps-reset" class="ab-ps-hidden">' +
+          '<label class="ab-ps-lbl">Create New Password <span class="ab-ps-req">*</span></label>' +
+          '<input class="ab-ps-in" type="password" id="ab-rs-pw1" placeholder="Minimum 6 characters" autocomplete="new-password">' +
+          '<label class="ab-ps-lbl">Confirm New Password <span class="ab-ps-req">*</span></label>' +
+          '<input class="ab-ps-in" type="password" id="ab-rs-pw2" placeholder="Re-enter new password" autocomplete="new-password">' +
+          '<button type="button" class="ab-ps-btn ab-ps-btn-amber" id="ab-btn-reset-save">Update Password &amp; Unlock →</button>' +
+        '</div>' +
+
         '<div id="ab-ps-msg" class="ab-ps-msg ab-ps-hidden"></div>' +
       '</div>';
 
     document.body.appendChild(ov);
     bindGateEvents();
+    if (forcedMode) setMode(forcedMode);
   }
 
   function bindGateEvents() {
@@ -431,6 +445,8 @@
     if (btnOtpEl) btnOtpEl.onclick = handleVerifyOtp;
     document.getElementById('ab-btn-otp-resend').onclick = handleResend;
     document.getElementById('ab-btn-forgot').onclick = handleForgot;
+    var btnResetSave = document.getElementById('ab-btn-reset-save');
+    if (btnResetSave) btnResetSave.onclick = handleResetPassword;
   }
 
   async function saveProfileRow(user, profileData, verified) {
@@ -578,14 +594,48 @@
 
   async function handleForgot() {
     var sb = getSb();
-    if (!sb) return;
+    if (!sb) return showMsg('Auth service is not ready yet.', 'err');
     var email = document.getElementById('ab-fg-email').value.trim();
     if (!email || email.indexOf('@') === -1) return showMsg('Please enter your registered email address.', 'err');
-    var res = await sb.auth.resetPasswordForEmail(email, {
-      redirectTo: window.location.origin + window.location.pathname
-    });
-    if (res.error) showMsg(res.error.message || 'Could not send reset link.', 'err');
-    else showMsg('Password reset link sent to your email. Please check your inbox.', 'ok');
+    var btn = document.getElementById('ab-btn-forgot');
+    btn.disabled = true;
+    try {
+      var res = await sb.auth.resetPasswordForEmail(email, {
+        redirectTo: window.location.origin + window.location.pathname
+      });
+      if (res.error) showMsg(res.error.message || 'Could not send reset link.', 'err');
+      else showMsg('Password reset link sent from AB GyanSetu! Open your inbox (or spam folder) and click the link.', 'ok');
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
+  async function handleResetPassword() {
+    var sb = getSb();
+    if (!sb) return showMsg('Auth service is not ready yet.', 'err');
+    var p1 = document.getElementById('ab-rs-pw1').value;
+    var p2 = document.getElementById('ab-rs-pw2').value;
+    if (p1.length < 6) return showMsg('Password must be at least 6 characters.', 'err');
+    if (p1 !== p2) return showMsg('Passwords do not match. Please re-enter.', 'err');
+    var btn = document.getElementById('ab-btn-reset-save');
+    btn.disabled = true;
+    try {
+      var res = await sb.auth.updateUser({ password: p1 });
+      if (res.error) {
+        showMsg(res.error.message || 'Could not update password. Please request a new reset link.', 'err');
+        return;
+      }
+      await loadSessionAndProfile();
+      try {
+        if (window.location.hash && /type=recovery/i.test(window.location.hash)) {
+          history.replaceState(null, '', window.location.pathname + window.location.search);
+        }
+      } catch (_e) {}
+      closeGate();
+      alert('Password updated successfully! You are now signed in.');
+    } finally {
+      btn.disabled = false;
+    }
   }
 
   async function logout() {
@@ -639,7 +689,19 @@
       }
     } catch (_e) {}
 
-    if (state.lockEnabled) {
+    var sb = getSb();
+    var isRecoveryUrl = /type=recovery/i.test(window.location.hash || '') ||
+                        /type=recovery/i.test(window.location.search || '');
+    if (sb && sb.auth && typeof sb.auth.onAuthStateChange === 'function') {
+      sb.auth.onAuthStateChange(function (event) {
+        if (event === 'PASSWORD_RECOVERY') {
+          openGate(null, 'reset');
+        }
+      });
+    }
+    if (isRecoveryUrl) {
+      openGate(null, 'reset');
+    } else if (state.lockEnabled) {
       await loadSessionAndProfile();
       if (isStandalonePaperPage() && !state.profile) {
         openGate();
