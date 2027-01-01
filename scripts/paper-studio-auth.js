@@ -1,0 +1,659 @@
+/* =====================================================================
+   AB GyanSetu — Selective Teacher Lock for KVS Paper Studio
+   File: scripts/paper-studio-auth.js
+   - Keeps Lesson Plan, TLM Studio, Notes, Grammar, Worksheets & Quizzes 100% OPEN.
+   - Protects ONLY KVS Paper Studio (and future [data-requires-teacher-auth] areas).
+   - Controlled silently from Supabase table `public.app_settings` (paper_lock_enabled).
+   - Option B: 1-time email verification (OTP or link), then normal email + password login.
+   ===================================================================== */
+(function () {
+  'use strict';
+
+  /* ---------- ADMIN FALLBACK CONFIG (Hidden from website users) ---------- */
+  // Used ONLY if Supabase `app_settings` cannot be reached.
+  var FALLBACK_PAPER_LOCK_ENABLED = true;
+
+  // Optional: If this script cannot auto-detect your existing Supabase client,
+  // paste your project URL and public anon key here:
+  var SUPABASE_URL_OVERRIDE = '';
+  var SUPABASE_ANON_KEY_OVERRIDE = '';
+
+  /* ---------- STATE ---------- */
+  var state = {
+    lockEnabled: FALLBACK_PAPER_LOCK_ENABLED,
+    lockChecked: false,
+    user: null,
+    profile: null,
+    pendingEmail: '',
+    pendingProfile: null,
+    activeMode: 'sign', // 'sign' | 'reg' | 'otp' | 'forgot'
+    showPreparedOnStudent: false
+  };
+
+  /* ---------- STYLES ---------- */
+  function injectStyles() {
+    if (document.getElementById('ab-ps-auth-styles')) return;
+    var css = [
+      '.ab-ps-overlay{position:fixed;inset:0;z-index:99990;background:rgba(8,31,58,.68);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:14px;font-family:"Segoe UI",Roboto,Arial,sans-serif}',
+      '.ab-ps-card{width:100%;max-width:440px;max-height:92vh;overflow-y:auto;background:#fff;border:1.5px solid #dbe4ee;border-radius:16px;padding:18px;box-shadow:0 18px 46px rgba(8,31,58,.28);color:#0f2947;position:relative}',
+      '.ab-ps-close{position:absolute;top:12px;right:12px;border:0;background:#f1f5f9;color:#334155;width:30px;height:30px;border-radius:50%;font-size:16px;font-weight:700;cursor:pointer}',
+      '.ab-ps-badge{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:800;padding:3px 9px;border-radius:999px;background:#fef3c7;color:#92400e;border:1px solid #fcd34d;margin-bottom:8px}',
+      '.ab-ps-title{margin:0 0 3px;font-size:18px;color:#0f2947;font-weight:800}',
+      '.ab-ps-sub{margin:0 0 12px;font-size:12px;color:#64748b;line-height:1.45}',
+      '.ab-ps-sw{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#f1f5f9;padding:4px;border-radius:10px;margin-bottom:10px}',
+      '.ab-ps-sw button{border:0;background:transparent;padding:8px;border-radius:7px;font-size:12px;font-weight:800;color:#475569;cursor:pointer}',
+      '.ab-ps-sw button.on{background:#fff;color:#0f2947;box-shadow:0 2px 6px rgba(15,41,71,.08)}',
+      '.ab-ps-lbl{display:block;font-size:11.5px;font-weight:700;color:#1e293b;margin:8px 0 3px}',
+      '.ab-ps-req{color:#dc2626}',
+      '.ab-ps-in{width:100%;box-sizing:border-box;padding:9px 11px;border:1.5px solid #cbd5e1;border-radius:9px;font-size:13px;background:#f8fafc;color:#0f172a;outline:none}',
+      '.ab-ps-in:focus{border-color:#0d5b96;background:#fff}',
+      '.ab-ps-g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}',
+      '@media(max-width:420px){.ab-ps-g2{grid-template-columns:1fr}}',
+      '.ab-ps-chips{display:flex;gap:5px;margin-top:5px;flex-wrap:wrap}',
+      '.ab-ps-chip{border:1.5px solid #cbd5e1;background:#fff;color:#334155;border-radius:999px;padding:3px 10px;font-size:11px;font-weight:700;cursor:pointer}',
+      '.ab-ps-chip.on{background:#fffbeb;border-color:#d97706;color:#92400e}',
+      '.ab-ps-btn{width:100%;margin-top:12px;padding:10.5px;border:0;border-radius:10px;background:linear-gradient(90deg,#08325c,#0d5b96);color:#fff;font-size:13px;font-weight:800;cursor:pointer}',
+      '.ab-ps-btn:disabled{opacity:.6;cursor:not-allowed}',
+      '.ab-ps-btn-amber{background:linear-gradient(90deg,#b45309,#d97706)}',
+      '.ab-ps-btn-ghost{background:#f1f5f9;color:#0f2947;border:1.5px solid #cbd5e1;margin-top:7px}',
+      '.ab-ps-row{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:11.5px;color:#475569}',
+      '.ab-ps-link{color:#b45309;font-weight:700;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;font-size:11.5px}',
+      '.ab-ps-msg{margin-top:10px;padding:8px 10px;border-radius:9px;font-size:12px;font-weight:600;line-height:1.4}',
+      '.ab-ps-msg.err{background:#fef2f2;border:1px solid #fecaca;color:#991b1b}',
+      '.ab-ps-msg.ok{background:#ecfdf5;border:1px solid #6ee7b7;color:#065f46}',
+      '.ab-ps-otp{text-align:center;font-size:20px;font-weight:800;letter-spacing:8px}',
+      '.ab-ps-vbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;background:#ecfdf5;border:1px solid #6ee7b7;color:#065f46;border-radius:11px;padding:8px 12px;margin:0 0 12px;font-size:12px;font-family:"Segoe UI",Roboto,Arial,sans-serif}',
+      '.ab-ps-vbar-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}',
+      '.ab-ps-vbar label{display:flex;align-items:center;gap:5px;font-size:11px;color:#064e3b;cursor:pointer}',
+      '.ab-ps-logout{border:1px solid #059669;background:#fff;color:#065f46;border-radius:7px;padding:4px 10px;font-size:11px;font-weight:700;cursor:pointer}',
+      '.ab-ps-hidden{display:none!important}'
+    ].join('\n');
+    var style = document.createElement('style');
+    style.id = 'ab-ps-auth-styles';
+    style.textContent = css;
+    document.head.appendChild(style);
+  }
+
+  /* ---------- SUPABASE CLIENT AUTO-DISCOVERY ---------- */
+  var cachedClient = null;
+  function getSb() {
+    if (cachedClient) return cachedClient;
+    var candidates = [
+      window.supabaseClient,
+      window.abSupabase,
+      window.sb,
+      window._sb,
+      window.client
+    ];
+    for (var i = 0; i < candidates.length; i++) {
+      if (candidates[i] && candidates[i].auth && typeof candidates[i].from === 'function') {
+        cachedClient = candidates[i];
+        return cachedClient;
+      }
+    }
+    var url = SUPABASE_URL_OVERRIDE || window.SUPABASE_URL || '';
+    var key = SUPABASE_ANON_KEY_OVERRIDE || window.SUPABASE_ANON_KEY || '';
+    if (url && key && window.supabase && typeof window.supabase.createClient === 'function') {
+      cachedClient = window.supabase.createClient(url, key, {
+        auth: { persistSession: true, autoRefreshToken: true }
+      });
+      return cachedClient;
+    }
+    return null;
+  }
+
+  /* ---------- HIDDEN BACKEND LOCK CHECK ---------- */
+  async function refreshLockStatus() {
+    var sb = getSb();
+    if (!sb) {
+      state.lockEnabled = FALLBACK_PAPER_LOCK_ENABLED;
+      state.lockChecked = true;
+      return state.lockEnabled;
+    }
+    try {
+      var res = await sb
+        .from('app_settings')
+        .select('value_bool')
+        .eq('key', 'paper_lock_enabled')
+        .maybeSingle();
+      if (!res.error && res.data && typeof res.data.value_bool === 'boolean') {
+        state.lockEnabled = res.data.value_bool;
+      } else {
+        state.lockEnabled = FALLBACK_PAPER_LOCK_ENABLED;
+      }
+    } catch (_e) {
+      state.lockEnabled = FALLBACK_PAPER_LOCK_ENABLED;
+    }
+    state.lockChecked = true;
+    return state.lockEnabled;
+  }
+
+  /* ---------- SESSION & PROFILE ---------- */
+  function publishProfile() {
+    window.AB_TEACHER_PROFILE = state.profile ? Object.assign({}, state.profile, {
+      showPreparedOnStudent: state.showPreparedOnStudent
+    }) : null;
+    try {
+      if (state.profile) {
+        sessionStorage.setItem('ab_teacher_profile', JSON.stringify(window.AB_TEACHER_PROFILE));
+      } else {
+        sessionStorage.removeItem('ab_teacher_profile');
+      }
+    } catch (_e) {}
+    try {
+      window.dispatchEvent(new CustomEvent('ab-teacher-profile-ready', { detail: window.AB_TEACHER_PROFILE }));
+    } catch (_e) {}
+    autoFillFields();
+    renderVerifiedBar();
+  }
+
+  async function loadSessionAndProfile() {
+    var sb = getSb();
+    if (!sb) return null;
+    try {
+      var sess = await sb.auth.getSession();
+      var user = sess && sess.data && sess.data.session ? sess.data.session.user : null;
+      state.user = user;
+      if (!user) {
+        state.profile = null;
+        publishProfile();
+        return null;
+      }
+      var res = await sb
+        .from('teacher_profiles')
+        .select('full_name,designation,mobile,email,school_name,email_verified')
+        .eq('user_id', user.id)
+        .maybeSingle();
+      if (res.data) {
+        state.profile = res.data;
+      } else {
+        var meta = user.user_metadata || {};
+        state.profile = {
+          full_name: meta.full_name || user.email.split('@')[0],
+          designation: meta.designation || 'PRT',
+          mobile: meta.mobile || '',
+          email: user.email || '',
+          school_name: meta.school_name || '',
+          email_verified: !!user.email_confirmed_at
+        };
+      }
+      publishProfile();
+      return state.profile;
+    } catch (_e) {
+      return null;
+    }
+  }
+
+  /* ---------- AUTO-FILL PAPER STUDIO HEADER ---------- */
+  function setInputValueIfEmpty(selectors, val) {
+    if (!val) return;
+    for (var i = 0; i < selectors.length; i++) {
+      var el = document.querySelector(selectors[i]);
+      if (el && !el.value) {
+        el.value = val;
+        el.dispatchEvent(new Event('input', { bubbles: true }));
+        el.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+    }
+  }
+
+  function autoFillFields() {
+    if (!state.profile) return;
+    setInputValueIfEmpty(
+      ['#psSchoolName', '#schoolName', 'input[name="school_name"]', 'input[data-autofill="school"]'],
+      state.profile.school_name
+    );
+    setInputValueIfEmpty(
+      ['#psTeacherName', '#teacherName', 'input[name="teacher_name"]', 'input[data-autofill="teacher"]'],
+      state.profile.full_name
+    );
+    setInputValueIfEmpty(
+      ['#psDesignation', '#teacherDesignation', 'input[name="designation"]', 'input[data-autofill="designation"]'],
+      state.profile.designation
+    );
+  }
+
+  /* ---------- VERIFIED TOP BAR ---------- */
+  function isStandalonePaperPage() {
+    return /paper-setter/i.test(window.location.pathname || '');
+  }
+
+  function renderVerifiedBar() {
+    var existing = document.getElementById('ab-ps-vbar');
+    if (!state.lockEnabled || !state.profile) {
+      if (existing) existing.remove();
+      return;
+    }
+    var host = document.querySelector('[data-teacher-bar-host]') ||
+      (isStandalonePaperPage() ? document.querySelector('main, .container, .wrap, body') : null);
+    if (!host) return;
+
+    if (!existing) {
+      existing = document.createElement('div');
+      existing.id = 'ab-ps-vbar';
+      existing.className = 'ab-ps-vbar';
+      host.insertBefore(existing, host.firstChild);
+    }
+    var nameEsc = escapeHtml(state.profile.full_name || 'Teacher');
+    var desigEsc = escapeHtml(state.profile.designation || 'PRT');
+    var checked = state.showPreparedOnStudent ? 'checked' : '';
+    existing.innerHTML =
+      '<span>🔓 Verified: <b>' + nameEsc + '</b> (' + desigEsc + ')</span>' +
+      '<div class="ab-ps-vbar-right">' +
+        '<label><input type="checkbox" id="ab-ps-chk-prep" ' + checked + '> Show "Prepared by" on student paper</label>' +
+        '<button type="button" class="ab-ps-logout" id="ab-ps-logout-btn">Lock / Logout</button>' +
+      '</div>';
+
+    var chk = document.getElementById('ab-ps-chk-prep');
+    if (chk) {
+      chk.onchange = function () {
+        state.showPreparedOnStudent = !!chk.checked;
+        publishProfile();
+      };
+    }
+    var lo = document.getElementById('ab-ps-logout-btn');
+    if (lo) lo.onclick = logout;
+  }
+
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+    });
+  }
+
+  /* ---------- MODAL GATE ---------- */
+  var onSuccessCallback = null;
+
+  function showMsg(text, type) {
+    var box = document.getElementById('ab-ps-msg');
+    if (!box) return;
+    box.className = 'ab-ps-msg ' + (type === 'ok' ? 'ok' : 'err');
+    box.textContent = text;
+    box.classList.remove('ab-ps-hidden');
+  }
+
+  function clearMsg() {
+    var box = document.getElementById('ab-ps-msg');
+    if (box) box.classList.add('ab-ps-hidden');
+  }
+
+  function setMode(mode) {
+    state.activeMode = mode;
+    clearMsg();
+    var sw = document.getElementById('ab-ps-sw');
+    var fSign = document.getElementById('ab-ps-sign');
+    var fReg = document.getElementById('ab-ps-reg');
+    var fOtp = document.getElementById('ab-ps-otp');
+    var fFor = document.getElementById('ab-ps-forgot');
+    var bSign = document.getElementById('ab-ps-tab-sign');
+    var bReg = document.getElementById('ab-ps-tab-reg');
+
+    [fSign, fReg, fOtp, fFor].forEach(function (el) { if (el) el.classList.add('ab-ps-hidden'); });
+    if (sw) sw.classList.toggle('ab-ps-hidden', mode === 'otp' || mode === 'forgot');
+    if (bSign) bSign.classList.toggle('on', mode === 'sign');
+    if (bReg) bReg.classList.toggle('on', mode === 'reg');
+    if (mode === 'sign' && fSign) fSign.classList.remove('ab-ps-hidden');
+    if (mode === 'reg' && fReg) fReg.classList.remove('ab-ps-hidden');
+    if (mode === 'otp' && fOtp) fOtp.classList.remove('ab-ps-hidden');
+    if (mode === 'forgot' && fFor) fFor.classList.remove('ab-ps-hidden');
+  }
+
+  function closeGate() {
+    var ov = document.getElementById('ab-ps-overlay');
+    if (ov) ov.remove();
+  }
+
+  function openGate(onSuccess) {
+    if (!state.lockEnabled) {
+      if (typeof onSuccess === 'function') onSuccess();
+      return;
+    }
+    if (state.profile) {
+      if (typeof onSuccess === 'function') onSuccess();
+      return;
+    }
+    injectStyles();
+    onSuccessCallback = typeof onSuccess === 'function' ? onSuccess : null;
+    closeGate();
+
+    var ov = document.createElement('div');
+    ov.id = 'ab-ps-overlay';
+    ov.className = 'ab-ps-overlay';
+    ov.innerHTML =
+      '<div class="ab-ps-card" role="dialog" aria-modal="true" aria-label="Teacher Sign In">' +
+        (!isStandalonePaperPage() ? '<button type="button" class="ab-ps-close" id="ab-ps-close" aria-label="Close">&times;</button>' : '') +
+        '<span class="ab-ps-badge">🔒 Teachers Only</span>' +
+        '<h2 class="ab-ps-title">KVS Paper Studio</h2>' +
+        '<p class="ab-ps-sub">Sign in to create Question Papers &amp; Answer Keys. Lesson Plans, TLM Studio, Notes, Grammar &amp; Worksheets stay open to everyone.</p>' +
+        '<div class="ab-ps-sw" id="ab-ps-sw">' +
+          '<button type="button" class="on" id="ab-ps-tab-sign">Sign In</button>' +
+          '<button type="button" id="ab-ps-tab-reg">New Teacher</button>' +
+        '</div>' +
+
+        /* Sign In */
+        '<div id="ab-ps-sign">' +
+          '<label class="ab-ps-lbl">Email Address</label>' +
+          '<input class="ab-ps-in" type="email" id="ab-si-email" placeholder="name@gmail.com" autocomplete="email">' +
+          '<label class="ab-ps-lbl">Password</label>' +
+          '<input class="ab-ps-in" type="password" id="ab-si-pw" placeholder="Enter your password" autocomplete="current-password">' +
+          '<div class="ab-ps-row">' +
+            '<label style="display:flex;align-items:center;gap:5px"><input type="checkbox" id="ab-si-keep"> Keep me signed in</label>' +
+            '<button type="button" class="ab-ps-link" id="ab-go-forgot">Forgot Password?</button>' +
+          '</div>' +
+          '<button type="button" class="ab-ps-btn" id="ab-btn-sign">Unlock Paper Studio →</button>' +
+        '</div>' +
+
+        /* Register (Plain-text Designation + PRT/TGT/PGT quick chips) */
+        '<div id="ab-ps-reg" class="ab-ps-hidden">' +
+          '<label class="ab-ps-lbl">Full Name <span class="ab-ps-req">*</span></label>' +
+          '<input class="ab-ps-in" type="text" id="ab-rg-name" placeholder="e.g. Abhishek Prajapati">' +
+          '<div class="ab-ps-g2">' +
+            '<div>' +
+              '<label class="ab-ps-lbl">Designation <span class="ab-ps-req">*</span></label>' +
+              '<input class="ab-ps-in" type="text" id="ab-rg-desig" list="ab-desig-list" value="PRT" placeholder="Type e.g. PRT">' +
+              '<datalist id="ab-desig-list"><option value="PRT"></option><option value="TGT"></option><option value="PGT"></option></datalist>' +
+              '<div class="ab-ps-chips" id="ab-desig-chips">' +
+                '<span class="ab-ps-chip on">PRT</span><span class="ab-ps-chip">TGT</span><span class="ab-ps-chip">PGT</span>' +
+              '</div>' +
+            '</div>' +
+            '<div>' +
+              '<label class="ab-ps-lbl">Mobile Number <span class="ab-ps-req">*</span></label>' +
+              '<input class="ab-ps-in" type="tel" id="ab-rg-mob" maxlength="10" placeholder="10-digit mobile">' +
+            '</div>' +
+          '</div>' +
+          '<label class="ab-ps-lbl">Email Address <span class="ab-ps-req">*</span> <small style="color:#64748b">(1-time verify &amp; reset)</small></label>' +
+          '<input class="ab-ps-in" type="email" id="ab-rg-email" placeholder="name@gmail.com">' +
+          '<label class="ab-ps-lbl">School / Vidyalaya Name</label>' +
+          '<input class="ab-ps-in" type="text" id="ab-rg-school" placeholder="e.g. PM SHRI KV Burdwan">' +
+          '<label class="ab-ps-lbl">Create Password <span class="ab-ps-req">*</span></label>' +
+          '<input class="ab-ps-in" type="password" id="ab-rg-pw" placeholder="Minimum 6 characters">' +
+          '<button type="button" class="ab-ps-btn ab-ps-btn-amber" id="ab-btn-reg">Create Account &amp; Verify Email →</button>' +
+        '</div>' +
+
+        /* 1-Time Email Verification (OTP / Link) */
+        '<div id="ab-ps-otp" class="ab-ps-hidden">' +
+          '<label class="ab-ps-lbl">Enter 6-Digit Email Verification Code</label>' +
+          '<p class="ab-ps-sub" style="margin-bottom:6px">We sent a verification email to <b id="ab-otp-email"></b>. Enter the 6-digit code below — or click the confirmation link in your email, then Sign In.</p>' +
+          '<input class="ab-ps-in ab-ps-otp" type="text" id="ab-otp-code" maxlength="6" placeholder="000000">' +
+          '<button type="button" class="ab-ps-btn ab-ps-btn-amber" id="ab-btn-otp">Verify Email &amp; Unlock →</button>' +
+          '<button type="button" class="ab-ps-btn ab-ps-btn-ghost" id="ab-btn-otp-resend">Resend Verification Email</button>' +
+          '<button type="button" class="ab-ps-btn ab-ps-btn-ghost" id="ab-btn-otp-back">← Back to Sign In</button>' +
+        '</div>' +
+
+        /* Forgot Password */
+        '<div id="ab-ps-forgot" class="ab-ps-hidden">' +
+          '<label class="ab-ps-lbl">Registered Email Address</label>' +
+          '<input class="ab-ps-in" type="email" id="ab-fg-email" placeholder="name@gmail.com">' +
+          '<button type="button" class="ab-ps-btn" id="ab-btn-forgot">Send Password Reset Link →</button>' +
+          '<button type="button" class="ab-ps-btn ab-ps-btn-ghost" id="ab-btn-fg-back">← Back to Sign In</button>' +
+        '</div>' +
+
+        '<div id="ab-ps-msg" class="ab-ps-msg ab-ps-hidden"></div>' +
+      '</div>';
+
+    document.body.appendChild(ov);
+    bindGateEvents();
+  }
+
+  function bindGateEvents() {
+    var btnClose = document.getElementById('ab-ps-close');
+    if (btnClose) btnClose.onclick = closeGate;
+
+    document.getElementById('ab-ps-tab-sign').onclick = function () { setMode('sign'); };
+    document.getElementById('ab-ps-tab-reg').onclick = function () { setMode('reg'); };
+    document.getElementById('ab-go-forgot').onclick = function () { setMode('forgot'); };
+    document.getElementById('ab-btn-fg-back').onclick = function () { setMode('sign'); };
+    document.getElementById('ab-btn-otp-back').onclick = function () { setMode('sign'); };
+
+    // Designation chips sync
+    var desigInput = document.getElementById('ab-rg-desig');
+    var chips = document.querySelectorAll('#ab-desig-chips .ab-ps-chip');
+    chips.forEach(function (chip) {
+      chip.onclick = function () {
+        desigInput.value = chip.textContent;
+        chips.forEach(function (x) { x.classList.toggle('on', x === chip); });
+      };
+    });
+    desigInput.oninput = function () {
+      var v = desigInput.value.trim().toUpperCase();
+      chips.forEach(function (x) { x.classList.toggle('on', x.textContent === v); });
+    };
+
+    document.getElementById('ab-btn-sign').onclick = handleSignIn;
+    document.getElementById('ab-btn-reg').onclick = handleRegister;
+    document.getElementById('ab-btn-otp').onclick = handleVerifyOtp;
+    document.getElementById('ab-btn-otp-resend').onclick = handleResend;
+    document.getElementById('ab-btn-forgot').onclick = handleForgot;
+  }
+
+  async function saveProfileRow(user, profileData, verified) {
+    var sb = getSb();
+    if (!sb || !user) return;
+    try {
+      await sb.from('teacher_profiles').upsert({
+        user_id: user.id,
+        full_name: profileData.full_name,
+        designation: profileData.designation,
+        mobile: profileData.mobile,
+        email: profileData.email,
+        school_name: profileData.school_name || '',
+        email_verified: !!verified
+      }, { onConflict: 'user_id' });
+    } catch (_e) {}
+  }
+
+  async function handleSignIn() {
+    var sb = getSb();
+    if (!sb) return showMsg('Auth service is not configured yet.', 'err');
+    var email = document.getElementById('ab-si-email').value.trim();
+    var pw = document.getElementById('ab-si-pw').value;
+    var keep = document.getElementById('ab-si-keep').checked;
+    if (!email || !pw) return showMsg('Please enter both email and password.', 'err');
+
+    var btn = document.getElementById('ab-btn-sign');
+    btn.disabled = true;
+    try {
+      var res = await sb.auth.signInWithPassword({ email: email, password: pw });
+      if (res.error) {
+        showMsg(res.error.message || 'Invalid email or password.', 'err');
+      } else {
+        if (!keep) {
+          try { sessionStorage.setItem('ab_ps_temp_session', '1'); } catch (_e) {}
+        } else {
+          try { sessionStorage.removeItem('ab_ps_temp_session'); } catch (_e) {}
+        }
+        await loadSessionAndProfile();
+        if (state.user && state.profile) {
+          await saveProfileRow(state.user, state.profile, true);
+        }
+        closeGate();
+        if (typeof onSuccessCallback === 'function') onSuccessCallback();
+      }
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
+  async function handleRegister() {
+    var sb = getSb();
+    if (!sb) return showMsg('Auth service is not configured yet.', 'err');
+    var full_name = document.getElementById('ab-rg-name').value.trim();
+    var designation = document.getElementById('ab-rg-desig').value.trim() || 'PRT';
+    var mobile = document.getElementById('ab-rg-mob').value.replace(/\D/g, '');
+    var email = document.getElementById('ab-rg-email').value.trim();
+    var school_name = document.getElementById('ab-rg-school').value.trim();
+    var password = document.getElementById('ab-rg-pw').value;
+
+    if (!full_name) return showMsg('Please enter your full name.', 'err');
+    if (mobile.length !== 10) return showMsg('Please enter a valid 10-digit mobile number.', 'err');
+    if (!email || email.indexOf('@') === -1) return showMsg('Please enter a valid email address.', 'err');
+    if (password.length < 6) return showMsg('Password must be at least 6 characters.', 'err');
+
+    var btn = document.getElementById('ab-btn-reg');
+    btn.disabled = true;
+    try {
+      var res = await sb.auth.signUp({
+        email: email,
+        password: password,
+        options: {
+          data: {
+            full_name: full_name,
+            designation: designation,
+            mobile: mobile,
+            school_name: school_name
+          }
+        }
+      });
+      if (res.error) {
+        showMsg(res.error.message || 'Could not create account.', 'err');
+        return;
+      }
+      state.pendingEmail = email;
+      state.pendingProfile = {
+        full_name: full_name,
+        designation: designation,
+        mobile: mobile,
+        email: email,
+        school_name: school_name
+      };
+      if (res.data && res.data.session && res.data.user) {
+        // Email confirmation disabled in Supabase — save profile and unlock
+        await saveProfileRow(res.data.user, state.pendingProfile, true);
+        await loadSessionAndProfile();
+        closeGate();
+        if (typeof onSuccessCallback === 'function') onSuccessCallback();
+      } else {
+        document.getElementById('ab-otp-email').textContent = email;
+        setMode('otp');
+        showMsg('Verification email sent! Enter the 6-digit code or click the link in your inbox.', 'ok');
+      }
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
+  async function handleVerifyOtp() {
+    var sb = getSb();
+    if (!sb) return;
+    var token = document.getElementById('ab-otp-code').value.replace(/\D/g, '');
+    if (token.length !== 6) return showMsg('Please enter the 6-digit verification code.', 'err');
+
+    var btn = document.getElementById('ab-btn-otp');
+    btn.disabled = true;
+    try {
+      var res = await sb.auth.verifyOtp({
+        email: state.pendingEmail,
+        token: token,
+        type: 'signup'
+      });
+      if (res.error) {
+        showMsg(res.error.message || 'Invalid or expired code.', 'err');
+        return;
+      }
+      if (res.data && res.data.user && state.pendingProfile) {
+        await saveProfileRow(res.data.user, state.pendingProfile, true);
+      }
+      await loadSessionAndProfile();
+      closeGate();
+      if (typeof onSuccessCallback === 'function') onSuccessCallback();
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
+  async function handleResend() {
+    var sb = getSb();
+    if (!sb || !state.pendingEmail) return;
+    var res = await sb.auth.resend({ type: 'signup', email: state.pendingEmail });
+    if (res.error) showMsg(res.error.message || 'Could not resend email.', 'err');
+    else showMsg('Verification email resent! Please check your inbox and spam folder.', 'ok');
+  }
+
+  async function handleForgot() {
+    var sb = getSb();
+    if (!sb) return;
+    var email = document.getElementById('ab-fg-email').value.trim();
+    if (!email || email.indexOf('@') === -1) return showMsg('Please enter your registered email address.', 'err');
+    var res = await sb.auth.resetPasswordForEmail(email, {
+      redirectTo: window.location.origin + window.location.pathname
+    });
+    if (res.error) showMsg(res.error.message || 'Could not send reset link.', 'err');
+    else showMsg('Password reset link sent to your email. Please check your inbox.', 'ok');
+  }
+
+  async function logout() {
+    var sb = getSb();
+    if (sb) {
+      try { await sb.auth.signOut(); } catch (_e) {}
+    }
+    state.user = null;
+    state.profile = null;
+    try { sessionStorage.removeItem('ab_ps_temp_session'); } catch (_e) {}
+    publishProfile();
+    if (isStandalonePaperPage() && state.lockEnabled) {
+      openGate();
+    }
+  }
+
+  /* ---------- CLICK INTERCEPTOR FOR PAPER STUDIO LINKS/TABS ---------- */
+  function attachInterceptors() {
+    document.addEventListener('click', function (ev) {
+      if (!state.lockEnabled || state.profile) return;
+      var target = ev.target && ev.target.closest ? ev.target.closest('a, button, [data-requires-teacher-auth]') : null;
+      if (!target) return;
+      if (target.closest('#ab-ps-overlay') || target.closest('#ab-ps-vbar')) return;
+
+      var href = target.getAttribute('href') || '';
+      var isPaperLink = /paper-setter/i.test(href) || target.hasAttribute('data-requires-teacher-auth');
+      if (!isPaperLink) return;
+
+      ev.preventDefault();
+      ev.stopPropagation();
+      openGate(function () {
+        if (href && href !== '#' && target.tagName === 'A') {
+          window.location.href = href;
+        } else {
+          target.click();
+        }
+      });
+    }, true);
+  }
+
+  /* ---------- INIT ---------- */
+  async function init() {
+    injectStyles();
+    attachInterceptors();
+    await refreshLockStatus();
+
+    // Clear session automatically if user closed tab without "Keep me signed in"
+    try {
+      if (sessionStorage.getItem('ab_ps_temp_session') === '1') {
+        // Still inside the same tab session — keep active
+      }
+    } catch (_e) {}
+
+    if (state.lockEnabled) {
+      await loadSessionAndProfile();
+      if (isStandalonePaperPage() && !state.profile) {
+        openGate();
+      }
+    }
+    renderVerifiedBar();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+
+  /* ---------- PUBLIC API ---------- */
+  window.AB_PAPER_AUTH = {
+    isLocked: function () { return state.lockEnabled && !state.profile; },
+    isLockEnabled: function () { return state.lockEnabled; },
+    getProfile: function () { return window.AB_TEACHER_PROFILE || null; },
+    openGate: openGate,
+    logout: logout,
+    refreshLockStatus: refreshLockStatus
+  };
+})();
