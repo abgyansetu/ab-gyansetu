@@ -551,7 +551,10 @@
     if (!email || !pw) return showMsg('Please enter both email and password.', 'err');
 
     var btn = document.getElementById('ab-btn-sign');
+    var origLabel = btn.textContent;
     btn.disabled = true;
+    btn.textContent = 'Signing in...';
+    showMsg('', '');
     try {
       var res = await sb.auth.signInWithPassword({ email: email, password: pw });
       if (res.error) {
@@ -562,15 +565,28 @@
         } else {
           try { sessionStorage.removeItem('ab_ps_temp_session'); } catch (_e) {}
         }
-        await loadSessionAndProfile();
-        if (state.user && state.profile) {
-          await saveProfileRow(state.user, state.profile, true);
+        var u = res.data && res.data.user;
+        if (u) {
+          var meta = u.user_metadata || {};
+          state.user = u;
+          state.profile = {
+            full_name: meta.full_name || email.split('@')[0],
+            designation: meta.designation || 'PRT',
+            mobile: meta.mobile || '',
+            email: u.email || email,
+            school_name: meta.school_name || '',
+            email_verified: true
+          };
+          publishProfile();
+          // Non-blocking background sync (does NOT delay opening Paper Studio)
+          saveProfileRow(u, state.profile, true);
         }
         closeGate();
         if (typeof onSuccessCallback === 'function') onSuccessCallback();
       }
     } finally {
       btn.disabled = false;
+      btn.textContent = origLabel;
     }
   }
 
