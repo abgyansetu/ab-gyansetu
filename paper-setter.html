@@ -228,7 +228,7 @@
     </div>
     <div class="tb-right">
       <span class="v-pill" id="teacherPill" style="display:none"></span>
-      <button class="logout-btn" id="logoutBtn" style="display:none" onclick="doTeacherLogout(false)">Logout</button>
+      <button class="logout-btn" id="logoutBtn" onclick="doTeacherLogout(true)">Logout</button>
       <button class="tb-action" onclick="buildPaper(true)">↻ Shuffle</button>
       <button class="tb-action" onclick="openCustomDrawer()">+ Custom Q</button>
       <button class="tb-export" onclick="window.print()">Print / PDF</button>
@@ -455,24 +455,51 @@ let teacherProfile = null;
 let idleLast = Date.now();
 const IDLE_SEC = 15 * 60;
 
+function readSupabaseFallbackUser() {
+  try {
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && k.startsWith('sb-') && k.endsWith('-auth-token')) {
+        const data = JSON.parse(localStorage.getItem(k) || 'null');
+        const u = data && (data.user || (data.currentSession && data.currentSession.user));
+        if (u && u.email) {
+          const m = u.user_metadata || {};
+          return {
+            full_name: m.full_name || u.email.split('@')[0],
+            designation: m.designation || 'PRT',
+            school_name: m.school_name || '',
+            email: u.email
+          };
+        }
+      }
+    }
+  } catch (_e) {}
+  return null;
+}
+
 function loadTeacherBadge() {
   try {
     const raw = sessionStorage.getItem('ab_teacher_profile') || localStorage.getItem('ab_teacher_profile_keep');
     if (raw) teacherProfile = JSON.parse(raw);
   } catch (_e) { teacherProfile = null; }
+  if (!teacherProfile || (!teacherProfile.full_name && !teacherProfile.email)) {
+    teacherProfile = readSupabaseFallbackUser();
+  }
   const pill = document.getElementById('teacherPill');
   const lo = document.getElementById('logoutBtn');
+  lo.style.display = 'inline-block';
   if (teacherProfile && (teacherProfile.full_name || teacherProfile.email)) {
     const name = teacherProfile.full_name || teacherProfile.email.split('@')[0];
     const desig = teacherProfile.designation || 'PRT';
     pill.textContent = `🔓 ${name} (${desig}) · 15m`;
     pill.style.display = 'inline-block';
-    lo.style.display = 'inline-block';
     if (teacherProfile.school_name) {
       document.getElementById('schoolName').value = teacherProfile.school_name;
       syncMeta();
     }
     updatePrepFoot();
+  } else {
+    pill.style.display = 'none';
   }
 }
 function updatePrepFoot() {
@@ -497,10 +524,15 @@ function doTeacherLogout(goHome) {
     sessionStorage.removeItem('ab_teacher_profile');
     sessionStorage.removeItem('ab_ps_temp_session');
     localStorage.removeItem('ab_teacher_profile_keep');
+    const rmKeys = [];
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && k.startsWith('sb-') && k.endsWith('-auth-token')) rmKeys.push(k);
+    }
+    rmKeys.forEach(k => localStorage.removeItem(k));
   } catch (_e) {}
   teacherProfile = null;
   document.getElementById('teacherPill').style.display = 'none';
-  document.getElementById('logoutBtn').style.display = 'none';
   document.getElementById('idleBanner').classList.remove('show');
   if (goHome) window.location.href = 'index.html';
 }
