@@ -276,6 +276,7 @@
   .g-h{font-size:12px;font-weight:800;color:#0b2545}
   .g-p{font-size:10.8px;color:#475569;margin-top:2px;line-height:1.35}
   .logo-bw{filter:grayscale(100%) contrast(1.55) brightness(1.06)!important}
+  .dt-tip{margin:0 0 10px;background:#fffbeb;border:1.5px solid #f59e0b;border-radius:10px;padding:8px 10px;display:flex;align-items:center;gap:8px;font-size:11.2px;color:#78350f;line-height:1.35}
   @media(max-width:440px){.g-grid{grid-template-columns:1fr}}
 </style>
 </head>
@@ -309,6 +310,7 @@
       <div class="g-item"><div class="g-ico">📄</div><div class="g-h">5 Formats + CCE</div><div class="g-p">Switch KVS, Primary, Compact, or Class 1–2 CCE (1–8).</div></div>
       <div class="g-item"><div class="g-ico">🖨️</div><div class="g-h">Clean PDF &amp; Word</div><div class="g-p">Separate page counts, full-width lines &amp; editable .docx.</div></div>
     </div>
+    <div class="dt-tip"><span style="font-size:18px">💻</span><span><b>Best on Desktop Mode:</b> On mobile, tap <b>⋮ → Desktop site</b> so Setup &amp; Live Paper show side-by-side.</span></div>
     <button class="gate-btn gate-btn-navy" onclick="closeGuideModal()">Got It, Start Creating →</button>
   </div>
 </div>
@@ -1500,7 +1502,7 @@ function renderOnly() {
       const qCleanInner = (hasIm && imMeta.side)
         ? `<div class="q-flex pos-side">${imMeta.align==='left' ? im + `<div class="q-text-col"><span class="q-edit-txt edit-zone" contenteditable="true" oninput="currentQs[${qIdx}].q=this.innerText">${z.q}</span>${mcqHtml}</div>` : `<div class="q-text-col"><span class="q-edit-txt edit-zone" contenteditable="true" oninput="currentQs[${qIdx}].q=this.innerText">${z.q}</span>${mcqHtml}</div>` + im}</div>`
         : `<div class="q-text-col"><span class="q-edit-txt edit-zone" contenteditable="true" oninput="currentQs[${qIdx}].q=this.innerText">${z.q}</span>${mcqHtml}</div>${im}`;
-      const stripActions = isOpen ? `<tr class="edit-strip-row"><td colspan="3" contenteditable="false"><div class="q-tools" style="margin-top:0"><span class="comp-pill">C-${z.c}</span><label class="img-btn">${hasIm?'Change Img':'+ Image'}<input type="file" accept="image/*" onchange="uploadImg(this,'${k}')"></label>${editImgBtn}<button class="q-act-btn" onclick="openReplace(${qIdx})">Replace</button><button class="q-act-btn del" onclick="deleteQ(${qIdx})">Delete</button>${lnBtns}<button type="button" class="ic-chip" style="background:#15803d;border-color:#166534;color:#fff;margin-left:auto" onclick="toggleEditStrip(-1)">✓ Done</button></div>${imgCtrlHtml}${repHtml}</td><td class="qrail"></td></tr>` : '';
+      const stripActions = isOpen ? `<tr class="edit-strip-row"><td colspan="3" contenteditable="false"><div class="q-tools" style="margin-top:0"><span class="comp-pill">C-${z.c}</span><button type="button" class="img-btn" onclick="triggerImg('${k}')">📷 ${hasIm?'Change Img':'+ Image'}</button>${editImgBtn}<button class="q-act-btn" onclick="openReplace(${qIdx})">Replace</button><button class="q-act-btn del" onclick="deleteQ(${qIdx})">Delete</button>${lnBtns}<button type="button" class="ic-chip" style="background:#15803d;border-color:#166534;color:#fff;margin-left:auto" onclick="toggleEditStrip(-1)">✓ Done</button></div>${imgCtrlHtml}${repHtml}</td><td class="qrail"></td></tr>` : '';
       return `<tr><td class="qno">${qp}${z.num}.</td><td style="line-height:${lsVal}">${qCleanInner}${`<div class="line" style="height:${linePx}px"></div>`.repeat(lineCnt)}</td><td class="qmk">${z.m}</td><td class="qrail" contenteditable="false"><button type="button" class="rail-btn ${isOpen?'on':''}" title="Edit ${qp}${z.num}" onclick="toggleEditStrip(${qIdx})">✎</button></td></tr>${stripActions}`;
     }).join('')}</table>`;
   });
