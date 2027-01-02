@@ -1012,7 +1012,9 @@ function openTouchCrop(key) {
   img.src = m.cropped || m.orig || imgMap[key];
   setTouchCropMode(m.mode || 'original');
   modal.classList.add('show');
-  if (img.complete && img.naturalWidth) { resetTouchCropRect(); _renderTouchCropSel(); }
+  requestAnimationFrame(() => {
+    if (img.complete && img.naturalWidth) { resetTouchCropRect(); _renderTouchCropSel(); }
+  });
 }
 function closeTouchCrop() {
   const modal = document.getElementById('touchCropModal');
@@ -1055,10 +1057,9 @@ function restoreOrigInTouchCrop() {
   if (!_tcKey) return;
   const m = _getImgMeta(_tcKey);
   if (!m.orig) return;
-  m.cropped = m.orig;
   const img = document.getElementById('tcSourceImg');
   img.src = m.orig;
-  resetTouchCropRect();
+  requestAnimationFrame(() => resetTouchCropRect());
 }
 function _initTouchCropEvents() {
   const sel = document.getElementById('tcSel');
@@ -1180,7 +1181,7 @@ function _processImgFilter(key) {
     imgMap[key] = c.toDataURL('image/png');
     renderOnly();
   };
-  im.src = m.orig;
+  im.src = srcUrl;
 }
 
 // Chapter Filter State + MCQ Pools + Page Number Preview
