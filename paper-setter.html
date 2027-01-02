@@ -923,6 +923,7 @@ function setImgDark(key, val) {
 let _tcKey = '', _tcRect = { x: 0.05, y: 0.05, w: 0.90, h: 0.90 }, _tcDrag = null;
 function toggleImgCrop(key) { openTouchCrop(key); }
 function openTouchCrop(key) {
+  _initTouchCropEvents();
   const m = _getImgMeta(key);
   if (!m.orig && !imgMap[key]) return;
   _tcKey = key;
@@ -982,18 +983,16 @@ function _initTouchCropEvents() {
   const sel = document.getElementById('tcSel');
   if (!sel || sel.dataset.bound) return;
   sel.dataset.bound = '1';
-  sel.addEventListener('pointerdown', e => {
+  const startDrag = (target, clientX, clientY) => {
     const img = document.getElementById('tcSourceImg');
     if (!img) return;
-    e.preventDefault(); e.stopPropagation();
-    _tcDrag = { mode: e.target.dataset.mode || 'move', sx: e.clientX, sy: e.clientY, orig: { ..._tcRect }, dw: img.clientWidth || 1, dh: img.clientHeight || 1 };
-    sel.setPointerCapture(e.pointerId);
-  });
-  sel.addEventListener('pointermove', e => {
+    const mode = (target && target.dataset && target.dataset.mode) ? target.dataset.mode : 'move';
+    _tcDrag = { mode, sx: clientX, sy: clientY, orig: { ..._tcRect }, dw: img.clientWidth || 1, dh: img.clientHeight || 1 };
+  };
+  const moveDrag = (clientX, clientY) => {
     if (!_tcDrag) return;
-    e.preventDefault();
-    const dx = (e.clientX - _tcDrag.sx) / _tcDrag.dw;
-    const dy = (e.clientY - _tcDrag.sy) / _tcDrag.dh;
+    const dx = (clientX - _tcDrag.sx) / _tcDrag.dw;
+    const dy = (clientY - _tcDrag.sy) / _tcDrag.dh;
     const minS = 0.12;
     let { x, y, w, h } = _tcDrag.orig;
     if (_tcDrag.mode === 'move') {
@@ -1009,8 +1008,28 @@ function _initTouchCropEvents() {
     }
     _tcRect = { x, y, w, h };
     _renderTouchCropSel();
+  };
+  const endDrag = () => { _tcDrag = null; };
+  sel.addEventListener('pointerdown', e => {
+    e.preventDefault(); e.stopPropagation();
+    startDrag(e.target, e.clientX, e.clientY);
+    try { sel.setPointerCapture(e.pointerId); } catch (_) {}
   });
-  ['pointerup','pointercancel'].forEach(ev => sel.addEventListener(ev, () => { _tcDrag = null; }));
+  sel.addEventListener('pointermove', e => { if (!_tcDrag) return; e.preventDefault(); moveDrag(e.clientX, e.clientY); });
+  ['pointerup','pointercancel'].forEach(ev => sel.addEventListener(ev, endDrag));
+  sel.addEventListener('touchstart', e => {
+    if (!e.touches || !e.touches[0]) return;
+    e.preventDefault(); e.stopPropagation();
+    startDrag(e.target, e.touches[0].clientX, e.touches[0].clientY);
+  }, { passive: false });
+  sel.addEventListener('touchmove', e => {
+    if (!_tcDrag || !e.touches || !e.touches[0]) return;
+    e.preventDefault();
+    moveDrag(e.touches[0].clientX, e.touches[0].clientY);
+  }, { passive: false });
+  ['touchend','touchcancel'].forEach(ev => sel.addEventListener(ev, endDrag));
+  window.addEventListener('mousemove', e => { if (_tcDrag) moveDrag(e.clientX, e.clientY); });
+  window.addEventListener('mouseup', endDrag);
   window.addEventListener('resize', () => {
     const modal = document.getElementById('touchCropModal');
     if (modal && modal.classList.contains('show')) _renderTouchCropSel();
