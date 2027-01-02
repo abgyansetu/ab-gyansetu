@@ -234,6 +234,32 @@
   .t-ln-btn{font-family:'Segoe UI',Arial,sans-serif;font-size:10px;font-weight:700;background:#f1f5f9;border:1px solid #cbd5e1;color:#334155;padding:1px 6px;border-radius:99px;cursor:pointer}
   .t-ln-btn:hover{background:#e2e8f0}
   .sheet.fmt-qonly .t-ln-btn{display:none!important}
+  /* Phone-Style Fullscreen Touch Crop Modal */
+  .tc-modal{position:fixed;inset:0;z-index:9995;background:rgba(6,18,34,.96);display:none;flex-direction:column;color:#fff}
+  .tc-modal.show{display:flex}
+  .tc-top{padding:11px 16px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.12);gap:8px}
+  .tc-title{font-size:14px;font-weight:700}
+  .tc-dim{font-size:11.5px;font-weight:700;background:rgba(255,255,255,.14);padding:3px 9px;border-radius:999px;color:#fde68a}
+  .tc-stage{flex:1;display:flex;align-items:center;justify-content:center;padding:18px;overflow:hidden;touch-action:none}
+  .tc-wrap{position:relative;display:inline-block;user-select:none;-webkit-user-select:none;touch-action:none;max-width:100%;max-height:100%}
+  .tc-wrap img{display:block;max-width:calc(100vw - 44px);max-height:calc(100vh - 180px);width:auto;height:auto;pointer-events:none;border-radius:2px}
+  .tc-sel{position:absolute;border:2px solid #fff;box-shadow:0 0 0 9999px rgba(0,0,0,.58);cursor:move;touch-action:none}
+  .tc-sel::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(to right,transparent 33.1%,rgba(255,255,255,.45) 33.3%,transparent 33.6%,transparent 66.4%,rgba(255,255,255,.45) 66.6%,transparent 66.9%),linear-gradient(to bottom,transparent 33.1%,rgba(255,255,255,.45) 33.3%,transparent 33.6%,transparent 66.4%,rgba(255,255,255,.45) 66.6%,transparent 66.9%)}
+  .tc-hnd{position:absolute;width:28px;height:28px;touch-action:none;z-index:3}
+  .tc-hnd::after{content:"";position:absolute;background:#fbbf24;border:2px solid #0b2545;border-radius:4px}
+  .tc-nw{top:-14px;left:-14px;cursor:nwse-resize}.tc-nw::after{top:8px;left:8px;width:14px;height:14px}
+  .tc-ne{top:-14px;right:-14px;cursor:nesw-resize}.tc-ne::after{top:8px;right:8px;width:14px;height:14px}
+  .tc-sw{bottom:-14px;left:-14px;cursor:nesw-resize}.tc-sw::after{bottom:8px;left:8px;width:14px;height:14px}
+  .tc-se{bottom:-14px;right:-14px;cursor:nwse-resize}.tc-se::after{bottom:8px;right:8px;width:14px;height:14px}
+  .tc-n{top:-14px;left:50%;margin-left:-18px;width:36px;cursor:ns-resize}.tc-n::after{top:11px;left:6px;width:24px;height:6px}
+  .tc-s{bottom:-14px;left:50%;margin-left:-18px;width:36px;cursor:ns-resize}.tc-s::after{bottom:11px;left:6px;width:24px;height:6px}
+  .tc-w{left:-14px;top:50%;margin-top:-18px;height:36px;cursor:ew-resize}.tc-w::after{left:11px;top:6px;width:6px;height:24px}
+  .tc-e{right:-14px;top:50%;margin-top:-18px;height:36px;cursor:ew-resize}.tc-e::after{right:11px;top:6px;width:6px;height:24px}
+  .tc-hint{text-align:center;font-size:11.5px;color:#cbd5e1;padding:0 12px 6px}
+  .tc-bot{padding:12px 16px calc(14px + env(safe-area-inset-bottom));border-top:1px solid rgba(255,255,255,.12);display:flex;justify-content:space-between;align-items:center;gap:8px;background:#081a30;flex-wrap:wrap}
+  .tc-btn{font-size:12.5px;font-weight:700;padding:8px 13px;border-radius:8px;border:1px solid #cbd5e1;background:#f8fafc;color:#0b2545;cursor:pointer}
+  .tc-btn.ok{background:#15803d;color:#fff;border-color:#166534}
+  @media print{.tc-modal{display:none!important}}
 </style>
 </head>
 <body>
@@ -894,32 +920,101 @@ function setImgDark(key, val) {
   m.dark = Math.max(90, Math.min(220, Number(val) || 155));
   _processImgFilter(key);
 }
-function toggleImgCrop(key) {
+let _tcKey = '', _tcRect = { x: 0.05, y: 0.05, w: 0.90, h: 0.90 }, _tcDrag = null;
+function toggleImgCrop(key) { openTouchCrop(key); }
+function openTouchCrop(key) {
   const m = _getImgMeta(key);
-  m.cropOpen = !m.cropOpen;
-  renderOnly();
+  if (!m.orig && !imgMap[key]) return;
+  _tcKey = key;
+  const modal = document.getElementById('touchCropModal');
+  const img = document.getElementById('tcSourceImg');
+  img.onload = () => { resetTouchCropRect(); _renderTouchCropSel(); };
+  img.src = m.cropped || m.orig || imgMap[key];
+  modal.classList.add('show');
+  if (img.complete && img.naturalWidth) { resetTouchCropRect(); _renderTouchCropSel(); }
 }
-function setImgCropVal(key, side, val) {
-  const m = _getImgMeta(key);
-  m[side] = Math.max(0, Math.min(40, Number(val) || 0));
+function closeTouchCrop() {
+  const modal = document.getElementById('touchCropModal');
+  if (modal) modal.classList.remove('show');
+  _tcDrag = null;
 }
-function applyImgCrop(key) {
-  const m = _getImgMeta(key);
+function resetTouchCropRect() {
+  _tcRect = { x: 0.05, y: 0.05, w: 0.90, h: 0.90 };
+  _renderTouchCropSel();
+}
+function _renderTouchCropSel() {
+  const img = document.getElementById('tcSourceImg');
+  const sel = document.getElementById('tcSel');
+  const dim = document.getElementById('tcDim');
+  if (!img || !sel) return;
+  const dw = img.clientWidth || 1, dh = img.clientHeight || 1;
+  sel.style.left = (_tcRect.x * dw) + 'px';
+  sel.style.top = (_tcRect.y * dh) + 'px';
+  sel.style.width = (_tcRect.w * dw) + 'px';
+  sel.style.height = (_tcRect.h * dh) + 'px';
+  if (dim) dim.textContent = `${Math.round(_tcRect.w * (img.naturalWidth||0))} × ${Math.round(_tcRect.h * (img.naturalHeight||0))} px`;
+}
+function applyTouchCrop() {
+  const img = document.getElementById('tcSourceImg');
+  if (!_tcKey || !img || !img.naturalWidth) return;
+  const m = _getImgMeta(_tcKey);
+  const nw = img.naturalWidth, nh = img.naturalHeight;
+  const sx = Math.round(_tcRect.x * nw), sy = Math.round(_tcRect.y * nh);
+  const sw = Math.max(20, Math.round(_tcRect.w * nw)), sh = Math.max(20, Math.round(_tcRect.h * nh));
+  const c = document.createElement('canvas'); c.width = sw; c.height = sh;
+  c.getContext('2d').drawImage(img, sx, sy, sw, sh, 0, 0, sw, sh);
+  m.cropped = c.toDataURL('image/png');
+  m.natW = sw; m.natH = sh;
+  m.cropOpen = false;
+  closeTouchCrop();
+  _processImgFilter(_tcKey);
+}
+function restoreOrigInTouchCrop() {
+  if (!_tcKey) return;
+  const m = _getImgMeta(_tcKey);
   if (!m.orig) return;
-  const im = new Image();
-  im.onload = () => {
-    const sx = Math.round(im.width * (m.cL / 100));
-    const sy = Math.round(im.height * (m.cT / 100));
-    const sw = Math.max(40, Math.round(im.width * (1 - (m.cL + m.cR) / 100)));
-    const sh = Math.max(40, Math.round(im.height * (1 - (m.cT + m.cB) / 100)));
-    const c = document.createElement('canvas'); c.width = sw; c.height = sh;
-    c.getContext('2d').drawImage(im, sx, sy, sw, sh, 0, 0, sw, sh);
-    m.cropped = c.toDataURL('image/png');
-    m.natW = sw; m.natH = sh;
-    m.cropOpen = false;
-    _processImgFilter(key);
-  };
-  im.src = m.cropped || m.orig;
+  m.cropped = m.orig;
+  const img = document.getElementById('tcSourceImg');
+  img.src = m.orig;
+  resetTouchCropRect();
+}
+function _initTouchCropEvents() {
+  const sel = document.getElementById('tcSel');
+  if (!sel || sel.dataset.bound) return;
+  sel.dataset.bound = '1';
+  sel.addEventListener('pointerdown', e => {
+    const img = document.getElementById('tcSourceImg');
+    if (!img) return;
+    e.preventDefault(); e.stopPropagation();
+    _tcDrag = { mode: e.target.dataset.mode || 'move', sx: e.clientX, sy: e.clientY, orig: { ..._tcRect }, dw: img.clientWidth || 1, dh: img.clientHeight || 1 };
+    sel.setPointerCapture(e.pointerId);
+  });
+  sel.addEventListener('pointermove', e => {
+    if (!_tcDrag) return;
+    e.preventDefault();
+    const dx = (e.clientX - _tcDrag.sx) / _tcDrag.dw;
+    const dy = (e.clientY - _tcDrag.sy) / _tcDrag.dh;
+    const minS = 0.12;
+    let { x, y, w, h } = _tcDrag.orig;
+    if (_tcDrag.mode === 'move') {
+      x = Math.max(0, Math.min(1 - w, x + dx));
+      y = Math.max(0, Math.min(1 - h, y + dy));
+    } else {
+      let l = x, r = x + w, t = y, b = y + h;
+      if (_tcDrag.mode.includes('w')) l = Math.max(0, Math.min(r - minS, l + dx));
+      if (_tcDrag.mode.includes('e')) r = Math.min(1, Math.max(l + minS, r + dx));
+      if (_tcDrag.mode.includes('n')) t = Math.max(0, Math.min(b - minS, t + dy));
+      if (_tcDrag.mode.includes('s')) b = Math.min(1, Math.max(t + minS, b + dy));
+      x = l; y = t; w = r - l; h = b - t;
+    }
+    _tcRect = { x, y, w, h };
+    _renderTouchCropSel();
+  });
+  ['pointerup','pointercancel'].forEach(ev => sel.addEventListener(ev, () => { _tcDrag = null; }));
+  window.addEventListener('resize', () => {
+    const modal = document.getElementById('touchCropModal');
+    if (modal && modal.classList.contains('show')) _renderTouchCropSel();
+  });
 }
 function resetImgCrop(key) {
   const m = _getImgMeta(key);
@@ -1279,18 +1374,7 @@ function renderOnly() {
           <button type="button" class="ic-chip del" onclick="removeImg('${k}')">Remove</button>
         </div>
         ${imMeta.mode!=='original' ? `<div class="img-ctrl-row"><span class="img-ctrl-lbl">Dark</span><input type="range" min="90" max="220" value="${imMeta.dark}" onchange="setImgDark('${k}',this.value)"><span style="font-size:10px;font-weight:700;color:#475569">${imMeta.dark}</span></div>` : ''}
-        ${imMeta.cropOpen ? `<div class="crop-panel">
-          <div class="crop-grid">
-            <label class="crop-item">Top <input type="range" min="0" max="40" value="${imMeta.cT||0}" oninput="setImgCropVal('${k}','cT',this.value)"></label>
-            <label class="crop-item">Bottom <input type="range" min="0" max="40" value="${imMeta.cB||0}" oninput="setImgCropVal('${k}','cB',this.value)"></label>
-            <label class="crop-item">Left <input type="range" min="0" max="40" value="${imMeta.cL||0}" oninput="setImgCropVal('${k}','cL',this.value)"></label>
-            <label class="crop-item">Right <input type="range" min="0" max="40" value="${imMeta.cR||0}" oninput="setImgCropVal('${k}','cR',this.value)"></label>
-          </div>
-          <div class="img-ctrl-row" style="margin-top:5px">
-            <button type="button" class="ic-chip" style="background:#ecfdf5;border-color:#6ee7b7;color:#047857" onclick="applyImgCrop('${k}')">Apply Crop</button>
-            <button type="button" class="ic-chip" onclick="resetImgCrop('${k}')">Reset</button>
-          </div>
-        </div>` : ''}
+
         <div class="img-ctrl-row" style="justify-content:flex-end;margin-top:2px">
           <button type="button" class="ic-chip" style="background:#ecfdf5;border-color:#6ee7b7;color:#047857;padding:3px 10px" onclick="doneImgCtrl()">✓ Done</button>
         </div>
@@ -1745,6 +1829,38 @@ buildPaper(false);
 
 loadTeacherBadge();
 syncDiffBar();
+_initTouchCropEvents();
 </script>
+<!-- Phone-Style Fullscreen Touch Crop Modal -->
+<div class="tc-modal" id="touchCropModal" role="dialog" aria-modal="true">
+  <div class="tc-top">
+    <div class="tc-title">Crop Image (Drag Corners / Edges)</div>
+    <div class="tc-dim" id="tcDim">— × — px</div>
+  </div>
+  <div class="tc-stage">
+    <div class="tc-wrap">
+      <img id="tcSourceImg" alt="Crop target" />
+      <div class="tc-sel" id="tcSel">
+        <div class="tc-hnd tc-nw" data-mode="nw"></div>
+        <div class="tc-hnd tc-ne" data-mode="ne"></div>
+        <div class="tc-hnd tc-sw" data-mode="sw"></div>
+        <div class="tc-hnd tc-se" data-mode="se"></div>
+        <div class="tc-hnd tc-n" data-mode="n"></div>
+        <div class="tc-hnd tc-s" data-mode="s"></div>
+        <div class="tc-hnd tc-w" data-mode="w"></div>
+        <div class="tc-hnd tc-e" data-mode="e"></div>
+      </div>
+    </div>
+  </div>
+  <div class="tc-hint">Drag yellow corners or edges to resize • Drag inside box to move</div>
+  <div class="tc-bot">
+    <button type="button" class="tc-btn" onclick="closeTouchCrop()">Cancel</button>
+    <div style="display:flex;gap:6px">
+      <button type="button" class="tc-btn" onclick="restoreOrigInTouchCrop()">Original</button>
+      <button type="button" class="tc-btn" onclick="resetTouchCropRect()">Reset</button>
+    </div>
+    <button type="button" class="tc-btn ok" onclick="applyTouchCrop()">✓ Apply Crop</button>
+  </div>
+</div>
 </body>
 </html>
