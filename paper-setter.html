@@ -234,31 +234,33 @@
   .t-ln-btn{font-family:'Segoe UI',Arial,sans-serif;font-size:10px;font-weight:700;background:#f1f5f9;border:1px solid #cbd5e1;color:#334155;padding:1px 6px;border-radius:99px;cursor:pointer}
   .t-ln-btn:hover{background:#e2e8f0}
   .sheet.fmt-qonly .t-ln-btn{display:none!important}
-  /* Phone-Style Fullscreen Touch Crop Modal */
-  .tc-modal{position:fixed;inset:0;z-index:9995;background:rgba(6,18,34,.96);display:none;flex-direction:column;color:#fff}
+  /* Compact Centered Card Crop & Style Modal */
+  .tc-modal{position:fixed;inset:0;z-index:9995;background:rgba(15,23,42,.72);display:none;align-items:center;justify-content:center;padding:14px}
   .tc-modal.show{display:flex}
-  .tc-top{padding:11px 16px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.12);gap:8px}
-  .tc-title{font-size:14px;font-weight:700}
-  .tc-dim{font-size:11.5px;font-weight:700;background:rgba(255,255,255,.14);padding:3px 9px;border-radius:999px;color:#fde68a}
-  .tc-stage{flex:1;display:flex;align-items:center;justify-content:center;padding:18px;overflow:hidden;touch-action:none}
-  .tc-wrap{position:relative;display:inline-block;user-select:none;-webkit-user-select:none;touch-action:none;max-width:100%;max-height:100%}
-  .tc-wrap img{display:block;max-width:calc(100vw - 44px);max-height:calc(100vh - 180px);width:auto;height:auto;pointer-events:none;border-radius:2px}
-  .tc-sel{position:absolute;border:2px solid #fff;box-shadow:0 0 0 9999px rgba(0,0,0,.58);cursor:move;touch-action:none}
+  .tc-card{background:#fff;border-radius:16px;width:100%;max-width:500px;box-shadow:0 20px 50px rgba(0,0,0,.4);overflow:hidden;display:flex;flex-direction:column}
+  .tc-top{padding:10px 14px;background:#f8fafc;border-bottom:1px solid #e2e8f0;display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .tc-title{font-size:14px;font-weight:800;color:#0b2545}
+  .tc-dim{font-size:11px;font-weight:700;background:#eff6ff;color:#1e3a8a;border:1px solid #bfdbfe;padding:2px 8px;border-radius:999px}
+  .tc-stage{background:#0f172a;padding:12px;display:flex;align-items:center;justify-content:center;overflow:hidden;touch-action:none}
+  .tc-wrap{position:relative;display:inline-block;user-select:none;-webkit-user-select:none;touch-action:none}
+  .tc-wrap img{display:block;max-width:100%;max-height:52vh;width:auto;height:auto;pointer-events:none;transition:filter .15s}
+  .tc-wrap img.m-sketch{filter:grayscale(100%) contrast(2.1) brightness(1.15)}
+  .tc-wrap img.m-bw{filter:grayscale(100%) contrast(1.45) brightness(1.06)}
+  .tc-sel{position:absolute;border:2px solid #fff;box-shadow:0 0 0 9999px rgba(0,0,0,.56);cursor:move;touch-action:none}
   .tc-sel::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(to right,transparent 33.1%,rgba(255,255,255,.45) 33.3%,transparent 33.6%,transparent 66.4%,rgba(255,255,255,.45) 66.6%,transparent 66.9%),linear-gradient(to bottom,transparent 33.1%,rgba(255,255,255,.45) 33.3%,transparent 33.6%,transparent 66.4%,rgba(255,255,255,.45) 66.6%,transparent 66.9%)}
-  .tc-hnd{position:absolute;width:28px;height:28px;touch-action:none;z-index:3}
-  .tc-hnd::after{content:"";position:absolute;background:#fbbf24;border:2px solid #0b2545;border-radius:4px}
-  .tc-nw{top:-14px;left:-14px;cursor:nwse-resize}.tc-nw::after{top:8px;left:8px;width:14px;height:14px}
-  .tc-ne{top:-14px;right:-14px;cursor:nesw-resize}.tc-ne::after{top:8px;right:8px;width:14px;height:14px}
-  .tc-sw{bottom:-14px;left:-14px;cursor:nesw-resize}.tc-sw::after{bottom:8px;left:8px;width:14px;height:14px}
-  .tc-se{bottom:-14px;right:-14px;cursor:nwse-resize}.tc-se::after{bottom:8px;right:8px;width:14px;height:14px}
-  .tc-n{top:-14px;left:50%;margin-left:-18px;width:36px;cursor:ns-resize}.tc-n::after{top:11px;left:6px;width:24px;height:6px}
-  .tc-s{bottom:-14px;left:50%;margin-left:-18px;width:36px;cursor:ns-resize}.tc-s::after{bottom:11px;left:6px;width:24px;height:6px}
-  .tc-w{left:-14px;top:50%;margin-top:-18px;height:36px;cursor:ew-resize}.tc-w::after{left:11px;top:6px;width:6px;height:24px}
-  .tc-e{right:-14px;top:50%;margin-top:-18px;height:36px;cursor:ew-resize}.tc-e::after{right:11px;top:6px;width:6px;height:24px}
-  .tc-hint{text-align:center;font-size:11.5px;color:#cbd5e1;padding:0 12px 6px}
-  .tc-bot{padding:12px 16px calc(14px + env(safe-area-inset-bottom));border-top:1px solid rgba(255,255,255,.12);display:flex;justify-content:space-between;align-items:center;gap:8px;background:#081a30;flex-wrap:wrap}
-  .tc-btn{font-size:12.5px;font-weight:700;padding:8px 13px;border-radius:8px;border:1px solid #cbd5e1;background:#f8fafc;color:#0b2545;cursor:pointer}
-  .tc-btn.ok{background:#15803d;color:#fff;border-color:#166534}
+  .tc-hnd{position:absolute;width:32px;height:32px;touch-action:none;z-index:3}
+  .tc-hnd::after{content:"";position:absolute;background:#fbbf24;border:2.5px solid #0b2545;border-radius:50%}
+  .tc-nw{top:-16px;left:-16px;cursor:nwse-resize}.tc-nw::after{top:8px;left:8px;width:16px;height:16px}
+  .tc-ne{top:-16px;right:-16px;cursor:nesw-resize}.tc-ne::after{top:8px;right:8px;width:16px;height:16px}
+  .tc-sw{bottom:-16px;left:-16px;cursor:nesw-resize}.tc-sw::after{bottom:8px;left:8px;width:16px;height:16px}
+  .tc-se{bottom:-16px;right:-16px;cursor:nwse-resize}.tc-se::after{bottom:8px;right:8px;width:16px;height:16px}
+  .tc-modes{padding:8px 14px;background:#f8fafc;border-top:1px solid #e2e8f0;display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+  .tc-mlbl{font-size:10.5px;font-weight:800;color:#475569;text-transform:uppercase}
+  .tc-mbtn{font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:999px;border:1.5px solid #cbd5e1;background:#fff;color:#0b2545;cursor:pointer}
+  .tc-mbtn.on{background:#0b2545;color:#fff;border-color:#0b2545}
+  .tc-bot{padding:10px 14px 12px;background:#fff;border-top:1px solid #e2e8f0;display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}
+  .tc-btn{font-size:12.5px;font-weight:700;padding:7px 12px;border-radius:9px;border:1.5px solid #cbd5e1;background:#f8fafc;color:#0b2545;cursor:pointer}
+  .tc-btn.ok{background:#15803d;color:#fff;border-color:#166534;padding:7px 15px}
   @media print{.tc-modal{display:none!important}}
   /* v6 Clean Paper: Outer Pencil Rail + Slim Live Edit Strip + Dark Full-Width Lines */
   .p-q .line{border-bottom:1.2px dashed #475569!important;width:100%!important;display:block!important}
@@ -988,7 +990,16 @@ function setImgDark(key, val) {
   m.dark = Math.max(90, Math.min(220, Number(val) || 155));
   _processImgFilter(key);
 }
-let _tcKey = '', _tcRect = { x: 0.05, y: 0.05, w: 0.90, h: 0.90 }, _tcDrag = null;
+let _tcKey = '', _tcRect = { x: 0.05, y: 0.05, w: 0.90, h: 0.90 }, _tcDrag = null, _tcMode = 'original';
+function setTouchCropMode(md) {
+  _tcMode = md || 'original';
+  const img = document.getElementById('tcSourceImg');
+  if (img) img.className = (_tcMode === 'sketch') ? 'm-sketch' : (_tcMode === 'bw' ? 'm-bw' : '');
+  const mO = document.getElementById('tcModeOrig'), mB = document.getElementById('tcModeBw'), mS = document.getElementById('tcModeSk');
+  if (mO) mO.classList.toggle('on', _tcMode === 'original');
+  if (mB) mB.classList.toggle('on', _tcMode === 'bw');
+  if (mS) mS.classList.toggle('on', _tcMode === 'sketch');
+}
 function toggleImgCrop(key) { openTouchCrop(key); }
 function openTouchCrop(key) {
   _initTouchCropEvents();
@@ -999,6 +1010,7 @@ function openTouchCrop(key) {
   const img = document.getElementById('tcSourceImg');
   img.onload = () => { resetTouchCropRect(); _renderTouchCropSel(); };
   img.src = m.cropped || m.orig || imgMap[key];
+  setTouchCropMode(m.mode || 'original');
   modal.classList.add('show');
   if (img.complete && img.naturalWidth) { resetTouchCropRect(); _renderTouchCropSel(); }
 }
@@ -1034,6 +1046,7 @@ function applyTouchCrop() {
   c.getContext('2d').drawImage(img, sx, sy, sw, sh, 0, 0, sw, sh);
   m.cropped = c.toDataURL('image/png');
   m.natW = sw; m.natH = sh;
+  m.mode = _tcMode;
   m.cropOpen = false;
   closeTouchCrop();
   _processImgFilter(_tcKey);
@@ -1928,35 +1941,40 @@ syncDiffBar();
 syncLogos();
 _initTouchCropEvents();
 </script>
-<!-- Phone-Style Fullscreen Touch Crop Modal -->
-<div class="tc-modal" id="touchCropModal" role="dialog" aria-modal="true">
-  <div class="tc-top">
-    <div class="tc-title">Crop Image (Drag Corners / Edges)</div>
-    <div class="tc-dim" id="tcDim">— × — px</div>
-  </div>
-  <div class="tc-stage">
-    <div class="tc-wrap">
-      <img id="tcSourceImg" alt="Crop target" />
-      <div class="tc-sel" id="tcSel">
-        <div class="tc-hnd tc-nw" data-mode="nw"></div>
-        <div class="tc-hnd tc-ne" data-mode="ne"></div>
-        <div class="tc-hnd tc-sw" data-mode="sw"></div>
-        <div class="tc-hnd tc-se" data-mode="se"></div>
-        <div class="tc-hnd tc-n" data-mode="n"></div>
-        <div class="tc-hnd tc-s" data-mode="s"></div>
-        <div class="tc-hnd tc-w" data-mode="w"></div>
-        <div class="tc-hnd tc-e" data-mode="e"></div>
+<!-- Compact Centered Card Crop & Style Modal -->
+<div class="tc-modal" id="touchCropModal" role="dialog" aria-modal="true" onclick="if(event.target===this)closeTouchCrop()">
+  <div class="tc-card">
+    <div class="tc-top">
+      <div class="tc-title">✂ Crop &amp; Style Image</div>
+      <div class="tc-dim" id="tcDim">— × — px</div>
+    </div>
+    <div class="tc-stage">
+      <div class="tc-wrap">
+        <img id="tcSourceImg" alt="Crop target" />
+        <div class="tc-sel" id="tcSel">
+          <div class="tc-hnd tc-nw" data-mode="nw"></div>
+          <div class="tc-hnd tc-ne" data-mode="ne"></div>
+          <div class="tc-hnd tc-sw" data-mode="sw"></div>
+          <div class="tc-hnd tc-se" data-mode="se"></div>
+        </div>
       </div>
     </div>
-  </div>
-  <div class="tc-hint">Drag yellow corners or edges to resize • Drag inside box to move</div>
-  <div class="tc-bot">
-    <button type="button" class="tc-btn" onclick="closeTouchCrop()">Cancel</button>
-    <div style="display:flex;gap:6px">
-      <button type="button" class="tc-btn" onclick="restoreOrigInTouchCrop()">Original</button>
-      <button type="button" class="tc-btn" onclick="resetTouchCropRect()">Reset</button>
+    <div class="tc-modes">
+      <span class="tc-mlbl">Print Look</span>
+      <div style="display:flex;gap:5px;flex-wrap:wrap">
+        <button type="button" class="tc-mbtn on" id="tcModeOrig" onclick="setTouchCropMode('original')">Original</button>
+        <button type="button" class="tc-mbtn" id="tcModeBw" onclick="setTouchCropMode('bw')">B&amp;W Chart</button>
+        <button type="button" class="tc-mbtn" id="tcModeSk" onclick="setTouchCropMode('sketch')">Sketch</button>
+      </div>
     </div>
-    <button type="button" class="tc-btn ok" onclick="applyTouchCrop()">✓ Apply Crop</button>
+    <div class="tc-bot">
+      <button type="button" class="tc-btn" onclick="closeTouchCrop()">Cancel</button>
+      <div style="display:flex;gap:6px">
+        <button type="button" class="tc-btn" onclick="restoreOrigInTouchCrop()">Original</button>
+        <button type="button" class="tc-btn" onclick="resetTouchCropRect()">Reset</button>
+      </div>
+      <button type="button" class="tc-btn ok" onclick="applyTouchCrop()">✓ Apply Crop</button>
+    </div>
   </div>
 </div>
 </body>
