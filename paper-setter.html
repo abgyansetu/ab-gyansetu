@@ -22,16 +22,16 @@
   .top-bar{background:linear-gradient(120deg,var(--navy),var(--navy2));color:#fff;padding:10px 16px;box-shadow:0 3px 14px rgba(11,37,69,.18);position:sticky;top:0;z-index:900}
   .top-inner{max-width:1320px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
   .tb-left{display:flex;align-items:center;gap:10px}
-  .brand{font-weight:800;font-size:15.5px;text-decoration:none;color:#fff;letter-spacing:.2px;white-space:nowrap}
+  .brand{font-weight:800;font-size:15.5px;text-decoration:none;color:#0b2545;letter-spacing:.2px;white-space:nowrap}
   .brand span{color:var(--gold)}
-  .home-btn{background:rgba(255,255,255,.14);color:#fff;padding:6px 11px;border-radius:8px;text-decoration:none;font-size:12px;font-weight:700;border:1px solid rgba(255,255,255,.2);cursor:pointer}
+  .home-btn{background:#f1f5f9;color:#0b2545;padding:6px 11px;border-radius:8px;text-decoration:none;font-size:12px;font-weight:700;border:1px solid #cbd5e1;cursor:pointer}
   .home-btn:hover{background:rgba(255,255,255,.22)}
   .tb-right{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
-  .v-pill{background:rgba(16,185,129,.22);border:1px solid rgba(110,231,183,.5);color:#d1fae5;font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;white-space:nowrap;font-variant-numeric:tabular-nums}
+  .v-pill{background:#ecfdf5;border:1px solid #6ee7b7;color:#065f46;font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;white-space:nowrap;font-variant-numeric:tabular-nums}
   .v-pill.warn{background:rgba(245,158,11,.28);border-color:#fbbf24;color:#fef3c7}
   .logout-btn{background:#fee2e2;color:#991b1b;border:1px solid #fca5a5;padding:5px 11px;border-radius:8px;font-size:11.5px;font-weight:800;cursor:pointer;white-space:nowrap}
   .logout-btn:hover{background:#fecaca}
-  .tb-action{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.24);padding:6px 11px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer}
+  .tb-action{background:#f8fafc;color:#0b2545;border:1px solid #cbd5e1;padding:6px 11px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer}
   .tb-export{background:var(--gold);color:var(--navy);border:0;padding:6px 13px;border-radius:8px;font-size:12px;font-weight:800;cursor:pointer}
   .tb-export:hover{background:#f59e0b}
 
@@ -219,6 +219,19 @@
   .sheet{padding-bottom:40px}
   @media(max-width:640px){.mcq-opts{grid-template-columns:1fr}}
   @media print{.edit-zone:hover,.edit-zone:focus{background:transparent!important;box-shadow:none!important}.q-tools,.ch-box,.crop-panel{display:none!important}}
+  .cce-remark{border:1px dashed #64748b;border-radius:8px;padding:9px 12px;margin-top:10px;display:none;justify-content:space-between;flex-wrap:wrap;gap:10px;font-family:'Segoe UI',Arial,sans-serif;font-size:11.5px;background:#f8fafc}
+  .sheet.fmt-cce .cce-remark{display:flex}
+  .sheet.fmt-minimal .score-wrap,.sheet.fmt-qonly .score-wrap{display:none!important}
+  .sheet.fmt-minimal .p-q,.sheet.fmt-minimal .p-q td,.sheet.fmt-minimal .p-q th{border-color:#cbd5e1}
+  .sheet.fmt-qonly .line{display:none!important}
+  .or-sep{text-align:center;font-weight:700;font-size:11px;color:#334155;margin:5px 0 2px;letter-spacing:.6px}
+  .tot-obt-cell{background:#fefce8!important;font-weight:700!important;white-space:nowrap}
+  .p-score tr.obt-row td{height:22px;background:#fcfdff}
+  .qno{white-space:nowrap!important}
+  .qmk{white-space:nowrap!important}
+  .t-ln-btn{font-family:'Segoe UI',Arial,sans-serif;font-size:10px;font-weight:700;background:#f1f5f9;border:1px solid #cbd5e1;color:#334155;padding:1px 6px;border-radius:99px;cursor:pointer}
+  .t-ln-btn:hover{background:#e2e8f0}
+  .sheet.fmt-qonly .t-ln-btn{display:none!important}
 </style>
 </head>
 <body>
@@ -237,6 +250,22 @@
       <span>I acknowledge and will review the draft paper before printing or distribution.</span>
     </label>
     <button class="gate-btn" id="gateBtn" disabled onclick="document.getElementById('gateOverlay').style.display='none'">Continue to Paper Studio →</button>
+  </div>
+</div>
+
+<!-- Quick Guide Modal (Pure English) -->
+<div class="gate-overlay" id="guideModal" style="display:none" onclick="if(event.target===this)this.style.display='none'">
+  <div class="gate-card" style="text-align:left;max-width:460px">
+    <h2 style="text-align:center">How to Use Paper Studio</h2>
+    <ul style="margin:0 0 14px;padding-left:18px;font-size:12.5px;line-height:1.55;color:#334155">
+      <li><b>5 Paper Formats:</b> Switch between <i>KVS Standard</i>, <i>Question Only (Compact)</i>, <i>Primary Workbook</i>, <i>Minimal Worksheet / LAT</i>, and <i>Class 1 &amp; 2 CCE Worksheet (20 Marks · CCE 1–8)</i>.</li>
+      <li><b>Chapters &amp; Variety:</b> Filter by real NCERT chapter counts (English: 12, Maths/Hindi: 14, TWAU: 12). Use <b>+ Custom Q</b> for extra questions.</li>
+      <li><b>Editable Timing &amp; Text:</b> Click any school name, exam title, duration, info box, instruction, or question text to edit directly. Action buttons are protected from Backspace.</li>
+      <li><b>Line Spacing &amp; Answer Space:</b> Use global <i>Line Spacing</i> (1.15–2.00) or tap <b>+ Line / − Line</b> inside any question.</li>
+      <li><b>Image Tools:</b> Images sit on the right side by default. Tap <b>Edit Image</b> to Resize, Crop, convert to <i>Sketch / B&amp;W Chart</i>, and tap <b>Done</b>.</li>
+      <li><b>Print &amp; Word Export:</b> Prints cleanly to A4 PDF and exports normal editable Word (<b>.docx</b>) with wide <b>Q1.</b> columns, <i>Marks Obt.</i> scoring box, and page numbers.</li>
+    </ul>
+    <button class="gate-btn gate-btn-navy" onclick="document.getElementById('guideModal').style.display='none'">Got It</button>
   </div>
 </div>
 
@@ -266,6 +295,7 @@
     <div class="tb-right">
       <span class="v-pill" id="teacherPill" style="display:none"></span>
       <button class="logout-btn" id="logoutBtn" onclick="doTeacherLogout(true)">Logout</button>
+      <button class="tb-action" onclick="document.getElementById('guideModal').style.display='flex'">? Guide</button>
       <button class="tb-action" onclick="buildPaper(true)">↻ Shuffle</button>
       <button class="tb-action" onclick="openCustomDrawer()">+ Custom Q</button>
       <button class="tb-export" onclick="window.print()">Print / PDF</button>
@@ -315,6 +345,51 @@
         </div>
       </div>
       <div class="fg">
+        <label>Paper Format</label>
+        <select id="fmtSel" onchange="onFormatChange()">
+          <option value="kvs" selected>KVS Standard (Default + Scoring Box)</option>
+          <option value="qonly">Question Only (Compact · No Lines)</option>
+          <option value="primary">Primary Workbook (Extra Writing Space)</option>
+          <option value="minimal">Minimal Worksheet / LAT</option>
+          <option value="cce">Class 1 &amp; 2 CCE Worksheet (20m · CCE 1–8)</option>
+        </select>
+      </div>
+      <div class="fg" id="cceCycleWrap" style="display:none">
+        <label>CCE Cycle (Class 1 &amp; 2)</label>
+        <select id="cceCycleSel" onchange="buildPaper(false)">
+          <option value="1">CCE 1 (20 Marks)</option>
+          <option value="2">CCE 2 (20 Marks)</option>
+          <option value="3">CCE 3 (20 Marks)</option>
+          <option value="4">CCE 4 (20 Marks)</option>
+          <option value="5">CCE 5 (20 Marks)</option>
+          <option value="6">CCE 6 (20 Marks)</option>
+          <option value="7">CCE 7 (20 Marks)</option>
+          <option value="8">CCE 8 (20 Marks)</option>
+        </select>
+      </div>
+      <div class="fg-row">
+        <div class="fg">
+          <label>Duration (Editable)</label>
+          <input type="text" id="timeInp" value="1 Hr" oninput="syncTimeLabel()" placeholder="e.g. 30 Min">
+        </div>
+        <div class="fg">
+          <label>Line Spacing</label>
+          <select id="lsSel" onchange="renderOnly()">
+            <option value="1.15">Compact (1.15)</option>
+            <option value="1.4" selected>Normal (1.40)</option>
+            <option value="1.65">Relaxed (1.65)</option>
+            <option value="2.0">Extra Wide (2.00)</option>
+          </select>
+        </div>
+      </div>
+      <div class="ch-box" style="margin-bottom:8px">
+        <button type="button" class="ch-chip" onclick="quickTime('20 Min')">20m</button>
+        <button type="button" class="ch-chip" onclick="quickTime('30 Min')">30m</button>
+        <button type="button" class="ch-chip" onclick="quickTime('45 Min')">45m</button>
+        <button type="button" class="ch-chip" onclick="quickTime('1 Hr')">1 Hr</button>
+        <button type="button" class="ch-chip" onclick="quickTime('1½ Hrs')">1½ Hr</button>
+      </div>
+      <div class="fg">
         <label>Examination Type</label>
         <select id="selExam" onchange="buildPaper(false)">
           <option value="pt1">Periodic Test – 1 (30m · 1 Hr)</option>
@@ -359,8 +434,8 @@
         <label style="display:flex;justify-content:space-between"><span>Syllabus Chapters</span><span id="chCountLbl" style="color:#0b2545;font-weight:800">All</span></label>
         <div class="ch-box">
           <button type="button" class="ch-chip on" id="chPreAll" onclick="setChapterPreset('all')">All</button>
-          <button type="button" class="ch-chip" id="chPrePt1" onclick="setChapterPreset('pt1')">Ch 1–3</button>
-          <button type="button" class="ch-chip" id="chPreHy" onclick="setChapterPreset('hy')">Ch 1–5</button>
+          <button type="button" class="ch-chip" id="chPrePt1" onclick="setChapterPreset('pt1')">Ch 1–4</button>
+          <button type="button" class="ch-chip" id="chPreHy" onclick="setChapterPreset('hy')">Ch 1–6</button>
         </div>
         <div class="ch-box" id="chChipWrap"></div>
       </div>
@@ -436,6 +511,11 @@
       <div class="instr edit-zone" contenteditable="true" id="instrBox"><b>General Instructions:</b><ul id="instrUl"></ul></div>
 
       <div id="paperBody"></div>
+      <div class="cce-remark" id="cceRemarkBox">
+        <span><b>Overall Grade:</b> ☐ A+ &nbsp; ☐ A &nbsp; ☐ B &nbsp; ☐ C</span>
+        <span><b>Teacher's Remark:</b> ________________________</span>
+        <span><b>Teacher Sign:</b> ____________</span>
+      </div>
       <div class="end-mark">* ALL THE BEST *</div>
       <div class="prep-foot" id="prepFoot"></div>
 
@@ -762,7 +842,7 @@ document.getElementById('imgPicker').addEventListener('change', (e) => {
       c.getContext('2d').drawImage(im, 0, 0, w, h);
       const cleanPng = c.toDataURL('image/png');
       imgMap[targetKey] = cleanPng;
-      // Default: Question ke RIGHT side mein (Side-by-Side)
+      // Default: Image sits on the right side (Side-by-Side)
       imgMeta[targetKey] = { orig: cleanPng, cropped: cleanPng, natW: w, natH: h, sizePct: 40, align: 'right', side: true, mode: 'original', dark: 155, cropOpen: false, cT: 0, cB: 0, cL: 0, cR: 0 };
       activeImgCtrl = targetKey;
       renderOnly();
@@ -903,8 +983,31 @@ function _processImgFilter(key) {
 }
 
 // Chapter Filter State + MCQ Pools + Page Number Preview
-const SUBJ_CHAPTER_COUNT = { maths: 8, english: 8, hindi: 8, twau: 8 };
-let selChs = new Set([1,2,3,4,5,6,7,8]);
+const SUBJ_CHAPTER_COUNT = { maths: 14, english: 12, hindi: 14, twau: 12 };
+let selChs = new Set([1,2,3,4,5,6,7,8,9,10,11,12,13,14]);
+const qCustomLines = {};
+function onFormatChange() {
+  const fmt = document.getElementById('fmtSel').value;
+  document.getElementById('cceCycleWrap').style.display = (fmt === 'cce') ? 'block' : 'none';
+  if (fmt === 'cce') quickTime('45 Min');
+  buildPaper(false);
+}
+function quickTime(t) {
+  const inp = document.getElementById('timeInp');
+  if (inp) inp.value = t;
+  syncTimeLabel();
+}
+function syncTimeLabel() {
+  const subj = document.getElementById('selSubj') ? document.getElementById('selSubj').value : 'maths';
+  const v = (document.getElementById('timeInp') ? document.getElementById('timeInp').value.trim() : '1 Hr') || '1 Hr';
+  const el = document.getElementById('dTime');
+  if (el) el.textContent = (subj === 'hindi' ? 'समय: ' : 'TIME: ') + v;
+}
+function adjQLines(key, delta, defaultCnt) {
+  const cur = (typeof qCustomLines[key] === 'number') ? qCustomLines[key] : defaultCnt;
+  qCustomLines[key] = Math.max(0, Math.min(12, cur + delta));
+  renderOnly();
+}
 function _chCountForSubj() {
   const subj = document.getElementById('selSubj') ? document.getElementById('selSubj').value : 'maths';
   return SUBJ_CHAPTER_COUNT[subj] || 8;
@@ -932,7 +1035,7 @@ function toggleChChip(ch) {
 function setChapterPreset(mode) {
   const maxC = _chCountForSubj();
   selChs = new Set();
-  const limit = mode === 'pt1' ? 3 : (mode === 'hy' ? 5 : maxC);
+  const limit = mode === 'pt1' ? 4 : (mode === 'hy' ? 6 : maxC);
   for (let i = 1; i <= Math.min(limit, maxC); i++) selChs.add(i);
   renderChapterChips();
   buildPaper(false);
@@ -994,14 +1097,21 @@ function buildPaper(doShuffle) {
   document.getElementById('dExam').textContent = titles[exam];
   document.getElementById('dSubj').textContent = BLUEPRINTS[subj].label;
   document.getElementById('dCls').textContent = (subj==='hindi'?'कक्षा: ':'CLASS: ') + (document.getElementById('selClass').value==='4'?'IV':'V');
-  document.getElementById('dTime').textContent = (subj==='hindi'?'समय: ':'TIME: ') + times[exam];
+  const curFmt = document.getElementById('fmtSel') ? document.getElementById('fmtSel').value : 'kvs';
+  if (curFmt === 'cce') {
+    const cyc = document.getElementById('cceCycleSel') ? document.getElementById('cceCycleSel').value : '1';
+    document.getElementById('dExam').textContent = (subj==='hindi' ? `सीसीई कार्यपत्रक – ${cyc} (2026-27)` : `CCE WORKSHEET – ${cyc} (2026-27)`);
+  }
+  const timeVal = (document.getElementById('timeInp') && document.getElementById('timeInp').value.trim()) ? document.getElementById('timeInp').value.trim() : times[exam];
+  document.getElementById('dTime').textContent = (subj==='hindi'?'समय: ':'TIME: ') + timeVal;
 
   activePassage = null;
   if (PASSAGES[subj] && (exam === 'pt1' || exam === 'pt2' || exam === 'hy' || exam === 'se')) {
     if (!doShuffle || Math.random() < 0.72) activePassage = PASSAGES[subj][Math.floor(Math.random()*PASSAGES[subj].length)];
   }
 
-  const bp = BLUEPRINTS[subj][exam] || BLUEPRINTS[subj].pt1;
+  const bp = (curFmt === 'cce') ? { secs: [['A',1,6,['1.1','1.2','2.1','2.2','3.1','4.1']], ['B',2,4,['2.1','2.2','3.1','4.1']], ['C',3,2,['3.1','4.1']]] } : (BLUEPRINTS[subj][exam] || BLUEPRINTS[subj].pt1);
+  const usedQSet = new Set();
   currentQs = [];
   renderChapterChips();
   updatePageNumPreview();
@@ -1023,7 +1133,21 @@ function buildPaper(doShuffle) {
         const mq = mcqPool[mc % mcqPool.length]; mc++;
         q = mq[0]; opts = mq[1].slice(); a = mq[2];
       } else {
-        [q, a] = pool[pc % pool.length]; pc++;
+        // Avoid repeating the same question inside one paper
+        let picked = null;
+        for (let tries = 0; tries < pool.length; tries++) {
+          const cand = pool[(pc + tries) % pool.length];
+          if (!usedQSet.has(cand[0])) { picked = cand; pc = pc + tries + 1; break; }
+        }
+        if (!picked) {
+          for (let tries = 0; tries < rawPool.length; tries++) {
+            const cand = rawPool[tries];
+            if (!usedQSet.has(cand[0])) { picked = cand; break; }
+          }
+        }
+        if (!picked) { picked = rawPool[pc % rawPool.length]; pc++; }
+        [q, a] = picked;
+        usedQSet.add(q);
       }
       const comp = comps[i];
       currentQs.push({ sec, m, cg:comp.split('.')[0], c:comp, q, a, opts });
@@ -1046,11 +1170,11 @@ function renderOnly() {
 
   const qH = currentQs.map((_,i)=>`<th>${i+1}</th>`).join('');
   document.getElementById('scoreWrap').innerHTML = `<table class="p-score">
-    <tr><th class="lbl">Q. No.</th>${qH}<th>Total</th></tr>
-    <tr><td class="lbl">CG</td>${currentQs.map(x=>`<td>${x.cg}</td>`).join('')}<td rowspan="4" style="font-weight:700">${maxM}</td></tr>
-    <tr><td class="lbl">Competency</td>${currentQs.map(x=>`<td>${x.c}</td>`).join('')}</tr>
-    <tr><td class="lbl">Marks</td>${currentQs.map(x=>`<td>${x.m}</td>`).join('')}</tr>
-    <tr><td class="lbl">Marks Obt.</td>${currentQs.map(()=>`<td>&nbsp;</td>`).join('')}</tr>
+    <tr><th>Q. No.</th>${currentQs.map((_,i)=>`<th>${i+1}</th>`).join('')}<th>Total</th></tr>
+    <tr><td><b>CG</b></td>${currentQs.map(x=>`<td>${x.cg}</td>`).join('')}<td>—</td></tr>
+    <tr><td><b>Comp.</b></td>${currentQs.map(x=>`<td>${x.c}</td>`).join('')}<td>—</td></tr>
+    <tr><td><b>Marks</b></td>${currentQs.map(x=>`<td>${x.m}</td>`).join('')}<td><b>${maxM}</b></td></tr>
+    <tr class="obt-row"><td><b>Marks Obt.</b></td>${currentQs.map(()=>`<td></td>`).join('')}<td class="tot-obt-cell">___ / ${maxM}</td></tr>
   </table>`;
   document.getElementById('instrUl').innerHTML = `<li>This question paper has <b>${currentQs.length} questions</b>. All questions are compulsory.</li><li>Marks are given against each question. Write neat and clear answers.</li>`;
 
@@ -1141,10 +1265,22 @@ function renderOnly() {
       const qInner = (hasIm && imMeta.side)
         ? `<div class="q-flex pos-side">${imMeta.align==='left' ? im + qTextBlock : qTextBlock + im}</div>`
         : `${qTextBlock}${im}`;
-      const lineCnt = (z.opts && z.opts.length) ? 0 : (z.m===1?1:(z.m===2?2:3));
-      return `<tr><td class="qno">${qp}${z.num}.</td><td>${qInner}${imgCtrlHtml}${repHtml}${'<div class="line"></div>'.repeat(lineCnt)}</td><td class="qmk">${z.m}</td></tr>`;
+      const curFmt = document.getElementById('fmtSel') ? document.getElementById('fmtSel').value : 'kvs';
+      const lsVal = parseFloat(document.getElementById('lsSel') ? document.getElementById('lsSel').value : '1.4') || 1.4;
+      const linePx = Math.round(14 * lsVal);
+      const baseLines = (curFmt === 'qonly' || (z.opts && z.opts.length)) ? 0 : (curFmt === 'primary' || curFmt === 'cce' ? (z.m===1?2:(z.m===2?3:(z.m===3?5:7))) : (z.m===1?1:(z.m===2?2:(z.m===3?4:5))));
+      const lineCnt = (curFmt === 'qonly') ? 0 : ((typeof qCustomLines[k] === 'number') ? qCustomLines[k] : baseLines);
+      const lnBtns = (curFmt !== 'qonly') ? `<button type="button" class="t-ln-btn" onclick="adjQLines('${k}',1,${baseLines})">+ Line</button><button type="button" class="t-ln-btn" onclick="adjQLines('${k}',-1,${baseLines})">− Line</button>` : '';
+      const qInnerWithLn = qInner.replace('</div></div>', `${lnBtns}</div></div>`);
+      return `<tr><td class="qno">${qp}${z.num}.</td><td style="line-height:${lsVal}">${qInnerWithLn}${imgCtrlHtml}${repHtml}${`<div class="line" style="height:${linePx}px"></div>`.repeat(lineCnt)}</td><td class="qmk">${z.m}</td></tr>`;
     }).join('')}</table>`;
   });
+  const shEl = document.getElementById('paperSheet');
+  const fVal = document.getElementById('fmtSel') ? document.getElementById('fmtSel').value : 'kvs';
+  if (shEl) {
+    shEl.classList.remove('fmt-kvs','fmt-qonly','fmt-primary','fmt-minimal','fmt-cce');
+    shEl.classList.add('fmt-' + fVal);
+  }
   document.getElementById('paperBody').innerHTML = bodyHtml;
   document.getElementById('ansKey').innerHTML = currentQs.map((x,i)=>`<div style="font-size:12px;margin:2px 0"><b>${qp}${i+1}.</b> ${x.a}</div>`).join('');
   document.getElementById('bpTbl').innerHTML = `<tr><th>Q</th><th>Section</th><th>Marks</th><th>CG</th><th>Competency</th></tr>` + currentQs.map((x,i)=>`<tr><td align="center">${i+1}</td><td align="center">${x.sec}</td><td align="center">${x.m}</td><td align="center">CG-${x.cg}</td><td>C-${x.c}</td></tr>`).join('');
@@ -1387,10 +1523,10 @@ function downloadDOCX() {
     + _tc(_wP('', {sa:0}), totW, {vmergeCont:true});
   const rM = _tc(_wP('Marks', {b:true,sz:13,sa:0}), lblW)
     + currentQs.map(x => _tc(_wP(String(x.m), {jc:'center',sz:13,sa:0}), colW)).join('')
-    + _tc(_wP('', {sa:0}), totW, {vmergeCont:true});
-  const rO = _tc(_wP('Obt.', {b:true,sz:13,sa:0}), lblW)
+    + _tc(_wP(String(maxM), {b:true,jc:'center',sz:14,sa:0}), totW);
+  const rO = _tc(_wP('Marks Obt.', {b:true,sz:13,sa:0}), lblW, {fill:'FCFDFD'})
     + currentQs.map(() => _tc(_wP(' ', {jc:'center',sz:13,sa:0}), colW)).join('')
-    + _tc(_wP('', {sa:0}), totW, {vmergeCont:true});
+    + _tc(_wP(`__/${maxM}`, {b:true,jc:'center',sz:12,sa:0}), totW, {fill:'FEFCE8'});
   body += `<w:tbl><w:tblPr><w:tblW w:w="${W}" w:type="dxa"/><w:tblLayout w:type="fixed"/>${_tblBorders('single',4,'334155')}</w:tblPr>${_tblGrid(gridCols)}<w:tr><w:trPr><w:cantSplit/></w:trPr>${rQ}</w:tr><w:tr><w:trPr><w:cantSplit/></w:trPr>${rCG}</w:tr><w:tr><w:trPr><w:cantSplit/></w:trPr>${rC}</w:tr><w:tr><w:trPr><w:cantSplit/></w:trPr>${rM}</w:tr><w:tr><w:trPr><w:cantSplit/></w:trPr>${rO}</w:tr></w:tbl>`;
 
   body += _wP(`Total Marks Obtained: ________ / ${maxM}`, {b:true, sz:17, sb:55, sa:30});
@@ -1405,7 +1541,7 @@ function downloadDOCX() {
     if (!g) { g = { sec: x.sec, m: x.m, items: [] }; groups.push(g); }
     g.items.push({ ...x, num: idx + 1 });
   });
-  const qNoW = 780, qMkW = 680, qTxW = W - qNoW - qMkW;
+  const qNoW = 980, qMkW = 720, qTxW = W - qNoW - qMkW;
 
   groups.forEach((g, gi) => {
     const tot = g.items.reduce((s,z)=>s+z.m, 0);
@@ -1418,7 +1554,10 @@ function downloadDOCX() {
     let rows = `<w:tr><w:trPr><w:cantSplit/></w:trPr>${_tc(_wP(`SECTION ${g.sec} – ${lbl} (${tot} marks)`, {b:true, jc:'center', sz:16, sa:0}), W, {span:3, fill:'EDF2F7'})}</w:tr>`;
     g.items.forEach(z => {
       const compTxt = (showComp && z.c) ? `  [C-${z.c}]` : '';
-      const lines = (z.m === 1 ? 1 : (z.m === 2 ? 2 : 3));
+      const dFmt = document.getElementById('fmtSel') ? document.getElementById('fmtSel').value : 'kvs';
+      const dKey = 'q_' + z.num;
+      const dBase = (dFmt === 'qonly' || (z.opts && z.opts.length)) ? 0 : (dFmt === 'primary' || dFmt === 'cce' ? (z.m===1?2:(z.m===2?3:(z.m===3?5:7))) : (z.m===1?1:(z.m===2?2:(z.m===3?4:5))));
+      const lines = (dFmt === 'qonly') ? 0 : ((typeof qCustomLines[dKey] === 'number') ? qCustomLines[dKey] : dBase);
       const optLine = (z.opts && z.opts.length)
         ? `<w:p><w:pPr><w:spacing w:before="20" w:after="20"/></w:pPr><w:r><w:rPr><w:rFonts w:ascii="Georgia" w:hAnsi="Georgia" w:cs="Nirmala UI"/><w:sz w:val="17"/><w:szCs w:val="17"/></w:rPr><w:t xml:space="preserve">${_xe(z.opts.map((o,oi)=>['A','B','C','D'][oi]+') '+o).join('    '))}</w:t></w:r></w:p>`
         : '';
