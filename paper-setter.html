@@ -269,6 +269,14 @@
   .q-text-col{flex:1 1 0%;min-width:0}
   .q-flex.pos-side{display:flex;gap:10px;align-items:flex-start}
   @media print{.qrail,.edit-strip-row{display:none!important}}
+  /* 5-Second Visual Guide Grid */
+  .g-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:10px 0 12px}
+  .g-item{background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:10px 9px;text-align:center}
+  .g-ico{font-size:20px;margin-bottom:3px}
+  .g-h{font-size:12px;font-weight:800;color:#0b2545}
+  .g-p{font-size:10.8px;color:#475569;margin-top:2px;line-height:1.35}
+  .logo-bw{filter:grayscale(100%) contrast(1.55) brightness(1.06)!important}
+  @media(max-width:440px){.g-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -293,16 +301,14 @@
 <!-- Quick Guide Modal (Pure English) -->
 <div class="gate-overlay" id="guideModal" style="display:none" onclick="if(event.target===this)this.style.display='none'">
   <div class="gate-card" style="text-align:left;max-width:460px">
-    <h2 style="text-align:center">How to Use Paper Studio</h2>
-    <ul style="margin:0 0 14px;padding-left:18px;font-size:12.3px;line-height:1.55;color:#334155">
-      <li><b>Clean Paper + Outer ✎ Edit Button:</b> The white paper stays 100% print-clean. Tap the <b>✎</b> pencil button outside any question row to open its slim live edit strip directly below (zero popup hiding your question).</li>
-      <li><b>Phone-Style Touch Crop &amp; Image Tools:</b> Images sit cleanly at top-right. Tap <b>Edit Image → Crop</b> to drag yellow corners/edges with your finger, resize, switch <i>Right / Left / Below</i>, or convert to <i>Sketch / B&amp;W Chart</i>.</li>
-      <li><b>Full-Width Answer Lines &amp; Spacing:</b> Dashed writing lines stretch edge-to-edge in preview, PDF, and Word (<b>.docx</b>). Adjust global <i>Line Spacing</i> or tap <b>+ Line / − Line</b> per question.</li>
-      <li><b>5 Formats + CCE 1–8:</b> Choose <i>KVS Standard</i>, <i>Question Only</i>, <i>Primary Workbook</i>, <i>Minimal / LAT</i>, or <i>Class 1 &amp; 2 CCE</i> (CCE 1–8 dropdown, default 20 Marks / 60 Min, adjustable Q count, no competency box).</li>
-      <li><b>Auto-Default Timing &amp; Strict MCQs:</b> Each exam fills its standard duration automatically (editable anytime). <i>Include MCQs</i> guarantees MCQs when ON and zero MCQs when OFF.</li>
-      <li><b>Separate Page Numbers (PDF &amp; Word):</b> Default is <b>Bottom Right</b>. Student question paper and Answer Key use separate page counts so students never see teacher-copy pages in their total.</li>
-      <li><b>Safety Timer:</b> Auto-logs out after <b>15 minutes</b> of inactivity and redirects safely to the website. Always tap <b>Logout</b> on shared school computers.</li>
-    </ul>
+    <h2 style="text-align:center;margin-bottom:2px">Quick Guide — Paper Studio</h2>
+    <p style="margin:0;text-align:center;font-size:11.5px;color:#64748b">Everything you need in 5 seconds</p>
+    <div class="g-grid">
+      <div class="g-item"><div class="g-ico">✎</div><div class="g-h">Edit Any Question</div><div class="g-p">Tap ✎ outside a row to edit text, lines, or replace.</div></div>
+      <div class="g-item"><div class="g-ico">✂️</div><div class="g-h">Add &amp; Touch-Crop</div><div class="g-p">Drag yellow corners to crop, resize, or make B&amp;W Sketch.</div></div>
+      <div class="g-item"><div class="g-ico">📄</div><div class="g-h">5 Formats + CCE</div><div class="g-p">Switch KVS, Primary, Compact, or Class 1–2 CCE (1–8).</div></div>
+      <div class="g-item"><div class="g-ico">🖨️</div><div class="g-h">Clean PDF &amp; Word</div><div class="g-p">Separate page counts, full-width lines &amp; editable .docx.</div></div>
+    </div>
     <button class="gate-btn gate-btn-navy" onclick="closeGuideModal()">Got It, Start Creating →</button>
   </div>
 </div>
@@ -498,6 +504,7 @@
       <label class="tog"><span>Answer Key &amp; Blueprint</span><input type="checkbox" onchange="document.getElementById('teacherCopy').classList.toggle('show', this.checked)"></label>
       <label class="tog"><span>Competency Pills</span><input type="checkbox" id="tagChk" checked onchange="document.getElementById('paperSheet').classList.toggle('hide-tags',!this.checked)"></label>
       <label class="tog"><span>KVS &amp; PM SHRI Logos</span><input type="checkbox" id="logoChk" checked onchange="syncLogos()"></label>
+      <label class="tog"><span>B&amp;W Sketch Logos (Ink-Saver)</span><input type="checkbox" id="logoBwChk" checked onchange="syncLogos()"></label>
       <label class="tog"><span>On-Screen Watermark</span><input type="checkbox" id="wmChk" onchange="document.getElementById('paperSheet').classList.toggle('show-wm', this.checked)"></label>
       <label class="tog"><span>"Prepared by" on Paper</span><input type="checkbox" id="prepChk" onchange="togglePreparedBy(this.checked)"></label>
     </div>
@@ -873,7 +880,27 @@ let pickKey = null;
 
 function shuffle(a) { const x = a.slice(); for (let i=x.length-1;i>0;i--) { const j=Math.floor(Math.random()*(i+1)); [x[i],x[j]]=[x[j],x[i]]; } return x; }
 function syncMeta() { document.getElementById('dSchool').textContent = document.getElementById('schoolName').value; }
-function syncLogos() { const ok = document.getElementById('logoChk').checked; document.getElementById('logoLeft').style.visibility = ok?'visible':'hidden'; document.getElementById('logoRight').style.visibility = ok?'visible':'hidden'; }
+function syncLogos() {
+  const ok = document.getElementById('logoChk').checked;
+  const bw = document.getElementById('logoBwChk') ? document.getElementById('logoBwChk').checked : true;
+  ['logoLeft','logoRight'].forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.style.visibility = ok ? 'visible' : 'hidden';
+    el.classList.toggle('logo-bw', bw);
+  });
+}
+function _logoToBwDataUrl(el) {
+  try {
+    const w = el.naturalWidth || 200, h = el.naturalHeight || 200;
+    const c = document.createElement('canvas'); c.width = w; c.height = h;
+    const ctx = c.getContext('2d');
+    ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, w, h);
+    ctx.filter = 'grayscale(100%) contrast(1.55) brightness(1.06)';
+    ctx.drawImage(el, 0, 0, w, h);
+    return c.toDataURL('image/jpeg', 0.9);
+  } catch (_e) { return el.src; }
+}
 
 function addCustomQ() {
   const t = document.getElementById('cqText').value.trim();
@@ -1473,7 +1500,7 @@ function renderOnly() {
       const qCleanInner = (hasIm && imMeta.side)
         ? `<div class="q-flex pos-side">${imMeta.align==='left' ? im + `<div class="q-text-col"><span class="q-edit-txt edit-zone" contenteditable="true" oninput="currentQs[${qIdx}].q=this.innerText">${z.q}</span>${mcqHtml}</div>` : `<div class="q-text-col"><span class="q-edit-txt edit-zone" contenteditable="true" oninput="currentQs[${qIdx}].q=this.innerText">${z.q}</span>${mcqHtml}</div>` + im}</div>`
         : `<div class="q-text-col"><span class="q-edit-txt edit-zone" contenteditable="true" oninput="currentQs[${qIdx}].q=this.innerText">${z.q}</span>${mcqHtml}</div>${im}`;
-      const stripActions = isOpen ? `<tr class="edit-strip-row"><td colspan="3" contenteditable="false"><div class="q-tools" style="margin-top:0">${tag}<label class="img-btn">${hasIm?'Change Img':'+ Image'}<input type="file" accept="image/*" onchange="uploadImg(this,'${k}')"></label>${editImgBtn}<button class="q-act-btn" onclick="openReplace(${qIdx})">Replace</button><button class="q-act-btn del" onclick="deleteQ(${qIdx})">Delete</button>${lnBtns}<button type="button" class="ic-chip" style="background:#15803d;border-color:#166534;color:#fff;margin-left:auto" onclick="toggleEditStrip(-1)">✓ Done</button></div>${imgCtrlHtml}${repHtml}</td><td class="qrail"></td></tr>` : '';
+      const stripActions = isOpen ? `<tr class="edit-strip-row"><td colspan="3" contenteditable="false"><div class="q-tools" style="margin-top:0"><span class="comp-pill">C-${z.c}</span><label class="img-btn">${hasIm?'Change Img':'+ Image'}<input type="file" accept="image/*" onchange="uploadImg(this,'${k}')"></label>${editImgBtn}<button class="q-act-btn" onclick="openReplace(${qIdx})">Replace</button><button class="q-act-btn del" onclick="deleteQ(${qIdx})">Delete</button>${lnBtns}<button type="button" class="ic-chip" style="background:#15803d;border-color:#166534;color:#fff;margin-left:auto" onclick="toggleEditStrip(-1)">✓ Done</button></div>${imgCtrlHtml}${repHtml}</td><td class="qrail"></td></tr>` : '';
       return `<tr><td class="qno">${qp}${z.num}.</td><td style="line-height:${lsVal}">${qCleanInner}${`<div class="line" style="height:${linePx}px"></div>`.repeat(lineCnt)}</td><td class="qmk">${z.m}</td><td class="qrail" contenteditable="false"><button type="button" class="rail-btn ${isOpen?'on':''}" title="Edit ${qp}${z.num}" onclick="toggleEditStrip(${qIdx})">✎</button></td></tr>${stripActions}`;
     }).join('')}</table>`;
   });
@@ -1684,13 +1711,16 @@ function downloadDOCX() {
   let hasKvs = false, hasPm = false;
   const kvsEl = document.getElementById('logoLeft');
   const pmEl = document.getElementById('logoRight');
+  const logoBw = document.getElementById('logoBwChk') ? document.getElementById('logoBwChk').checked : true;
   if (showLogos && kvsEl && kvsEl.src && kvsEl.src.startsWith('data:image/')) {
-    mediaEntries.push({ name: 'word/media/kvs.jpg', data: _dataUrlToU8(kvsEl.src) });
+    const kSrc = logoBw ? _logoToBwDataUrl(kvsEl) : kvsEl.src;
+    mediaEntries.push({ name: 'word/media/kvs.jpg', data: _dataUrlToU8(kSrc) });
     relsExtra.push('<Relationship Id="rIdKvs" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/kvs.jpg"/>');
     hasKvs = true;
   }
   if (showLogos && pmEl && pmEl.src && pmEl.src.startsWith('data:image/')) {
-    mediaEntries.push({ name: 'word/media/pmshri.jpg', data: _dataUrlToU8(pmEl.src) });
+    const pSrc = logoBw ? _logoToBwDataUrl(pmEl) : pmEl.src;
+    mediaEntries.push({ name: 'word/media/pmshri.jpg', data: _dataUrlToU8(pSrc) });
     relsExtra.push('<Relationship Id="rIdPm" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/pmshri.jpg"/>');
     hasPm = true;
   }
@@ -1893,6 +1923,7 @@ buildPaper(false);
 
 loadTeacherBadge();
 syncDiffBar();
+syncLogos();
 _initTouchCropEvents();
 </script>
 <!-- Phone-Style Fullscreen Touch Crop Modal -->
