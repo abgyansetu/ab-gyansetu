@@ -15,20 +15,20 @@
   body{margin:0;font-family:'Segoe UI',Roboto,Inter,Arial,sans-serif;background:var(--bg);color:var(--text)}
 
   /* Ultra-light IST Date/Time Strip (updates every 30s — zero lag) */
-  .dt-strip{background:#061a33;color:#cbd5e1;padding:4px 14px;display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:700;letter-spacing:.2px;border-bottom:1px solid rgba(255,255,255,.08)}
-  .dt-strip b{color:#fde68a;font-variant-numeric:tabular-nums}
+  .dt-strip{background:#f8fafc;color:#475569;padding:4px 14px;display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:700;letter-spacing:.2px;border-bottom:1px solid #e2e8f0}
+  .dt-strip b{color:#0b2545;font-variant-numeric:tabular-nums}
 
   /* Clean Top Studio Bar */
-  .top-bar{background:linear-gradient(120deg,var(--navy),var(--navy2));color:#fff;padding:10px 16px;box-shadow:0 3px 14px rgba(11,37,69,.18);position:sticky;top:0;z-index:900}
+  .top-bar{background:#ffffff;color:#0b2545;padding:10px 16px;border-bottom:1.5px solid #dbe3ee;box-shadow:0 2px 10px rgba(11,37,69,.06);position:sticky;top:0;z-index:900}
   .top-inner{max-width:1320px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
   .tb-left{display:flex;align-items:center;gap:10px}
   .brand{font-weight:800;font-size:15.5px;text-decoration:none;color:#0b2545;letter-spacing:.2px;white-space:nowrap}
   .brand span{color:var(--gold)}
   .home-btn{background:#f1f5f9;color:#0b2545;padding:6px 11px;border-radius:8px;text-decoration:none;font-size:12px;font-weight:700;border:1px solid #cbd5e1;cursor:pointer}
-  .home-btn:hover{background:rgba(255,255,255,.22)}
+  .home-btn:hover{background:#e2e8f0}
   .tb-right{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
   .v-pill{background:#ecfdf5;border:1px solid #6ee7b7;color:#065f46;font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;white-space:nowrap;font-variant-numeric:tabular-nums}
-  .v-pill.warn{background:rgba(245,158,11,.28);border-color:#fbbf24;color:#fef3c7}
+  .v-pill.warn{background:#fef3c7;border-color:#f59e0b;color:#92400e}
   .logout-btn{background:#fee2e2;color:#991b1b;border:1px solid #fca5a5;padding:5px 11px;border-radius:8px;font-size:11.5px;font-weight:800;cursor:pointer;white-space:nowrap}
   .logout-btn:hover{background:#fecaca}
   .tb-action{background:#f8fafc;color:#0b2545;border:1px solid #cbd5e1;padding:6px 11px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer}
@@ -189,7 +189,8 @@
   }
 
   /* Print Rules — Always show paper on A4 (fixes blank mobile PDF) & hide all toolbars */
-  @page{size:A4;margin:8mm}
+  @page{size:A4;margin:8mm 8mm 12mm 8mm;@bottom-right{content:"Page " counter(page) " of " counter(pages);font-family:"Segoe UI",Arial,sans-serif;font-size:9pt;font-weight:700;color:#334155}}
+  @page answerkey{size:A4;margin:8mm 8mm 12mm 8mm;@bottom-right{content:"Answer Key";font-family:"Segoe UI",Arial,sans-serif;font-size:9pt;font-weight:700;color:#92400e}}
   @media print{
     .dt-strip,.top-bar,.idle-ban,.mob-tabs,.mob-bar,.sidebar,.edit-hint,.gate-overlay,.img-btn,.rm-img,.img-ctrl,.q-act-btn,.rep-box,.wm-layer{display:none!important}
     html,body{background:#fff!important;margin:0;padding:0;height:auto!important;overflow:visible!important}
@@ -197,7 +198,8 @@
     .canvas-area,.canvas-area.hide-mob{display:block!important;padding:0!important;margin:0!important;background:#fff!important;background-image:none!important}
     .sheet{display:block!important;box-shadow:none!important;border:0!important;padding:0!important;margin:0!important;max-width:100%!important;overflow:visible!important}
     .q-img-wrap img{border:0!important}
-    .teacher-copy.show{page-break-before:always;border-top:none}
+    .teacher-copy.show{page:answerkey;page-break-before:always;border-top:none}
+    .pg-num-prev{display:none!important}
   }
   .edit-zone{outline:none;border-radius:3px;transition:background .12s}
   .edit-zone:hover{background:#fefce8}
@@ -221,7 +223,7 @@
   @media print{.edit-zone:hover,.edit-zone:focus{background:transparent!important;box-shadow:none!important}.q-tools,.ch-box,.crop-panel{display:none!important}}
   .cce-remark{border:1px dashed #64748b;border-radius:8px;padding:9px 12px;margin-top:10px;display:none;justify-content:space-between;flex-wrap:wrap;gap:10px;font-family:'Segoe UI',Arial,sans-serif;font-size:11.5px;background:#f8fafc}
   .sheet.fmt-cce .cce-remark{display:flex}
-  .sheet.fmt-minimal .score-wrap,.sheet.fmt-qonly .score-wrap{display:none!important}
+  .sheet.fmt-minimal .score-wrap,.sheet.fmt-qonly .score-wrap,.sheet.fmt-cce .score-wrap{display:none!important}
   .sheet.fmt-minimal .p-q,.sheet.fmt-minimal .p-q td,.sheet.fmt-minimal .p-q th{border-color:#cbd5e1}
   .sheet.fmt-qonly .line{display:none!important}
   .or-sep{text-align:center;font-weight:700;font-size:11px;color:#334155;margin:5px 0 2px;letter-spacing:.6px}
@@ -355,16 +357,20 @@
         </select>
       </div>
       <div class="fg" id="cceCycleWrap" style="display:none">
-        <label>CCE Cycle (Class 1 &amp; 2)</label>
-        <select id="cceCycleSel" onchange="buildPaper(false)">
-          <option value="1">CCE 1 (20 Marks)</option>
-          <option value="2">CCE 2 (20 Marks)</option>
-          <option value="3">CCE 3 (20 Marks)</option>
-          <option value="4">CCE 4 (20 Marks)</option>
-          <option value="5">CCE 5 (20 Marks)</option>
-          <option value="6">CCE 6 (20 Marks)</option>
-          <option value="7">CCE 7 (20 Marks)</option>
-          <option value="8">CCE 8 (20 Marks)</option>
+        <label>CCE Settings (Class 1 &amp; 2 · No Comp. Box)</label>
+        <div class="row2" style="margin-top:4px">
+          <div class="fg" style="margin:0">
+            <label style="font-size:10px">Total Marks</label>
+            <input type="number" id="cceMarksInp" value="20" min="5" max="100" step="1" onchange="buildPaper(false)">
+          </div>
+          <div class="fg" style="margin:0">
+            <label style="font-size:10px">No. of Qs</label>
+            <input type="number" id="cceQCountInp" value="10" min="2" max="25" step="1" onchange="buildPaper(false)">
+          </div>
+        </div>
+        <select id="cceCycleSel" style="display:none" onchange="buildPaper(false)">
+          <option value="1">CCE 1</option><option value="2">CCE 2</option><option value="3">CCE 3</option><option value="4">CCE 4</option>
+          <option value="5">CCE 5</option><option value="6">CCE 6</option><option value="7">CCE 7</option><option value="8">CCE 8</option>
         </select>
       </div>
       <div class="fg-row">
@@ -391,7 +397,7 @@
       </div>
       <div class="fg">
         <label>Examination Type</label>
-        <select id="selExam" onchange="buildPaper(false)">
+        <select id="selExam" onchange="onExamChange()">
           <option value="pt1">Periodic Test – 1 (30m · 1 Hr)</option>
           <option value="hy">Half Yearly Exam (40m · 1½ Hr)</option>
           <option value="pt2">Periodic Test – 2 (30m · 1 Hr)</option>
@@ -447,8 +453,8 @@
       <div class="fg" style="margin-bottom:8px">
         <label>Page Number Position</label>
         <select id="pgPosSel" onchange="updatePageNumPreview()">
-          <option value="bc" selected>Bottom Center (Default)</option>
-          <option value="br">Bottom Right</option>
+          <option value="br" selected>Bottom Right (Default)</option>
+          <option value="bc">Bottom Center</option>
           <option value="tr">Top Right</option>
           <option value="off">Off (No Page Number)</option>
         </select>
@@ -986,10 +992,43 @@ function _processImgFilter(key) {
 const SUBJ_CHAPTER_COUNT = { maths: 14, english: 12, hindi: 14, twau: 12 };
 let selChs = new Set([1,2,3,4,5,6,7,8,9,10,11,12,13,14]);
 const qCustomLines = {};
+const DEFAULT_TIMES = { pt1:'1 Hr', pt2:'1 Hr', hy:'1½ Hrs', se:'1½ Hrs', ct:'30 Min', lat:'45 Min', practice:'45 Min', cce1:'60 Min', cce2:'60 Min', cce3:'60 Min', cce4:'60 Min', cce5:'60 Min', cce6:'60 Min', cce7:'60 Min', cce8:'60 Min' };
+const STD_EXAM_OPTS = `<option value="pt1">Periodic Test – 1 (30m · 1 Hr)</option><option value="hy">Half Yearly Exam (40m · 1½ Hr)</option><option value="pt2">Periodic Test – 2 (30m · 1 Hr)</option><option value="se">Session Ending Exam (40m · 1½ Hr)</option><option value="ct">Class Test (10m · 30 Min)</option><option value="lat">LAT Assessment (20m · 45 Min)</option><option value="practice">Sample / Practice Paper (20m · 45 Min)</option>`;
+const CCE_EXAM_OPTS = [1,2,3,4,5,6,7,8].map(n => `<option value="cce${n}">CCE ${n} Worksheet (20m · 60 Min)</option>`).join('');
+
+function onExamChange() {
+  const examEl = document.getElementById('selExam');
+  const val = examEl ? examEl.value : 'pt1';
+  if (val.startsWith('cce')) {
+    const cyc = document.getElementById('cceCycleSel');
+    if (cyc) cyc.value = val.replace('cce', '');
+  }
+  const defT = DEFAULT_TIMES[val] || '1 Hr';
+  const tInp = document.getElementById('timeInp');
+  if (tInp) tInp.value = defT;
+  buildPaper(false);
+}
+
 function onFormatChange() {
   const fmt = document.getElementById('fmtSel').value;
-  document.getElementById('cceCycleWrap').style.display = (fmt === 'cce') ? 'block' : 'none';
-  if (fmt === 'cce') quickTime('45 Min');
+  const examEl = document.getElementById('selExam');
+  const wrap = document.getElementById('cceCycleWrap');
+  if (wrap) wrap.style.display = (fmt === 'cce') ? 'block' : 'none';
+  if (fmt === 'cce') {
+    if (examEl && !examEl.value.startsWith('cce')) {
+      examEl.innerHTML = CCE_EXAM_OPTS;
+      examEl.value = 'cce1';
+    }
+    const cyc = document.getElementById('cceCycleSel');
+    if (cyc && examEl) cyc.value = examEl.value.replace('cce', '') || '1';
+    quickTime('60 Min');
+  } else {
+    if (examEl && examEl.value.startsWith('cce')) {
+      examEl.innerHTML = STD_EXAM_OPTS;
+      examEl.value = 'pt1';
+      quickTime(DEFAULT_TIMES['pt1']);
+    }
+  }
   buildPaper(false);
 }
 function quickTime(t) {
@@ -1093,16 +1132,18 @@ function buildPaper(doShuffle) {
     lat: 'LEARNING ASSESSMENT TEST (LAT) – 2026-27',
     practice: 'SAMPLE / PRACTICE PAPER (2026-27)'
   };
-  const times = { pt1:'1 Hr', pt2:'1 Hr', hy:'1½ Hrs', se:'1½ Hrs', ct:'30 Min', lat:'45 Min', practice:'45 Min' };
-  document.getElementById('dExam').textContent = titles[exam];
+  const times = DEFAULT_TIMES;
+  document.getElementById('dExam').textContent = titles[exam] || titles.pt1;
   document.getElementById('dSubj').textContent = BLUEPRINTS[subj].label;
   document.getElementById('dCls').textContent = (subj==='hindi'?'कक्षा: ':'CLASS: ') + (document.getElementById('selClass').value==='4'?'IV':'V');
   const curFmt = document.getElementById('fmtSel') ? document.getElementById('fmtSel').value : 'kvs';
   if (curFmt === 'cce') {
-    const cyc = document.getElementById('cceCycleSel') ? document.getElementById('cceCycleSel').value : '1';
-    document.getElementById('dExam').textContent = (subj==='hindi' ? `सीसीई कार्यपत्रक – ${cyc} (2026-27)` : `CCE WORKSHEET – ${cyc} (2026-27)`);
+    const cyc = (exam && exam.startsWith('cce')) ? exam.replace('cce','') : (document.getElementById('cceCycleSel') ? document.getElementById('cceCycleSel').value : '1');
+    document.getElementById('dExam').textContent = (subj==='hindi' ? `सीसीई – ${cyc} कार्यपत्रक (2026-27)` : `CCE – ${cyc} WORKSHEET (2026-27)`);
   }
-  const timeVal = (document.getElementById('timeInp') && document.getElementById('timeInp').value.trim()) ? document.getElementById('timeInp').value.trim() : times[exam];
+  const timeInpEl = document.getElementById('timeInp');
+  const timeVal = (timeInpEl && timeInpEl.value.trim()) ? timeInpEl.value.trim() : (times[exam] || '1 Hr');
+  if (timeInpEl && !timeInpEl.value.trim()) timeInpEl.value = timeVal;
   document.getElementById('dTime').textContent = (subj==='hindi'?'समय: ':'TIME: ') + timeVal;
 
   activePassage = null;
@@ -1110,7 +1151,21 @@ function buildPaper(doShuffle) {
     if (!doShuffle || Math.random() < 0.72) activePassage = PASSAGES[subj][Math.floor(Math.random()*PASSAGES[subj].length)];
   }
 
-  const bp = (curFmt === 'cce') ? { secs: [['A',1,6,['1.1','1.2','2.1','2.2','3.1','4.1']], ['B',2,4,['2.1','2.2','3.1','4.1']], ['C',3,2,['3.1','4.1']]] } : (BLUEPRINTS[subj][exam] || BLUEPRINTS[subj].pt1);
+  let bp;
+  if (curFmt === 'cce') {
+    const totM = Math.max(5, parseInt((document.getElementById('cceMarksInp')||{}).value, 10) || 20);
+    const qCnt = Math.max(2, Math.min(25, parseInt((document.getElementById('cceQCountInp')||{}).value, 10) || 10));
+    const baseM = Math.max(1, Math.floor(totM / qCnt));
+    const rem = totM - baseM * qCnt;
+    const cceComps = ['1.1','1.2','2.1','2.2','3.1','4.1'];
+    if (rem === 0) {
+      bp = { secs: [['A', baseM, qCnt, cceComps]] };
+    } else {
+      bp = { secs: [['A', baseM, qCnt - rem, cceComps], ['B', baseM + 1, rem, cceComps]] };
+    }
+  } else {
+    bp = BLUEPRINTS[subj][exam] || BLUEPRINTS[subj].pt1;
+  }
   const usedQSet = new Set();
   currentQs = [];
   renderChapterChips();
@@ -1125,11 +1180,12 @@ function buildPaper(doShuffle) {
     const pool = doShuffle ? shuffle(usePool) : usePool;
     const mcqPool = (MCQ_BANK[subj] && MCQ_BANK[subj].length) ? (doShuffle ? shuffle(MCQ_BANK[subj]) : MCQ_BANK[subj]) : [];
     let pc = 0, mc = 0;
+    const mcqTarget = (useMcq && si === 0 && mcqPool.length) ? Math.min(mcqPool.length, Math.max(2, Math.min(4, cnt - (activePassage ? activePassage.qs.length : 0)))) : 0;
     for (let i=0;i<cnt;i++) {
       let q, a, opts = null;
       if (si === 0 && activePassage && i < activePassage.qs.length) {
         [q, a] = activePassage.qs[i];
-      } else if (useMcq && si === 0 && m === 1 && mcqPool.length && i < Math.min(4, Math.ceil(cnt * 0.4))) {
+      } else if (useMcq && si === 0 && mcqPool.length && mc < mcqTarget) {
         const mq = mcqPool[mc % mcqPool.length]; mc++;
         q = mq[0]; opts = mq[1].slice(); a = mq[2];
       } else {
@@ -1444,7 +1500,8 @@ function downloadDOCX() {
   const exam = document.getElementById('dExam').textContent.trim();
   const dSubj = document.getElementById('dSubj').textContent.trim();
   const dCls = document.getElementById('dCls').textContent.trim();
-  const dTime = document.getElementById('dTime').textContent.trim();
+  const _liveT = (document.getElementById('timeInp') && document.getElementById('timeInp').value.trim()) ? document.getElementById('timeInp').value.trim() : '';
+  const dTime = _liveT ? ((subj==='hindi'?'समय: ':'TIME: ') + _liveT) : document.getElementById('dTime').textContent.trim();
   const dMax = document.getElementById('dMax').textContent.trim();
   const maxM = currentQs.reduce((s,z)=>s+z.m, 0);
   const showComp = document.getElementById('tagChk') ? document.getElementById('tagChk').checked : true;
@@ -1453,19 +1510,28 @@ function downloadDOCX() {
 
   const mediaEntries = [];
   const relsExtra = [];
-  const pgPos = document.getElementById('pgPosSel') ? document.getElementById('pgPosSel').value : 'bc';
-  let pgRefXml = '', pgCtXml = '';
+  const pgPos = document.getElementById('pgPosSel') ? document.getElementById('pgPosSel').value : 'br';
+  const dFmtTop = document.getElementById('fmtSel') ? document.getElementById('fmtSel').value : 'kvs';
+  const includeAK = document.getElementById('teacherCopy') ? document.getElementById('teacherCopy').classList.contains('show') : true;
+  let pgRefXml = '', pgRefXmlAK = '', pgCtXml = '';
   if (pgPos !== 'off') {
     const isHdr = (pgPos === 'tr');
     const jcPg = (pgPos === 'bc') ? 'center' : 'right';
     const tag = isHdr ? 'w:hdr' : 'w:ftr';
-    const fname = isHdr ? 'word/header1.xml' : 'word/footer1.xml';
     const relType = isHdr ? 'header' : 'footer';
-    const pgXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><${tag} xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:p><w:pPr><w:jc w:val="${jcPg}"/></w:pPr><w:r><w:rPr><w:sz w:val="16"/><w:color w:val="334155"/></w:rPr><w:t xml:space="preserve">Page </w:t></w:r><w:fldSimple w:instr="PAGE"/><w:r><w:rPr><w:sz w:val="16"/><w:color w:val="334155"/></w:rPr><w:t xml:space="preserve"> of </w:t></w:r><w:fldSimple w:instr="NUMPAGES"/></w:p></${tag}>`;
-    mediaEntries.push({ name: fname, data: pgXml });
+    const mkPgXml = (prefix, colorHex) => `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><${tag} xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:p><w:pPr><w:jc w:val="${jcPg}"/></w:pPr><w:r><w:rPr><w:sz w:val="16"/><w:color w:val="${colorHex}"/></w:rPr><w:t xml:space="preserve">${prefix}Page </w:t></w:r><w:fldSimple w:instr="PAGE"/><w:r><w:rPr><w:sz w:val="16"/><w:color w:val="${colorHex}"/></w:rPr><w:t xml:space="preserve"> of </w:t></w:r><w:fldSimple w:instr="SECTIONPAGES"/></w:p></${tag}>`;
+    const fname1 = isHdr ? 'word/header1.xml' : 'word/footer1.xml';
+    mediaEntries.push({ name: fname1, data: mkPgXml('', '334155') });
     relsExtra.push(`<Relationship Id="rIdPg1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/${relType}" Target="${isHdr?'header1.xml':'footer1.xml'}"/>`);
     pgRefXml = isHdr ? '<w:headerReference w:type="default" r:id="rIdPg1"/>' : '<w:footerReference w:type="default" r:id="rIdPg1"/>';
-    pgCtXml = `<Override PartName="/${fname}" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.${relType}+xml"/>`;
+    pgCtXml += `<Override PartName="/${fname1}" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.${relType}+xml"/>`;
+    if (includeAK) {
+      const fname2 = isHdr ? 'word/header2.xml' : 'word/footer2.xml';
+      mediaEntries.push({ name: fname2, data: mkPgXml('Answer Key · ', '92400E') });
+      relsExtra.push(`<Relationship Id="rIdPg2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/${relType}" Target="${isHdr?'header2.xml':'footer2.xml'}"/>`);
+      pgRefXmlAK = isHdr ? '<w:headerReference w:type="default" r:id="rIdPg2"/>' : '<w:footerReference w:type="default" r:id="rIdPg2"/>';
+      pgCtXml += `<Override PartName="/${fname2}" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.${relType}+xml"/>`;
+    }
   }
   let hasKvs = false, hasPm = false;
   const kvsEl = document.getElementById('logoLeft');
@@ -1527,9 +1593,10 @@ function downloadDOCX() {
   const rO = _tc(_wP('Marks Obt.', {b:true,sz:13,sa:0}), lblW, {fill:'FCFDFD'})
     + currentQs.map(() => _tc(_wP(' ', {jc:'center',sz:13,sa:0}), colW)).join('')
     + _tc(_wP(`__/${maxM}`, {b:true,jc:'center',sz:12,sa:0}), totW, {fill:'FEFCE8'});
-  body += `<w:tbl><w:tblPr><w:tblW w:w="${W}" w:type="dxa"/><w:tblLayout w:type="fixed"/>${_tblBorders('single',4,'334155')}</w:tblPr>${_tblGrid(gridCols)}<w:tr><w:trPr><w:cantSplit/></w:trPr>${rQ}</w:tr><w:tr><w:trPr><w:cantSplit/></w:trPr>${rCG}</w:tr><w:tr><w:trPr><w:cantSplit/></w:trPr>${rC}</w:tr><w:tr><w:trPr><w:cantSplit/></w:trPr>${rM}</w:tr><w:tr><w:trPr><w:cantSplit/></w:trPr>${rO}</w:tr></w:tbl>`;
-
-  body += _wP(`Total Marks Obtained: ________ / ${maxM}`, {b:true, sz:17, sb:55, sa:30});
+  if (dFmtTop !== 'cce' && dFmtTop !== 'minimal' && dFmtTop !== 'qonly') {
+    body += `<w:tbl><w:tblPr><w:tblW w:w="${W}" w:type="dxa"/><w:tblLayout w:type="fixed"/>${_tblBorders('single',4,'334155')}</w:tblPr>${_tblGrid(gridCols)}<w:tr><w:trPr><w:cantSplit/></w:trPr>${rQ}</w:tr><w:tr><w:trPr><w:cantSplit/></w:trPr>${rCG}</w:tr><w:tr><w:trPr><w:cantSplit/></w:trPr>${rC}</w:tr><w:tr><w:trPr><w:cantSplit/></w:trPr>${rM}</w:tr><w:tr><w:trPr><w:cantSplit/></w:trPr>${rO}</w:tr></w:tbl>`;
+    body += _wP(`Total Marks Obtained: ________ / ${maxM}`, {b:true, sz:17, sb:55, sa:30});
+  }
   body += _wP('General Instructions:', {b:true, sz:17, sa:10});
   body += _wP(`• This question paper has ${currentQs.length} questions. All questions are compulsory.`, {sz:16, sa:10});
   body += _wP('• Marks are given against each question. Write neat and clear answers.', {sz:16, sa:60});
@@ -1596,37 +1663,44 @@ function downloadDOCX() {
         }
       }
       for (let li = 0; li < lines; li++) {
-        cellInner += `<w:p><w:pPr><w:pBdr><w:bottom w:val="dotted" w:sz="4" w:space="1" w:color="94A3B8"/></w:pBdr><w:spacing w:before="80" w:after="16" w:line="140" w:lineRule="auto"/></w:pPr></w:p>`;
+        const _lsVal = parseFloat((document.getElementById('lsSel')||{}).value) || 1.4;
+        const _lineBefore = Math.round(140 * (_lsVal / 1.4));
+        cellInner += `<w:p><w:pPr><w:pBdr><w:bottom w:val="dashed" w:sz="6" w:space="2" w:color="64748B"/></w:pBdr><w:spacing w:before="${_lineBefore}" w:after="30"/></w:pPr><w:r><w:rPr><w:sz w:val="8"/></w:rPr><w:t xml:space="preserve"> </w:t></w:r></w:p>`;
       }
       rows += `<w:tr><w:trPr><w:cantSplit/></w:trPr>${_tc(_wP(`${qp}${z.num}.`, {b:true, sz:17, sa:0}), qNoW, {va:'top'})}${_tc(cellInner, qTxW, {va:'top'})}${_tc(_wP(String(z.m), {b:true, jc:'center', sz:17, sa:0}), qMkW, {va:'top'})}</w:tr>`;
     });
     body += `<w:tbl><w:tblPr><w:tblW w:w="${W}" w:type="dxa"/><w:tblLayout w:type="fixed"/>${_tblBorders('single',4,'334155')}</w:tblPr>${_tblGrid([qNoW, qTxW, qMkW])}${rows}</w:tbl>` + _wP('', {sa:20, sz:4});
   });
 
-  body += _wP('* ALL THE BEST *', {b:true, jc:'center', sz:19, sb:60, sa:40});
+  if (dFmtTop === 'cce') {
+    const rw1 = Math.round(W * 0.44), rw2 = Math.round(W * 0.28), rw3 = W - rw1 - rw2;
+    body += `<w:tbl><w:tblPr><w:tblW w:w="${W}" w:type="dxa"/><w:tblLayout w:type="fixed"/>${_tblBorders('single',4,'334155')}</w:tblPr>${_tblGrid([rw1, rw2, rw3])}<w:tr><w:trPr><w:cantSplit/></w:trPr>${_tc(_wP("Teacher's Remark:", {b:true,sz:16,sa:160}), rw1)}${_tc(_wP("Total: ____ / " + maxM + "   |   Grade: ____", {b:true,sz:16,sa:160}), rw2)}${_tc(_wP("Teacher's Sign:", {b:true,sz:16,sa:160}), rw3)}</w:tr></w:tbl>`;
+  }
+  body += _wP(dFmtTop === 'cce' ? '* WELL DONE *' : '* ALL THE BEST *', {b:true, jc:'center', sz:19, sb:60, sa:40});
 
-  // Page 2: Teacher Copy (Answer Key + Blueprint Mapping)
-  body += `<w:p><w:r><w:br w:type="page"/></w:r></w:p>`;
-  body += _wP('Answer Key / Marking Scheme (Teacher Copy)', {b:true, sz:20, color:'0B3B66', sa:40});
-  currentQs.forEach((x,i) => {
-    body += _wP(`${qp}${i+1}. ${x.a}`, {sz:17, sa:15});
-  });
-  body += _wP('Blueprint – Question-wise Competency Mapping', {b:true, sz:19, color:'0B3B66', sb:80, sa:30});
-  let bpRows = `<w:tr>${_tc(_wP('Q', {b:true,jc:'center',sz:16,sa:0}),1200,{fill:'EDF2F7'})}${_tc(_wP('Section', {b:true,jc:'center',sz:16,sa:0}),1800,{fill:'EDF2F7'})}${_tc(_wP('Marks', {b:true,jc:'center',sz:16,sa:0}),1800,{fill:'EDF2F7'})}${_tc(_wP('CG', {b:true,jc:'center',sz:16,sa:0}),2200,{fill:'EDF2F7'})}${_tc(_wP('Competency', {b:true,jc:'center',sz:16,sa:0}),W-7000,{fill:'EDF2F7'})}</w:tr>`;
-  currentQs.forEach((x,i) => {
-    bpRows += `<w:tr>${_tc(_wP(String(i+1), {jc:'center',sz:16,sa:0}),1200)}${_tc(_wP(x.sec, {jc:'center',sz:16,sa:0}),1800)}${_tc(_wP(String(x.m), {jc:'center',sz:16,sa:0}),1800)}${_tc(_wP('CG-'+x.cg, {jc:'center',sz:16,sa:0}),2200)}${_tc(_wP('C-'+x.c, {jc:'center',sz:16,sa:0}),W-7000)}</w:tr>`;
-  });
-  body += `<w:tbl><w:tblPr><w:tblW w:w="${W}" w:type="dxa"/><w:tblLayout w:type="fixed"/>${_tblBorders('single',4,'334155')}</w:tblPr>${_tblGrid([1200, 1800, 1800, 2200, W-7000])}${bpRows}</w:tbl>`;
+  let finalSectXml = `<w:sectPr>${pgRefXml}<w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="440" w:right="680" w:bottom="520" w:left="680" w:header="240" w:footer="260"/></w:sectPr>`;
+  if (includeAK) {
+    body += `<w:p><w:pPr><w:sectPr>${pgRefXml}<w:type w:val="nextPage"/><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="440" w:right="680" w:bottom="520" w:left="680" w:header="240" w:footer="260"/></w:sectPr></w:pPr></w:p>`;
+    body += _wP('Answer Key / Marking Scheme (Teacher Copy)', {b:true, sz:20, color:'0B3B66', sa:40});
+    currentQs.forEach((x,i) => {
+      body += _wP(`${qp}${i+1}. ${x.a}`, {sz:17, sa:15});
+    });
+    if (dFmtTop !== 'cce') {
+      body += _wP('Blueprint – Question-wise Competency Mapping', {b:true, sz:19, color:'0B3B66', sb:80, sa:30});
+      let bpRows = `<w:tr>${_tc(_wP('Q', {b:true,jc:'center',sz:16,sa:0}),1200,{fill:'EDF2F7'})}${_tc(_wP('Section', {b:true,jc:'center',sz:16,sa:0}),1800,{fill:'EDF2F7'})}${_tc(_wP('Marks', {b:true,jc:'center',sz:16,sa:0}),1800,{fill:'EDF2F7'})}${_tc(_wP('CG', {b:true,jc:'center',sz:16,sa:0}),2200,{fill:'EDF2F7'})}${_tc(_wP('Competency', {b:true,jc:'center',sz:16,sa:0}),W-7000,{fill:'EDF2F7'})}</w:tr>`;
+      currentQs.forEach((x,i) => {
+        bpRows += `<w:tr>${_tc(_wP(String(i+1), {jc:'center',sz:16,sa:0}),1200)}${_tc(_wP(x.sec, {jc:'center',sz:16,sa:0}),1800)}${_tc(_wP(String(x.m), {jc:'center',sz:16,sa:0}),1800)}${_tc(_wP('CG-'+x.cg, {jc:'center',sz:16,sa:0}),2200)}${_tc(_wP('C-'+x.c, {jc:'center',sz:16,sa:0}),W-7000)}</w:tr>`;
+      });
+      body += `<w:tbl><w:tblPr><w:tblW w:w="${W}" w:type="dxa"/><w:tblLayout w:type="fixed"/>${_tblBorders('single',4,'334155')}</w:tblPr>${_tblGrid([1200, 1800, 1800, 2200, W-7000])}${bpRows}</w:tbl>`;
+    }
+    finalSectXml = `<w:sectPr>${pgRefXmlAK}<w:type w:val="nextPage"/><w:pgNumType w:start="1"/><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="440" w:right="680" w:bottom="520" w:left="680" w:header="240" w:footer="260"/></w:sectPr>`;
+  }
 
   const docXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing">
   <w:body>
     ${body}
-    <w:sectPr>
-      ${pgRefXml}
-      <w:pgSz w:w="11906" w:h="16838"/>
-      <w:pgMar w:top="440" w:right="680" w:bottom="520" w:left="680" w:header="240" w:footer="260"/>
-    </w:sectPr>
+    ${finalSectXml}
   </w:body>
 </w:document>`;
 
