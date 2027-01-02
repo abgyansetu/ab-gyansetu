@@ -260,6 +260,15 @@
   .tc-btn{font-size:12.5px;font-weight:700;padding:8px 13px;border-radius:8px;border:1px solid #cbd5e1;background:#f8fafc;color:#0b2545;cursor:pointer}
   .tc-btn.ok{background:#15803d;color:#fff;border-color:#166534}
   @media print{.tc-modal{display:none!important}}
+  /* v6 Clean Paper: Outer Pencil Rail + Slim Live Edit Strip + Dark Full-Width Lines */
+  .p-q .line{border-bottom:1.2px dashed #475569!important;width:100%!important;display:block!important}
+  .qrail{width:34px!important;min-width:34px;border:0!important;padding:2px 0 2px 5px!important;vertical-align:middle!important;background:transparent!important}
+  .rail-btn{width:28px;height:100%;min-height:32px;border:1px solid #cbd5e1;background:#f8fafc;color:#0b2545;border-radius:6px;cursor:pointer;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
+  .rail-btn.on{background:#1d4ed8;color:#fff;border-color:#1d4ed8}
+  .edit-strip-row td{background:#f0f6ff!important;border:1.5px solid #93c5fd!important;padding:7px 9px!important}
+  .q-text-col{flex:1 1 0%;min-width:0}
+  .q-flex.pos-side{display:flex;gap:10px;align-items:flex-start}
+  @media print{.qrail,.edit-strip-row{display:none!important}}
 </style>
 </head>
 <body>
@@ -277,7 +286,7 @@
       <input type="checkbox" id="gateChk" onchange="document.getElementById('gateBtn').disabled=!this.checked">
       <span>I acknowledge and will review the draft paper before printing or distribution.</span>
     </label>
-    <button class="gate-btn" id="gateBtn" disabled onclick="document.getElementById('gateOverlay').style.display='none'">Continue to Paper Studio →</button>
+    <button class="gate-btn" id="gateBtn" disabled onclick="acceptGateAndGuide()">Continue to Paper Studio →</button>
   </div>
 </div>
 
@@ -285,15 +294,16 @@
 <div class="gate-overlay" id="guideModal" style="display:none" onclick="if(event.target===this)this.style.display='none'">
   <div class="gate-card" style="text-align:left;max-width:460px">
     <h2 style="text-align:center">How to Use Paper Studio</h2>
-    <ul style="margin:0 0 14px;padding-left:18px;font-size:12.5px;line-height:1.55;color:#334155">
-      <li><b>5 Paper Formats:</b> Switch between <i>KVS Standard</i>, <i>Question Only (Compact)</i>, <i>Primary Workbook</i>, <i>Minimal Worksheet / LAT</i>, and <i>Class 1 &amp; 2 CCE Worksheet (20 Marks · CCE 1–8)</i>.</li>
-      <li><b>Chapters &amp; Variety:</b> Filter by real NCERT chapter counts (English: 12, Maths/Hindi: 14, TWAU: 12). Use <b>+ Custom Q</b> for extra questions.</li>
-      <li><b>Editable Timing &amp; Text:</b> Click any school name, exam title, duration, info box, instruction, or question text to edit directly. Action buttons are protected from Backspace.</li>
-      <li><b>Line Spacing &amp; Answer Space:</b> Use global <i>Line Spacing</i> (1.15–2.00) or tap <b>+ Line / − Line</b> inside any question.</li>
-      <li><b>Image Tools:</b> Images sit on the right side by default. Tap <b>Edit Image</b> to Resize, Crop, convert to <i>Sketch / B&amp;W Chart</i>, and tap <b>Done</b>.</li>
-      <li><b>Print &amp; Word Export:</b> Prints cleanly to A4 PDF and exports normal editable Word (<b>.docx</b>) with wide <b>Q1.</b> columns, <i>Marks Obt.</i> scoring box, and page numbers.</li>
+    <ul style="margin:0 0 14px;padding-left:18px;font-size:12.3px;line-height:1.55;color:#334155">
+      <li><b>Clean Paper + Outer ✎ Edit Button:</b> The white paper stays 100% print-clean. Tap the <b>✎</b> pencil button outside any question row to open its slim live edit strip directly below (zero popup hiding your question).</li>
+      <li><b>Phone-Style Touch Crop &amp; Image Tools:</b> Images sit cleanly at top-right. Tap <b>Edit Image → Crop</b> to drag yellow corners/edges with your finger, resize, switch <i>Right / Left / Below</i>, or convert to <i>Sketch / B&amp;W Chart</i>.</li>
+      <li><b>Full-Width Answer Lines &amp; Spacing:</b> Dashed writing lines stretch edge-to-edge in preview, PDF, and Word (<b>.docx</b>). Adjust global <i>Line Spacing</i> or tap <b>+ Line / − Line</b> per question.</li>
+      <li><b>5 Formats + CCE 1–8:</b> Choose <i>KVS Standard</i>, <i>Question Only</i>, <i>Primary Workbook</i>, <i>Minimal / LAT</i>, or <i>Class 1 &amp; 2 CCE</i> (CCE 1–8 dropdown, default 20 Marks / 60 Min, adjustable Q count, no competency box).</li>
+      <li><b>Auto-Default Timing &amp; Strict MCQs:</b> Each exam fills its standard duration automatically (editable anytime). <i>Include MCQs</i> guarantees MCQs when ON and zero MCQs when OFF.</li>
+      <li><b>Separate Page Numbers (PDF &amp; Word):</b> Default is <b>Bottom Right</b>. Student question paper and Answer Key use separate page counts so students never see teacher-copy pages in their total.</li>
+      <li><b>Safety Timer:</b> Auto-logs out after <b>15 minutes</b> of inactivity and redirects safely to the website. Always tap <b>Logout</b> on shared school computers.</li>
     </ul>
-    <button class="gate-btn gate-btn-navy" onclick="document.getElementById('guideModal').style.display='none'">Got It</button>
+    <button class="gate-btn gate-btn-navy" onclick="closeGuideModal()">Got It, Start Creating →</button>
   </div>
 </div>
 
@@ -625,8 +635,35 @@ function syncDiffBar() {
 
 // Teacher Session Bar + Smart 15-Min Idle Auto-Logout + Exit Reminder
 let teacherProfile = null;
-let idleLast = Date.now();
 const IDLE_SEC = 15 * 60;
+const IDLE_KEY = 'ab_ps_last_active';
+let idleLast = Date.now();
+try {
+  const _savedTs = parseInt(localStorage.getItem(IDLE_KEY) || '0', 10);
+  if (_savedTs > 0 && (Date.now() - _savedTs) > IDLE_SEC * 1000) {
+    sessionStorage.removeItem('ab_teacher_profile');
+    sessionStorage.removeItem('ab_ps_temp_session');
+    localStorage.removeItem('ab_teacher_profile_keep');
+    localStorage.removeItem(IDLE_KEY);
+  } else if (_savedTs > 0) {
+    idleLast = _savedTs;
+  } else {
+    localStorage.setItem(IDLE_KEY, String(idleLast));
+  }
+} catch (_e) {}
+
+function acceptGateAndGuide() {
+  document.getElementById('gateOverlay').style.display = 'none';
+  try {
+    if (!localStorage.getItem('ab_ps_guide_seen_v6')) {
+      document.getElementById('guideModal').style.display = 'flex';
+    }
+  } catch (_e) {}
+}
+function closeGuideModal() {
+  document.getElementById('guideModal').style.display = 'none';
+  try { localStorage.setItem('ab_ps_guide_seen_v6', '1'); } catch (_e) {}
+}
 
 function readSupabaseFallbackUser() {
   try {
@@ -690,6 +727,7 @@ function togglePreparedBy(on) {
 }
 function resetIdle() {
   idleLast = Date.now();
+  try { localStorage.setItem(IDLE_KEY, String(idleLast)); } catch (_e) {}
   document.getElementById('idleBanner').classList.remove('show');
 }
 function doTeacherLogout(goHome) {
@@ -697,6 +735,7 @@ function doTeacherLogout(goHome) {
     sessionStorage.removeItem('ab_teacher_profile');
     sessionStorage.removeItem('ab_ps_temp_session');
     localStorage.removeItem('ab_teacher_profile_keep');
+    localStorage.removeItem(IDLE_KEY);
     const rmKeys = [];
     for (let i = 0; i < localStorage.length; i++) {
       const k = localStorage.key(i);
@@ -712,7 +751,7 @@ function doTeacherLogout(goHome) {
 
 // Lightweight idle check every 15s (zero mobile lag)
 ['click','keydown','touchstart'].forEach(ev => document.addEventListener(ev, () => {
-  if (teacherProfile && (Date.now() - idleLast) < (IDLE_SEC - 60)*1000) idleLast = Date.now();
+  if (teacherProfile && (Date.now() - idleLast) < (IDLE_SEC - 60)*1000) { idleLast = Date.now(); try { localStorage.setItem(IDLE_KEY, String(idleLast)); } catch (_e) {} }
 }, { passive: true }));
 
 setInterval(() => {
@@ -732,7 +771,7 @@ setInterval(() => {
   } else {
     document.getElementById('idleBanner').classList.remove('show');
   }
-  if (rem === 0) doTeacherLogout(false);
+  if (rem === 0) { alert("Session expired after 15 minutes of inactivity. Please sign in again."); doTeacherLogout(true); }
 }, 15000);
 
 // Exit Safety Reminder on "← Website" click while signed in
@@ -1430,8 +1469,12 @@ function renderOnly() {
       const baseLines = (curFmt === 'qonly' || (z.opts && z.opts.length)) ? 0 : (curFmt === 'primary' || curFmt === 'cce' ? (z.m===1?2:(z.m===2?3:(z.m===3?5:7))) : (z.m===1?1:(z.m===2?2:(z.m===3?4:5))));
       const lineCnt = (curFmt === 'qonly') ? 0 : ((typeof qCustomLines[k] === 'number') ? qCustomLines[k] : baseLines);
       const lnBtns = (curFmt !== 'qonly') ? `<button type="button" class="t-ln-btn" onclick="adjQLines('${k}',1,${baseLines})">+ Line</button><button type="button" class="t-ln-btn" onclick="adjQLines('${k}',-1,${baseLines})">− Line</button>` : '';
-      const qInnerWithLn = qInner.replace('</div></div>', `${lnBtns}</div></div>`);
-      return `<tr><td class="qno">${qp}${z.num}.</td><td style="line-height:${lsVal}">${qInnerWithLn}${imgCtrlHtml}${repHtml}${`<div class="line" style="height:${linePx}px"></div>`.repeat(lineCnt)}</td><td class="qmk">${z.m}</td></tr>`;
+      const isOpen = (activeEditIdx === qIdx);
+      const qCleanInner = (hasIm && imMeta.side)
+        ? `<div class="q-flex pos-side">${imMeta.align==='left' ? im + `<div class="q-text-col"><span class="q-edit-txt edit-zone" contenteditable="true" oninput="currentQs[${qIdx}].q=this.innerText">${z.q}</span>${mcqHtml}</div>` : `<div class="q-text-col"><span class="q-edit-txt edit-zone" contenteditable="true" oninput="currentQs[${qIdx}].q=this.innerText">${z.q}</span>${mcqHtml}</div>` + im}</div>`
+        : `<div class="q-text-col"><span class="q-edit-txt edit-zone" contenteditable="true" oninput="currentQs[${qIdx}].q=this.innerText">${z.q}</span>${mcqHtml}</div>${im}`;
+      const stripActions = isOpen ? `<tr class="edit-strip-row"><td colspan="3" contenteditable="false"><div class="q-tools" style="margin-top:0">${tag}<label class="img-btn">${hasIm?'Change Img':'+ Image'}<input type="file" accept="image/*" onchange="uploadImg(this,'${k}')"></label>${editImgBtn}<button class="q-act-btn" onclick="openReplace(${qIdx})">Replace</button><button class="q-act-btn del" onclick="deleteQ(${qIdx})">Delete</button>${lnBtns}<button type="button" class="ic-chip" style="background:#15803d;border-color:#166534;color:#fff;margin-left:auto" onclick="toggleEditStrip(-1)">✓ Done</button></div>${imgCtrlHtml}${repHtml}</td><td class="qrail"></td></tr>` : '';
+      return `<tr><td class="qno">${qp}${z.num}.</td><td style="line-height:${lsVal}">${qCleanInner}${`<div class="line" style="height:${linePx}px"></div>`.repeat(lineCnt)}</td><td class="qmk">${z.m}</td><td class="qrail" contenteditable="false"><button type="button" class="rail-btn ${isOpen?'on':''}" title="Edit ${qp}${z.num}" onclick="toggleEditStrip(${qIdx})">✎</button></td></tr>${stripActions}`;
     }).join('')}</table>`;
   });
   const shEl = document.getElementById('paperSheet');
@@ -1446,6 +1489,8 @@ function renderOnly() {
 }
 
 let activeRepIdx = -1;
+let activeEditIdx = -1;
+function toggleEditStrip(idx) { activeEditIdx = (activeEditIdx === idx ? -1 : idx); if (activeEditIdx === -1) activeRepIdx = -1; renderOnly(); }
 function openReplace(idx) { activeRepIdx = (activeRepIdx === idx ? -1 : idx); renderOnly(); }
 function cancelReplace() { activeRepIdx = -1; renderOnly(); }
 function saveReplace(idx) {
@@ -1768,7 +1813,7 @@ function downloadDOCX() {
       for (let li = 0; li < lines; li++) {
         const _lsVal = parseFloat((document.getElementById('lsSel')||{}).value) || 1.4;
         const _lineBefore = Math.round(140 * (_lsVal / 1.4));
-        cellInner += `<w:p><w:pPr><w:pBdr><w:bottom w:val="dashed" w:sz="6" w:space="2" w:color="64748B"/></w:pBdr><w:spacing w:before="${_lineBefore}" w:after="30"/></w:pPr><w:r><w:rPr><w:sz w:val="8"/></w:rPr><w:t xml:space="preserve"> </w:t></w:r></w:p>`;
+        cellInner += `<w:p><w:pPr><w:pBdr><w:bottom w:val="dashed" w:sz="6" w:space="2" w:color="475569"/></w:pBdr><w:spacing w:before="${_lineBefore}" w:after="30"/></w:pPr><w:r><w:rPr><w:sz w:val="8"/></w:rPr><w:t xml:space="preserve"> </w:t></w:r></w:p>`;
       }
       rows += `<w:tr><w:trPr><w:cantSplit/></w:trPr>${_tc(_wP(`${qp}${z.num}.`, {b:true, sz:17, sa:0}), qNoW, {va:'top'})}${_tc(cellInner, qTxW, {va:'top'})}${_tc(_wP(String(z.m), {b:true, jc:'center', sz:17, sa:0}), qMkW, {va:'top'})}</w:tr>`;
     });
